@@ -1,0 +1,107 @@
+#include "Engine.h"
+
+#include <iostream>
+#include <GLFW\glfw3.h>
+
+#include "Rendering\RenderingManager.h"
+
+Engine::Engine()
+{
+    renderingManager = std::make_unique<RenderingManager>();
+}
+
+Engine::~Engine()
+{
+    
+}
+
+bool Engine::Initialize()
+{
+    if (instance != this)
+    {
+        return false;
+    }
+
+    glfwInit(); //Initialise GLFW
+    glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 4); //Définit la version majeure d’OpenGL à utiliser (4.2)
+    glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 2);  //Définit la version mineure d’OpenGL à utiliser (4.2)
+    glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);  //Définit le type de profil à utiliser
+
+#ifdef __APPLE__
+    glfwWindowHint(GLFW_OPENGL_FORWARD_COMPAT, GL_TRUE);
+#endif
+
+    window = glfwCreateWindow(800, 600, "Test Window", NULL, NULL);
+    if (window == NULL)
+    {
+        std::cout << "Failed to create GLFW window" << std::endl;
+        Quit();
+        return false;
+    }
+
+    glfwMakeContextCurrent(window);
+    glfwSwapInterval(0); // Disable Vsyncs for FPS tests.
+    glfwSetFramebufferSizeCallback(window, [](GLFWwindow* window, int width, int height) {glViewport(0, 0, width, height); });
+
+    //Init Renderer used
+
+    //Init other Managers
+    // - Note : Vérifier qu'ils soient bien initalisé eux aussi. Si non, on renvoie une erreur et on initialise pas le moteur
+
+    if (!renderingManager->Initialize())
+    {
+        return false;
+    }
+
+    return true;
+}
+
+void Engine::Clean()
+{
+    renderingManager->Clean();
+}
+
+void Engine::Quit()
+{
+    //Quit Program
+
+    glfwTerminate();
+}
+
+void Engine::Update(float deltaTime)
+{
+    //Update Loop
+}
+
+void Engine::LateUpdate(float deltaTime)
+{
+    //Late Update Loop
+}
+
+void Engine::Render()
+{
+    if (window != nullptr)
+    {
+        renderingManager->Render(*window);
+    }
+}
+
+void Engine::InputEvents()
+{
+    //Input handling
+
+    //Temp - Quit input
+    glfwPollEvents();
+
+    //REVIEW : See where we could put the Quit input
+    if (glfwGetKey(window, GLFW_KEY_ESCAPE) == GLFW_PRESS)
+    {
+        glfwSetWindowShouldClose(window, true);
+    }
+    //End Temp - Quit input
+}
+
+bool Engine::IsRunning()
+{
+    return !glfwWindowShouldClose(window);
+}

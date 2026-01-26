@@ -71,8 +71,8 @@
   </ImportGroup>
   <PropertyGroup Label="UserMacros" />
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
-    <IncludePath>D:\Programmation\CPP_HeaderFiles\OpenGL\includes;$(IncludePath)</IncludePath>
-    <LibraryPath>D:\Programmation\CPP_HeaderFiles\OpenGL\lib;$(VC_LibraryPath_x64);$(WindowsSDK_LibraryPath_x64)</LibraryPath>
+    <IncludePath>D:\Programmation\CPP\HeaderFiles\OpenGL\includes;D:\Programmation\CPP\Projects\3DEngine\3DEngine\Source;$(IncludePath)</IncludePath>
+    <LibraryPath>D:\Programmation\CPP\HeaderFiles\OpenGL\lib;$(VC_LibraryPath_x64);$(WindowsSDK_LibraryPath_x64)</LibraryPath>
   </PropertyGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
     <ClCompile>
@@ -130,9 +130,19 @@
   <ItemGroup>
     <ClCompile Include="3DEngine.cpp" />
     <ClCompile Include="glad.c" />
+    <ClCompile Include="Source\Engine\Engine.cpp" />
+    <ClCompile Include="Source\Rendering\RenderEngine.cpp" />
+    <ClCompile Include="Source\Rendering\RenderingManager.cpp" />
+    <ClCompile Include="Source\Rendering\RE_OpenGL.cpp" />
+    <ClCompile Include="Source\Singleton.cpp" />
     <ClCompile Include="stb_image.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="Source\Engine\Engine.h" />
+    <ClInclude Include="Source\Rendering\RenderEngine.h" />
+    <ClInclude Include="Source\Rendering\RenderingManager.h" />
+    <ClInclude Include="Source\Rendering\RE_OpenGL.h" />
+    <ClInclude Include="Source\Singleton.h" />
     <ClInclude Include="stb_image.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
