@@ -4,10 +4,16 @@
 #include <GLFW\glfw3.h>
 
 #include "Rendering\RenderingManager.h"
+#include "Engine\EngineScene.h"
+
+//Tests
+#include "Engine\SceneObjects\SceneObject.h"
+#include "Engine\SceneObjects\Components\SOC_Renderer.h"
 
 Engine::Engine()
 {
     renderingManager = std::make_unique<RenderingManager>();
+    currentScene = std::make_unique<EngineScene>();
 }
 
 Engine::~Engine()
@@ -51,6 +57,15 @@ bool Engine::Initialize()
     if (!renderingManager->Initialize())
     {
         return false;
+    }
+
+    for (int i = 0; i < 3; i++)
+    {
+        SceneObject* toAdd = new SceneObject();
+        SOC_Renderer* rnd = new SOC_Renderer();
+        toAdd->AddComponent(*rnd);
+
+        currentScene->AddObjectInScene(*toAdd);
     }
 
     return true;

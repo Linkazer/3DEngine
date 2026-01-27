@@ -131,6 +131,11 @@
     <ClCompile Include="3DEngine.cpp" />
     <ClCompile Include="glad.c" />
     <ClCompile Include="Source\Engine\Engine.cpp" />
+    <ClCompile Include="Source\Engine\EngineScene.cpp" />
+    <ClCompile Include="Source\Engine\SceneObjects\Components\SceneObjectComponent.cpp" />
+    <ClCompile Include="Source\Engine\SceneObjects\Components\SOC_Renderer.cpp" />
+    <ClCompile Include="Source\Engine\SceneObjects\SceneObject.cpp" />
+    <ClCompile Include="Source\Engine\SceneObjects\Transform.cpp" />
     <ClCompile Include="Source\Rendering\RenderEngine.cpp" />
     <ClCompile Include="Source\Rendering\RenderingManager.cpp" />
     <ClCompile Include="Source\Rendering\RE_OpenGL.cpp" />
@@ -139,6 +144,11 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Source\Engine\Engine.h" />
+    <ClInclude Include="Source\Engine\EngineScene.h" />
+    <ClInclude Include="Source\Engine\SceneObjects\Components\SceneObjectComponent.h" />
+    <ClInclude Include="Source\Engine\SceneObjects\Components\SOC_Renderer.h" />
+    <ClInclude Include="Source\Engine\SceneObjects\SceneObject.h" />
+    <ClInclude Include="Source\Engine\SceneObjects\Transform.h" />
     <ClInclude Include="Source\Rendering\RenderEngine.h" />
     <ClInclude Include="Source\Rendering\RenderingManager.h" />
     <ClInclude Include="Source\Rendering\RE_OpenGL.h" />

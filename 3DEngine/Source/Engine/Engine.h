@@ -8,6 +8,7 @@
 #pragma once
 class GLFWwindow;
 class RenderingManager;
+class EngineScene;
 
 class Engine : public Singleton<Engine>
 {
@@ -31,6 +32,8 @@ public :
 private :
 	GLFWwindow* window;
 	std::unique_ptr<RenderingManager> renderingManager;
+
+	std::unique_ptr<EngineScene> currentScene;
 };
 
 #endif // !ENGINE_H
