@@ -10,9 +10,7 @@ SceneObjectComponent::~SceneObjectComponent()
 
 std::unique_ptr<SceneObjectComponent> SceneObjectComponent::CloneAsUniquePtr(void) const
 {
-	std::unique_ptr<SceneObjectComponent> result = std::make_unique <SceneObjectComponent>();
-	*result = *this;
-	return result;
+	return std::make_unique<SceneObjectComponent>(*this);
 }
 
 void SceneObjectComponent::Initialize()

@@ -4,6 +4,7 @@
 
 #include "Rendering\RenderAPI.h"
 #include "Rendering\API\RenderAPI_OpenGL.h"
+#include "Engine\SceneObjects\Components\SOC_Renderer.h"
 
 RenderSystem::RenderSystem()
 {
@@ -32,4 +33,23 @@ void RenderSystem::Clean()
 void RenderSystem::Render(GLFWwindow& window)
 {
 	renderAPI->Render(window);
+}
+
+std::shared_ptr<SOC_Renderer> RenderSystem::CreateRenderer()
+{
+	return renderAPI->CreateRenderer();
+}
+
+std::shared_ptr<MeshModel> RenderSystem::CreateMeshModel()
+{
+	return renderAPI->CreateMeshModel();
+}
+
+void RenderSystem::AddRendererToRender(const SOC_Renderer& rendererToAdd)
+{
+	renderAPI->AddRendererToRender(rendererToAdd);
+}
+
+void RenderSystem::RemoveRendererToRender(const SOC_Renderer& rendererToRemove)
+{
 }

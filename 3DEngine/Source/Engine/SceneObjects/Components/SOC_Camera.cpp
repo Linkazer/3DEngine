@@ -14,7 +14,7 @@ SOC_Camera::~SOC_Camera()
 
 std::unique_ptr<SceneObjectComponent> SOC_Camera::CloneAsUniquePtr(void) const
 {
-	return std::make_unique <SOC_Camera>(*this);
+	return std::make_unique<SOC_Camera>(*this);
 }
 
 void SOC_Camera::Initialize()

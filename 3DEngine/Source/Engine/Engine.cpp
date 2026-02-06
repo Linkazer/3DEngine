@@ -9,6 +9,9 @@
 
 //Tests
 #include "Engine\SceneObjects\SceneObject.h"
+#include "Engine\SceneObjects\Components\SOC_Renderer.h"
+#include "Rendering\Mesh\MeshModel.h"
+
 const int START_HEIGHT = 600;
 const int START_WIDTH = 800;
 
@@ -67,6 +70,14 @@ bool Engine::Initialize()
     for (int i = 0; i < 3; i++)
     {
         SceneObject* toAdd = new SceneObject();
+
+        std::shared_ptr<SOC_Renderer> renderer = renderSystem->CreateRenderer();
+        std::shared_ptr<MeshModel> mesh = renderSystem->CreateMeshModel();
+
+        mesh->LoadMesh();
+        renderer->SetModel(*mesh);
+
+        toAdd->AddComponent(*renderer);
 
         currentScene->AddObjectInScene(*toAdd);
     }
