@@ -4,16 +4,24 @@
 #include <GLFW\glfw3.h>
 
 #include "Rendering\RenderingManager.h"
-#include "Engine\EngineScene.h"
+#include "Engine\SceneHolder.h"
+#include "Engine\SceneViewport.h"
 
 //Tests
 #include "Engine\SceneObjects\SceneObject.h"
 #include "Engine\SceneObjects\Components\SOC_Renderer.h"
+#include "Rendering\RE_OpenGL.h"
+
+const int START_HEIGHT = 600;
+const int START_WIDTH = 800;
+
+void UpdateEngineWindowSize(GLFWwindow* window, int width, int height);
 
 Engine::Engine()
 {
     renderingManager = std::make_unique<RenderingManager>();
-    currentScene = std::make_unique<EngineScene>();
+    currentScene = std::make_unique<SceneHolder>();
+    currentViewport = std::make_unique<SceneViewport>();
 }
 
 Engine::~Engine()
@@ -37,7 +45,7 @@ bool Engine::Initialize()
     glfwWindowHint(GLFW_OPENGL_FORWARD_COMPAT, GL_TRUE);
 #endif
 
-    window = glfwCreateWindow(800, 600, "Test Window", NULL, NULL);
+    window = glfwCreateWindow(START_WIDTH, START_HEIGHT, "Test Window", NULL, NULL);
     if (window == NULL)
     {
         std::cout << "Failed to create GLFW window" << std::endl;
@@ -47,7 +55,7 @@ bool Engine::Initialize()
 
     glfwMakeContextCurrent(window);
     glfwSwapInterval(0); // Disable Vsyncs for FPS tests.
-    glfwSetFramebufferSizeCallback(window, [](GLFWwindow* window, int width, int height) {glViewport(0, 0, width, height); });
+    glfwSetFramebufferSizeCallback(window, UpdateEngineWindowSize);
 
     //Init Renderer used
 
@@ -62,7 +70,7 @@ bool Engine::Initialize()
     for (int i = 0; i < 3; i++)
     {
         SceneObject* toAdd = new SceneObject();
-        SOC_Renderer* rnd = new SOC_Renderer();
+        SOC_Renderer* rnd = RE_OpenGL::CreateRendererStatic();
         toAdd->AddComponent(*rnd);
 
         currentScene->AddObjectInScene(*toAdd);
@@ -100,6 +108,18 @@ void Engine::Render()
         renderingManager->Render(*window);
     }
 }
+
+void UpdateEngineWindowSize(GLFWwindow* window, int width, int height)
+{
+    Engine::GetInstance()->UpdateWindowSize(window, width, height);
+}
+
+
+void Engine::UpdateWindowSize(GLFWwindow* window, int width, int height)
+{
+    currentViewport->ChangeSize(width, height);
+}
+
 
 void Engine::InputEvents()
 {

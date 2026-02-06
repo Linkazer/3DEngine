@@ -1,18 +1,18 @@
-#include "EngineScene.h"
+#include "SceneHolder.h"
 
 #include "Engine\SceneObjects\SceneObject.h"
 
 #include <iostream>
 
-EngineScene::EngineScene()
+SceneHolder::SceneHolder()
 {
 }
 
-EngineScene::~EngineScene()
+SceneHolder::~SceneHolder()
 {
 }
 
-void EngineScene::Update()
+void SceneHolder::Update()
 {
 	for (SceneObject* sceneObj : objectsInScene)
 	{
@@ -20,7 +20,7 @@ void EngineScene::Update()
 	}
 }
 
-void EngineScene::FixedUpdate()
+void SceneHolder::FixedUpdate()
 {
 	for (SceneObject* sceneObj : objectsInScene)
 	{
@@ -28,7 +28,7 @@ void EngineScene::FixedUpdate()
 	}
 }
 
-void EngineScene::AddObjectInScene(SceneObject& objectToAdd)
+void SceneHolder::AddObjectInScene(SceneObject& objectToAdd)
 {
 	objectToAdd.Initialize();
 
@@ -37,7 +37,7 @@ void EngineScene::AddObjectInScene(SceneObject& objectToAdd)
 	std::cout << "Add : " << objectsInScene.size() << std::endl;
 }
 
-void EngineScene::RemoveObjectInScene(SceneObject& objectToRemove)
+void SceneHolder::RemoveObjectInScene(SceneObject& objectToRemove)
 {
 	auto it = std::find(begin(objectsInScene), end(objectsInScene), &objectToRemove);
 	if (it != end(objectsInScene))
@@ -48,7 +48,7 @@ void EngineScene::RemoveObjectInScene(SceneObject& objectToRemove)
 	}
 }
 
-void EngineScene::TEST_RemoveAllObjects()
+void SceneHolder::TEST_RemoveAllObjects()
 {
 	while (objectsInScene.size() > 0)
 	{

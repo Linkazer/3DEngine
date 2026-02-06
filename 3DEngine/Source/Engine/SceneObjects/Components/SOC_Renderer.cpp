@@ -3,6 +3,7 @@
 #include <iostream>
 
 #include "Rendering\RenderingManager.h"
+#include "Rendering\Model\RenderModel.h"
 
 SOC_Renderer::SOC_Renderer()
 {
@@ -14,7 +15,9 @@ SOC_Renderer::~SOC_Renderer()
 
 std::unique_ptr<SceneObjectComponent> SOC_Renderer::CloneAsUniquePtr(void) const
 {
-	return std::make_unique <SOC_Renderer>(*this);
+	std::unique_ptr<SOC_Renderer> result = std::make_unique <SOC_Renderer>();
+	*result = *this;
+	return result;
 }
 
 void SOC_Renderer::Initialize()
@@ -27,7 +30,17 @@ void SOC_Renderer::Destroy()
 	RenderingManager::GetInstance()->RemoveRendererToRender(this);
 }
 
-void SOC_Renderer::GetRenderData()
+void SOC_Renderer::SetModel()
 {
-	std::cout << "Render Object" << std::endl;
+
+}
+
+unsigned int SOC_Renderer::GetRenderBuffer()
+{
+	return renderModel->GetRenderBuffer();
+}
+
+std::vector<unsigned int> SOC_Renderer::GetIndices()
+{
+	return renderModel->GetIndices();
 }

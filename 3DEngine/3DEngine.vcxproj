@@ -131,29 +131,46 @@
     <ClCompile Include="3DEngine.cpp" />
     <ClCompile Include="glad.c" />
     <ClCompile Include="Source\Engine\Engine.cpp" />
-    <ClCompile Include="Source\Engine\EngineScene.cpp" />
+    <ClCompile Include="Source\Engine\SceneHolder.cpp" />
     <ClCompile Include="Source\Engine\SceneObjects\Components\SceneObjectComponent.cpp" />
+    <ClCompile Include="Source\Engine\SceneObjects\Components\SOC_Camera.cpp" />
     <ClCompile Include="Source\Engine\SceneObjects\Components\SOC_Renderer.cpp" />
     <ClCompile Include="Source\Engine\SceneObjects\SceneObject.cpp" />
     <ClCompile Include="Source\Engine\SceneObjects\Transform.cpp" />
+    <ClCompile Include="Source\Engine\SceneViewport.cpp" />
+    <ClCompile Include="Source\Rendering\Model\RenderModel.cpp" />
+    <ClCompile Include="Source\Rendering\OpenGL\Model\RenderModel_OpenGL.cpp" />
+    <ClCompile Include="Source\Rendering\OpenGL\SOC\SOC_Renderer_OpenGL.cpp" />
     <ClCompile Include="Source\Rendering\RenderEngine.cpp" />
     <ClCompile Include="Source\Rendering\RenderingManager.cpp" />
     <ClCompile Include="Source\Rendering\RE_OpenGL.cpp" />
+    <ClCompile Include="Source\Rendering\Shaders\Shader.cpp" />
     <ClCompile Include="Source\Singleton.cpp" />
     <ClCompile Include="stb_image.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Source\Engine\Engine.h" />
-    <ClInclude Include="Source\Engine\EngineScene.h" />
+    <ClInclude Include="Source\Engine\SceneHolder.h" />
     <ClInclude Include="Source\Engine\SceneObjects\Components\SceneObjectComponent.h" />
+    <ClInclude Include="Source\Engine\SceneObjects\Components\SOC_Camera.h" />
     <ClInclude Include="Source\Engine\SceneObjects\Components\SOC_Renderer.h" />
     <ClInclude Include="Source\Engine\SceneObjects\SceneObject.h" />
     <ClInclude Include="Source\Engine\SceneObjects\Transform.h" />
+    <ClInclude Include="Source\Engine\SceneViewport.h" />
+    <ClInclude Include="Source\Rendering\Data\VertexData.h" />
+    <ClInclude Include="Source\Rendering\Model\RenderModel.h" />
+    <ClInclude Include="Source\Rendering\OpenGL\Model\RenderModel_OpenGL.h" />
+    <ClInclude Include="Source\Rendering\OpenGL\SOC\SOC_Renderer_OpenGL.h" />
     <ClInclude Include="Source\Rendering\RenderEngine.h" />
     <ClInclude Include="Source\Rendering\RenderingManager.h" />
     <ClInclude Include="Source\Rendering\RE_OpenGL.h" />
+    <ClInclude Include="Source\Rendering\Shaders\Shader.h" />
     <ClInclude Include="Source\Singleton.h" />
     <ClInclude Include="stb_image.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Source\Rendering\Shaders\BasicShader.fs" />
+    <None Include="Source\Rendering\Shaders\BasicShader.vs" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
