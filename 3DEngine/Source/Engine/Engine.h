@@ -7,7 +7,7 @@
 
 #pragma once
 class GLFWwindow;
-class RenderingManager;
+class RenderSystem;
 class SceneHolder;
 class SceneViewport;
 
@@ -72,7 +72,7 @@ private :
 	/// <summary>
 	/// Pointer to the Rendering Manager.
 	/// </summary>
-	std::unique_ptr<RenderingManager> renderingManager;
+	std::unique_ptr<RenderSystem> renderSystem;
 
 	/// <summary>
 	/// Pointer to the current loaded scene.

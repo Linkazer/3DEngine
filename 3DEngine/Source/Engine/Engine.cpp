@@ -3,6 +3,7 @@
 #include <iostream>
 #include <GLFW\glfw3.h>
 
+#include "Rendering\RenderSystem.h"
 #include "Engine\SceneHolder.h"
 #include "Engine\SceneViewport.h"
 
@@ -15,7 +16,7 @@ void UpdateEngineWindowSize(GLFWwindow* window, int width, int height);
 
 Engine::Engine()
 {
-    renderingManager = std::make_unique<RenderingManager>();
+    renderSystem = std::make_unique<RenderSystem>();
     currentScene = std::make_unique<SceneHolder>();
     currentViewport = std::make_unique<SceneViewport>();
 }
@@ -58,6 +59,11 @@ bool Engine::Initialize()
     //Init other Managers
     // - Note : Vérifier qu'ils soient bien initalisé eux aussi. Si non, on renvoie une erreur et on initialise pas le moteur
 
+    if (!renderSystem->Initialize())
+    {
+        return false;
+    }
+
     for (int i = 0; i < 3; i++)
     {
         SceneObject* toAdd = new SceneObject();
@@ -70,7 +76,10 @@ bool Engine::Initialize()
 
 void Engine::Clean()
 {
-    
+    if (renderSystem != nullptr)
+    {
+        renderSystem->Clean();
+    }
 }
 
 void Engine::Quit()
@@ -92,7 +101,7 @@ void Engine::LateUpdate(float deltaTime)
 
 void Engine::Render()
 {
-    
+    renderSystem->Render(*window);
 }
 
 void UpdateEngineWindowSize(GLFWwindow* window, int width, int height)
