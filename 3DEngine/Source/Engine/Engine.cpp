@@ -3,15 +3,11 @@
 #include <iostream>
 #include <GLFW\glfw3.h>
 
-#include "Rendering\RenderingManager.h"
 #include "Engine\SceneHolder.h"
 #include "Engine\SceneViewport.h"
 
 //Tests
 #include "Engine\SceneObjects\SceneObject.h"
-#include "Engine\SceneObjects\Components\SOC_Renderer.h"
-#include "Rendering\RE_OpenGL.h"
-
 const int START_HEIGHT = 600;
 const int START_WIDTH = 800;
 
@@ -62,16 +58,9 @@ bool Engine::Initialize()
     //Init other Managers
     // - Note : Vérifier qu'ils soient bien initalisé eux aussi. Si non, on renvoie une erreur et on initialise pas le moteur
 
-    if (!renderingManager->Initialize())
-    {
-        return false;
-    }
-
     for (int i = 0; i < 3; i++)
     {
         SceneObject* toAdd = new SceneObject();
-        SOC_Renderer* rnd = RE_OpenGL::CreateRendererStatic();
-        toAdd->AddComponent(*rnd);
 
         currentScene->AddObjectInScene(*toAdd);
     }
@@ -81,7 +70,7 @@ bool Engine::Initialize()
 
 void Engine::Clean()
 {
-    renderingManager->Clean();
+    
 }
 
 void Engine::Quit()
@@ -103,10 +92,7 @@ void Engine::LateUpdate(float deltaTime)
 
 void Engine::Render()
 {
-    if (window != nullptr)
-    {
-        renderingManager->Render(*window);
-    }
+    
 }
 
 void UpdateEngineWindowSize(GLFWwindow* window, int width, int height)
