@@ -11,9 +11,10 @@
 #include "Engine\SceneObjects\SceneObject.h"
 #include "Engine\SceneObjects\Components\SOC_Renderer.h"
 #include "Rendering\Mesh\MeshModel.h"
+#include "Engine\SceneObjects\Transform.h"
 
-const int START_HEIGHT = 600;
-const int START_WIDTH = 800;
+const int START_HEIGHT = 720;
+const int START_WIDTH = 1280;
 
 void UpdateEngineWindowSize(GLFWwindow* window, int width, int height);
 
@@ -53,6 +54,8 @@ bool Engine::Initialize()
         return false;
     }
 
+    currentViewport->Initialize(START_WIDTH, START_HEIGHT);
+
     glfwMakeContextCurrent(window);
     glfwSwapInterval(0); // Disable Vsyncs for FPS tests.
     glfwSetFramebufferSizeCallback(window, UpdateEngineWindowSize);
@@ -67,20 +70,18 @@ bool Engine::Initialize()
         return false;
     }
 
-    for (int i = 0; i < 3; i++)
-    {
-        SceneObject* toAdd = new SceneObject();
+    //TESTS
+    renderer = renderSystem->CreateRenderer();
+    mesh = renderSystem->CreateMeshModel();
+    sceneObjectTest = std::make_shared<SceneObject>();
 
-        std::shared_ptr<SOC_Renderer> renderer = renderSystem->CreateRenderer();
-        std::shared_ptr<MeshModel> mesh = renderSystem->CreateMeshModel();
+    mesh->LoadMesh();
+    renderer->SetModel(*mesh);
 
-        mesh->LoadMesh();
-        renderer->SetModel(*mesh);
+    sceneObjectTest->AddComponent(*renderer);
+    sceneObjectTest->GetTransform().SetPosition(glm::vec3(0.0f, 0.0f, -10.0f));
 
-        toAdd->AddComponent(*renderer);
-
-        currentScene->AddObjectInScene(*toAdd);
-    }
+    currentScene->AddObjectInScene(*sceneObjectTest);
 
     return true;
 }
@@ -103,6 +104,7 @@ void Engine::Quit()
 void Engine::Update(float deltaTime)
 {
     //Update Loop
+    sceneObjectTest->GetTransform().SetEulerAngles(sceneObjectTest->GetTransform().GetEulerAngles() + (glm::vec3(0.02f, 0.1f, 0.0f) * deltaTime));
 }
 
 void Engine::LateUpdate(float deltaTime)
@@ -112,7 +114,7 @@ void Engine::LateUpdate(float deltaTime)
 
 void Engine::Render()
 {
-    renderSystem->Render(*window);
+    renderSystem->Render(*window, *currentViewport);
 }
 
 void UpdateEngineWindowSize(GLFWwindow* window, int width, int height)

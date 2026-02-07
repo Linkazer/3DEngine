@@ -5,6 +5,7 @@
 
 #pragma once
 class GLFWwindow;
+class SceneViewport;
 class SOC_Renderer;
 class MeshModel;
 
@@ -17,7 +18,7 @@ public :
 	virtual bool Initialize() = 0;
 	virtual void Clean() = 0;
 
-	virtual void Render(GLFWwindow& window) = 0;
+	virtual void Render(GLFWwindow& window, SceneViewport& viewportToRender) = 0;
 
 	virtual std::shared_ptr<SOC_Renderer> CreateRenderer() = 0;
 	virtual std::shared_ptr<MeshModel> CreateMeshModel() = 0;

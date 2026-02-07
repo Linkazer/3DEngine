@@ -11,6 +11,11 @@ class RenderSystem;
 class SceneHolder;
 class SceneViewport;
 
+//Tests
+class SceneObject;
+class SOC_Renderer;
+class MeshModel;
+
 /// <summary>
 /// Contains all the main logic of the Engine, like initialisation, update loop, ...
 /// </summary>
@@ -80,6 +85,11 @@ private :
 	std::unique_ptr<SceneHolder> currentScene;
 
 	std::unique_ptr<SceneViewport> currentViewport; //CODE REVIEW : Voir où on pourrait gérer les fenêtres du moteur, et récupérer les viewports de là.
+
+	//Tests
+	std::shared_ptr<SceneObject> sceneObjectTest;
+	std::shared_ptr<SOC_Renderer> renderer;
+	std::shared_ptr<MeshModel> mesh;
 };
 
 #endif // !ENGINE_H

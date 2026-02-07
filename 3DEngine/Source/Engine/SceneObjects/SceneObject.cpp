@@ -33,7 +33,7 @@ void SceneObject::AddComponent(SceneObjectComponent& componentToAdd)
 	//REVIEW - Check if exist ? (On devrait pouvoir en avoir plusieurs du même type en même temps possible, et là on fait que le créer)
 	components.push_back(componentToAdd.CloneAsUniquePtr());
 
-	components[components.size() - 1]->Initialize();
+	components[components.size() - 1]->Initialize(this);
 }
 
 void SceneObject::RemoveComponent(SceneObjectComponent* componentToRemove)

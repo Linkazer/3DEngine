@@ -1,8 +1,10 @@
 #ifndef SCENEOBJECTCOMPONENT_H
 #define SCENEOBJECTCOMPONENT_H
 
-#pragma once
 #include <memory>
+
+#pragma once
+class SceneObject;
 
 /// <summary>
 /// Base class containing the common logic for SceneObjectComponents.
@@ -18,6 +20,8 @@ public :
 	/// </summary>
 	/// <returns></returns>
 	virtual std::unique_ptr <SceneObjectComponent> CloneAsUniquePtr() const;
+
+	void Initialize(SceneObject* nParentObject);
 
 	/// <summary>
 	/// Initialize the SceneObjectComponents. Called when it is added to a SceneObject or when the SceneObject is added to the scene.
@@ -36,6 +40,11 @@ public :
 	/// Handle the FixedUpdate loop logic of the SceneObjectComponents.
 	/// </summary>
 	virtual void FixedUpdate();
+
+	SceneObject* GetParentObject() const { return parentObject; }
+
+private :
+	SceneObject* parentObject;
 };
 
 #endif // !SCENEOBJECTCOMPONENT_H

@@ -22,6 +22,8 @@ public :
 
 	void ChangeSize(int nWidth, int nHeight);
 
+	SOC_Camera& GetCamera() { return *viewportCamera; }
+
 private :
 	int viewportHeight;
 	int viewportWidth;

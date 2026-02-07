@@ -14,6 +14,8 @@ public :
 
 	virtual void LoadMesh();
 
+	std::vector<unsigned int> GetIndices() { return indices; }
+
 protected :
 	std::vector<VertexData> vertices;
 	std::vector<unsigned int> indices;

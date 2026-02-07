@@ -30,6 +30,11 @@ int OpenGL_SOC_Renderer::GetVAO() const
     return mesh->GetVAO();
 }
 
+std::vector<unsigned int> OpenGL_SOC_Renderer:: GetIndices() const
+{
+    return mesh->GetIndices();
+}
+
 void OpenGL_SOC_Renderer::SetModel(MeshModel& meshToSet)
 {
     mesh = dynamic_cast<OpenGL_MeshModel*>(&meshToSet);

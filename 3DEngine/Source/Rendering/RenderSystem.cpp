@@ -30,9 +30,9 @@ void RenderSystem::Clean()
 	}
 }
 
-void RenderSystem::Render(GLFWwindow& window)
+void RenderSystem::Render(GLFWwindow& window, SceneViewport& viewportToRender)
 {
-	renderAPI->Render(window);
+	renderAPI->Render(window, viewportToRender);
 }
 
 std::shared_ptr<SOC_Renderer> RenderSystem::CreateRenderer()

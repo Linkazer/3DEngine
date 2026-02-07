@@ -8,6 +8,7 @@
 #pragma once
 class RenderAPI;
 class GLFWwindow;
+class SceneViewport;
 class SOC_Renderer;
 class MeshModel;
 
@@ -20,7 +21,7 @@ public :
 	bool Initialize();
 	void Clean();
 
-	void Render(GLFWwindow& window);
+	void Render(GLFWwindow& window, SceneViewport& viewportToRender);
 
 	std::shared_ptr<SOC_Renderer> CreateRenderer();
 	std::shared_ptr<MeshModel> CreateMeshModel();

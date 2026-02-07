@@ -21,7 +21,7 @@ public :
 	/// Get the Transform of the SceneObject.
 	/// </summary>
 	/// <returns>The Transform of the SceneObject.</returns>
-	inline Transform& GetTransform() { return *(transform.get()); }
+	inline Transform& GetTransform() { return *transform; }
 
 	/// <summary>
 	/// Initialize the SceneObject. Called when it is added to the scene.

@@ -13,6 +13,12 @@ std::unique_ptr<SceneObjectComponent> SceneObjectComponent::CloneAsUniquePtr(voi
 	return std::make_unique<SceneObjectComponent>(*this);
 }
 
+void SceneObjectComponent::Initialize(SceneObject* nParentObject)
+{
+	parentObject = nParentObject;
+	Initialize();
+}
+
 void SceneObjectComponent::Initialize()
 {
 }
