@@ -48,6 +48,5 @@ void OpenGL_MeshModel::LoadMesh()
 
 unsigned int OpenGL_MeshModel::GetVAO() const
 {
-	std::cout << "Test VAO Model" << std::endl;
 	return VAO;
 }

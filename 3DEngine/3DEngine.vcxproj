@@ -130,6 +130,7 @@
   <ItemGroup>
     <ClCompile Include="3DEngine.cpp" />
     <ClCompile Include="glad.c" />
+    <ClCompile Include="InputSystem.cpp" />
     <ClCompile Include="Source\Engine\Engine.cpp" />
     <ClCompile Include="Source\Engine\SceneHolder.cpp" />
     <ClCompile Include="Source\Engine\SceneObjects\Components\SceneObjectComponent.cpp" />
@@ -149,6 +150,7 @@
     <ClCompile Include="stb_image.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="InputSystem.h" />
     <ClInclude Include="Source\Engine\Engine.h" />
     <ClInclude Include="Source\Engine\SceneHolder.h" />
     <ClInclude Include="Source\Engine\SceneObjects\Components\SceneObjectComponent.h" />

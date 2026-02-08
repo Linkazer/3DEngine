@@ -33,8 +33,6 @@ void SceneHolder::AddObjectInScene(SceneObject& objectToAdd)
 	objectToAdd.Initialize();
 
 	objectsInScene.push_back(&objectToAdd);
-
-	std::cout << "Add : " << objectsInScene.size() << std::endl;
 }
 
 void SceneHolder::RemoveObjectInScene(SceneObject& objectToRemove)
@@ -43,8 +41,6 @@ void SceneHolder::RemoveObjectInScene(SceneObject& objectToRemove)
 	if (it != end(objectsInScene))
 	{
 		objectsInScene.erase(it);
-
-		std::cout << "Remove : " << objectsInScene.size() << std::endl;
 	}
 }
 

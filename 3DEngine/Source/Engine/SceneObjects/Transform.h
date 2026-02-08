@@ -1,8 +1,8 @@
 #ifndef TRANSFORM_H
 #define TRANSFORM_H
 
-#include <glm\glm.hpp>
-#include <glm\gtc\quaternion.hpp>
+#include <glm/glm.hpp>
+#include <glm/gtc/quaternion.hpp>
 
 #pragma once
 /// <summary>
@@ -12,46 +12,48 @@ class Transform
 {
 public :
 	Transform();
-	~Transform();
+	~Transform() = default;
 
 	/// <summary>
 	/// Set the position of the SceneObject in the world.
 	/// </summary>
 	/// <param name="newPosition">The position to set.</param>
-	void SetPosition(glm::vec3 newPosition);
+	void SetPosition(const glm::vec3& newPosition);
 	/// <summary>
 	/// Get the position of the SceneObject in the world.
 	/// </summary>
 	/// <returns>The position of the SceneObject in the world.</returns>
-	glm::vec3 GetPosition() const;
+	const glm::vec3& GetPosition() const;
 
 	/// <summary>
 	/// Set the scale of the SceneObject.
 	/// </summary>
 	/// <param name="newScale">The new scale of the SceneObject.</param>
-	void SetScale(glm::vec3 newScale);
+	void SetScale(const glm::vec3& newScale);
 	/// <summary>
 	/// Get the scale of the SceneObject.
 	/// </summary>
 	/// <returns>The scale of the SceneObject.</returns>
-	glm::vec3 GetScale() const;
+	const glm::vec3& GetScale() const;
 
 	/// <summary>
 	/// Set the rotation of the SceneObject by its euler angles.
 	/// </summary>
 	/// <param name="newEulerAngles">The euler angles wanted.</param>
-	void SetEulerAngles(glm::vec3 newEulerAngles);
+	void SetEulerAngles(const glm::vec3& newEulerAngles);
 	/// <summary>
 	/// Get the euler angles of the SceneObject.
 	/// </summary>
 	/// <returns>The euler angles of the SceneObject.</returns>
 	glm::vec3 GetEulerAngles() const;
 
+	void Rotate(const glm::vec3& rotationToApply, bool rotateLocal = true);
+
 	/// <summary>
 	/// Get the Model matrix corresponding to the position, rotation and scale of the Transform.
 	/// </summary>
 	/// <returns>The Model matrix of the SceneObject.</returns>
-	glm::mat4 GetModelMatrix();
+	const glm::mat4& GetModelMatrix();
 
 	glm::vec3 GetForwardVector() const;
 	glm::vec3 GetRightVector() const;
@@ -59,10 +61,12 @@ public :
 
 private :
 	glm::vec3 position;
-	glm::vec3 eulerAngles;
+	glm::quat rotation;
 	glm::vec3 scale;
 
 	glm::mat4 modelMatrix;
+
+	glm::quat EulerToQuat(const glm::vec3& euler);
 };
 
 #endif // !TRANSFORM_H

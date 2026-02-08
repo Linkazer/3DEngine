@@ -104,7 +104,7 @@ void Engine::Quit()
 void Engine::Update(float deltaTime)
 {
     //Update Loop
-    sceneObjectTest->GetTransform().SetEulerAngles(sceneObjectTest->GetTransform().GetEulerAngles() + (glm::vec3(0.02f, 0.1f, 0.0f) * deltaTime));
+    sceneObjectTest->GetTransform().Rotate(glm::vec3(0.0f, 0.1f, 0.0f) * deltaTime);
 }
 
 void Engine::LateUpdate(float deltaTime)
