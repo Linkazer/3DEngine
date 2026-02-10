@@ -8,6 +8,7 @@
 #pragma once
 class GLFWwindow;
 class RenderSystem;
+class InputSystem;
 class SceneHolder;
 class SceneViewport;
 
@@ -78,6 +79,7 @@ private :
 	/// Pointer to the Rendering Manager.
 	/// </summary>
 	std::unique_ptr<RenderSystem> renderSystem;
+	std::unique_ptr<InputSystem> inputSystem;
 
 	/// <summary>
 	/// Pointer to the current loaded scene.

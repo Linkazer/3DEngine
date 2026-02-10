@@ -4,6 +4,8 @@
 #include <GLFW\glfw3.h>
 
 #include "Rendering\RenderSystem.h"
+#include "Engine\InputSystem\InputSystem.h"
+
 #include "Engine\SceneHolder.h"
 #include "Engine\SceneViewport.h"
 
@@ -16,11 +18,18 @@
 const int START_HEIGHT = 720;
 const int START_WIDTH = 1280;
 
+void TESTInput()
+{
+    std::cout << "Input has been done" << std::endl;
+}
+
 void UpdateEngineWindowSize(GLFWwindow* window, int width, int height);
 
 Engine::Engine()
 {
     renderSystem = std::make_unique<RenderSystem>();
+    inputSystem = std::make_unique<InputSystem>();
+
     currentScene = std::make_unique<SceneHolder>();
     currentViewport = std::make_unique<SceneViewport>();
 }
@@ -70,6 +79,11 @@ bool Engine::Initialize()
         return false;
     }
 
+    if (!inputSystem->Initialize(window))
+    {
+        return false;
+    }
+
     //TESTS
     renderer = renderSystem->CreateRenderer();
     mesh = renderSystem->CreateMeshModel();
@@ -83,8 +97,11 @@ bool Engine::Initialize()
 
     currentScene->AddObjectInScene(*sceneObjectTest);
 
+    inputSystem->AddKeyActionCallback(GLFW_KEY_Z, 0, GLFW_PRESS, TESTInput);
+
     return true;
 }
+
 
 void Engine::Clean()
 {

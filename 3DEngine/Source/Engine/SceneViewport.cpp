@@ -5,6 +5,9 @@
 #include "Engine\SceneObjects\Transform.h"
 #include "Engine\SceneObjects\Components\SOC_Camera.h"
 
+//TEST
+#include "Engine\InputSystem\InputSystem.h"
+
 SceneViewport::SceneViewport()
 {
 	viewportHeight = 0;
@@ -48,4 +51,29 @@ void SceneViewport::ChangeSize(int nWidth, int nHeight)
 	viewportHeight = nHeight;
 
 	glViewport(0, 0, viewportWidth, viewportHeight);
+}
+
+void SceneViewport::MoveToward(float x, float z)
+{
+	viewportTransform->SetPosition(viewportTransform->GetPosition() + glm::vec3(x, 0.0f, z));
+}
+
+void SceneViewport::MoveForward()
+{
+	MoveToward(0.0f, -1.0f);
+}
+
+void SceneViewport::MoveBackward()
+{
+	MoveToward(0.0f, 1.0f);
+}
+
+void SceneViewport::MoveRight()
+{
+	MoveToward(1.0f, 0.0f);
+}
+
+void SceneViewport::MoveLeft()
+{
+	MoveToward(-1.0f, 0.0f);
 }

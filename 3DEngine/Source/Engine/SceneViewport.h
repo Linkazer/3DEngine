@@ -24,6 +24,13 @@ public :
 
 	SOC_Camera& GetCamera() { return *viewportCamera; }
 
+	//TEST
+	void MoveToward(float x, float z);
+	void MoveForward();
+	void MoveBackward();
+	void MoveRight();
+	void MoveLeft();
+
 private :
 	int viewportHeight;
 	int viewportWidth;
