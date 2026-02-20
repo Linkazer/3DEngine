@@ -1,11 +1,8 @@
-#ifndef ENGINE_H
-#define ENGINE_H
+#pragma once
 
 #include <memory>
-
 #include "Singleton.h"
 
-#pragma once
 class GLFWwindow;
 class RenderSystem;
 class InputSystem;
@@ -24,13 +21,13 @@ class Engine : public Singleton<Engine>
 {
 public :
 	Engine();
-	virtual ~Engine();
+	~Engine() = default;
 
 	/// <summary>
 	/// Initialize the Engine.
 	/// </summary>
 	/// <returns>If the Engine has not been correctly initialized, return FALSE.</returns>
-	bool Initialize();
+	[[nodiscard]] bool Initialize();
 	/// <summary>
 	/// Clean what needs to be clean in the Engine before exiting the engine.
 	/// </summary>
@@ -43,18 +40,18 @@ public :
 	/// <summary>
 	/// Handle the Input Events loop.
 	/// </summary>
-	void InputEvents();
+	void ProcessInputs();
 
 	/// <summary>
 	/// Handle the Update loop.
 	/// </summary>
 	/// <param name="deltaTime">The time between the current Update and the last one.</param>
-	void Update(float deltaTime);
+	void Update(float dt);
 	/// <summary>
 	/// Called once the Update loop is finished.
 	/// </summary>
 	/// <param name="deltaTime">The time between the current Update and the last one.</param>
-	void LateUpdate(float deltaTime);
+	void LateUpdate(float dt);
 
 	/// <summary>
 	/// Handle the Render loop.
@@ -63,17 +60,21 @@ public :
 
 	void UpdateWindowSize(GLFWwindow* window, int width, int height);
 
+	static float DeltaTime();
+
 	/// <summary>
 	/// Check if the Engine is running.
 	/// </summary>
 	/// <returns>TRUE if the Engine is running. Otherwise, FALSE.</returns>
-	bool IsRunning();
+	bool IsRunning() const;
 
 private :
 	/// <summary>
 	/// The current Window used by the engine.
 	/// </summary>
 	GLFWwindow* window;
+
+	float deltaTime;
 
 	/// <summary>
 	/// Pointer to the Rendering Manager.
@@ -88,10 +89,8 @@ private :
 
 	std::unique_ptr<SceneViewport> currentViewport; //CODE REVIEW : Voir où on pourrait gérer les fenêtres du moteur, et récupérer les viewports de là.
 
-	//Tests
+	//CODE REVIEW : Tests
 	std::shared_ptr<SceneObject> sceneObjectTest;
 	std::shared_ptr<SOC_Renderer> renderer;
 	std::shared_ptr<MeshModel> mesh;
 };
-
-#endif // !ENGINE_H

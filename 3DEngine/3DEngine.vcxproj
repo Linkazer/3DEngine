@@ -133,7 +133,9 @@
     <ClCompile Include="glad.c" />
     <ClCompile Include="Source\Engine\Delegate.cpp" />
     <ClCompile Include="Source\Engine\Engine.cpp" />
+    <ClCompile Include="Source\Engine\InputSystem\IInputProvider.cpp" />
     <ClCompile Include="Source\Engine\InputSystem\InputSystem.cpp" />
+    <ClCompile Include="Source\Engine\InputSystem\Providers\GLFW\GLFWInputProvider.cpp" />
     <ClCompile Include="Source\Engine\SceneHolder.cpp" />
     <ClCompile Include="Source\Engine\SceneObjects\Components\SceneObjectComponent.cpp" />
     <ClCompile Include="Source\Engine\SceneObjects\Components\SOC_Camera.cpp" />
@@ -154,8 +156,11 @@
   <ItemGroup>
     <ClInclude Include="Source\Engine\Delegate.h" />
     <ClInclude Include="Source\Engine\Engine.h" />
+    <ClInclude Include="Source\Engine\InputSystem\IInputProvider.h" />
+    <ClInclude Include="Source\Engine\InputSystem\InputKey.h" />
     <ClInclude Include="Source\Engine\InputSystem\InputSystem.h" />
-    <ClInclude Include="Source\Engine\InputSystem\KeyAction.h" />
+    <ClInclude Include="Source\Engine\InputSystem\KeyInput.h" />
+    <ClInclude Include="Source\Engine\InputSystem\Providers\GLFW\GLFWInputProvider.h" />
     <ClInclude Include="Source\Engine\SceneHolder.h" />
     <ClInclude Include="Source\Engine\SceneObjects\Components\SceneObjectComponent.h" />
     <ClInclude Include="Source\Engine\SceneObjects\Components\SOC_Camera.h" />

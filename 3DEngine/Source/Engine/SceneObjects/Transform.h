@@ -48,6 +48,7 @@ public :
 	glm::vec3 GetEulerAngles() const;
 
 	void Rotate(const glm::vec3& rotationToApply, bool rotateLocal = true);
+	void Rotate(float pitch, float yaw, float roll);
 
 	/// <summary>
 	/// Get the Model matrix corresponding to the position, rotation and scale of the Transform.

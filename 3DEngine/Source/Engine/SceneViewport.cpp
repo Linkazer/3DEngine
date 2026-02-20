@@ -7,14 +7,24 @@
 
 //TEST
 #include "Engine\InputSystem\InputSystem.h"
+#include "Engine\InputSystem\InputKey.h"
+#include "Engine\Delegate.h"
+#include "Engine\Engine.h"
+#include <iostream>
+#include <algorithm>
 
 SceneViewport::SceneViewport()
 {
-	viewportHeight = 0;
-	viewportWidth = 0;
-
 	viewportTransform = std::make_unique<Transform>();
 	viewportCamera = std::make_unique<SOC_Camera>();
+
+	moveForwardCallback = {};
+	moveBackwardCallback = {};
+	moveRightCallback = {};
+	moveLeftCallback = {};
+
+	lastMousePos = glm::vec2(0.0f, 0.0f);
+	currentMousePos = lastMousePos;
 }
 
 SceneViewport::~SceneViewport()
@@ -27,17 +37,45 @@ void SceneViewport::Initialize(int width, int height)
 
 	viewportCamera->Initialize();
 	viewportCamera->SetTransform(viewportTransform.get());
+
+	moveForwardCallback = InputSystem::AddKeyInputCallback({ InputKey::W, InputModifier::None }, InputEvent::Performed, [this]() {MoveForward(1.0f); });
+	moveBackwardCallback = InputSystem::AddKeyInputCallback({ InputKey::S, InputModifier::None }, InputEvent::Performed, [this]() {MoveForward(-1.0f); });
+	moveRightCallback = InputSystem::AddKeyInputCallback({ InputKey::D, InputModifier::None }, InputEvent::Performed, [this]() {MoveSideway(1.0f); });
+	moveLeftCallback = InputSystem::AddKeyInputCallback({ InputKey::A, InputModifier::None }, InputEvent::Performed, [this]() {MoveSideway(-1.0f); });
+
+	InputSystem::ShowMouse(false);
 }
 
 void SceneViewport::Clean() 
 {
+	InputSystem::RemoveKeyInputCallback({ InputKey::W, InputModifier::None }, InputEvent::Performed, moveForwardCallback);
+	InputSystem::RemoveKeyInputCallback({ InputKey::S, InputModifier::None }, InputEvent::Performed, moveBackwardCallback);
+	InputSystem::RemoveKeyInputCallback({ InputKey::D, InputModifier::None }, InputEvent::Performed, moveRightCallback);
+	InputSystem::RemoveKeyInputCallback({ InputKey::A, InputModifier::None }, InputEvent::Performed, moveLeftCallback);
+
 	//Clean Camera
 	//Clean transform
 }
 
 void SceneViewport::Update()
 {
-	//Update Loop for inputs, movement or elses
+	currentMousePos = InputSystem::GetMousePosition();
+
+	//CODE REVIEW : Faire en sorte que ce ne soit vrai que quand on appuit sur une touche. (Un GetKey pour l'InputSystem serait peut-être bien)
+	if (currentMousePos != lastMousePos)
+	{
+		glm::vec2 mouseDirection = currentMousePos - lastMousePos;
+		mouseDirection = glm::normalize(mouseDirection) * cameraRotationSpeed * Engine::DeltaTime();
+
+		pitch -= mouseDirection.y;
+		yaw -= mouseDirection.x;
+
+		viewportTransform->Rotate(pitch, yaw, 0.0f);
+
+		//pitch = std::clamp(pitch, -89.0f, 89.0f); //Lock l'angle de caméra pour éviter de la retourner
+	}
+
+	lastMousePos = currentMousePos;
 }
 
 void SceneViewport::Render()
@@ -53,27 +91,12 @@ void SceneViewport::ChangeSize(int nWidth, int nHeight)
 	glViewport(0, 0, viewportWidth, viewportHeight);
 }
 
-void SceneViewport::MoveToward(float x, float z)
+void SceneViewport::MoveForward(float value)
 {
-	viewportTransform->SetPosition(viewportTransform->GetPosition() + glm::vec3(x, 0.0f, z));
+	viewportTransform->SetPosition(viewportTransform->GetPosition() + viewportTransform->GetForwardVector() * value * cameraSpeed * Engine::DeltaTime());
 }
 
-void SceneViewport::MoveForward()
+void SceneViewport::MoveSideway(float value)
 {
-	MoveToward(0.0f, -1.0f);
-}
-
-void SceneViewport::MoveBackward()
-{
-	MoveToward(0.0f, 1.0f);
-}
-
-void SceneViewport::MoveRight()
-{
-	MoveToward(1.0f, 0.0f);
-}
-
-void SceneViewport::MoveLeft()
-{
-	MoveToward(-1.0f, 0.0f);
+	viewportTransform->SetPosition(viewportTransform->GetPosition() + viewportTransform->GetRightVector() * value * cameraSpeed * Engine::DeltaTime());
 }

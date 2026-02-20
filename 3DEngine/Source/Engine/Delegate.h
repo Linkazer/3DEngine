@@ -1,21 +1,21 @@
 #pragma once
 #include <functional>
 #include <vector>
+#include <cstddef>
 
-struct Handle
+struct DelegateHandle
 {
 	std::size_t id;
 };
-
 
 template<typename ReturnType, typename... Args>
 class Delegate
 {
 public :
 
-	Handle operator+=(const std::function<ReturnType(Args...)>& func)
+	DelegateHandle operator+=(const std::function<ReturnType(Args...)>& func)
 	{
-		Handle toReturn;
+		DelegateHandle toReturn;
 		toReturn.id = ++nextId;
 
 		callbacks.push_back({ toReturn.id, std::move(func) });
@@ -23,7 +23,7 @@ public :
 		return toReturn;
 	}
 
-	void operator-=(const Handle& handle)
+	void operator-=(const DelegateHandle& handle)
 	{
 		std::erase_if(callbacks, [&](auto& c) {return c.first == handle.id; });
 	}
@@ -32,7 +32,7 @@ public :
 	{
 		for (auto& [id, func] : callbacks)
 		{
-			func();
+			func(std::forward<Args>(args)...);
 		}
 	}
 
@@ -40,3 +40,4 @@ private :
 	std::vector<std::pair<std::size_t, std::function<ReturnType(Args...)>>> callbacks;
 	std::size_t nextId;
 };
+

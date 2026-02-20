@@ -18,11 +18,6 @@
 const int START_HEIGHT = 720;
 const int START_WIDTH = 1280;
 
-void TESTInput()
-{
-    std::cout << "Input has been done" << std::endl;
-}
-
 void UpdateEngineWindowSize(GLFWwindow* window, int width, int height);
 
 Engine::Engine()
@@ -32,11 +27,6 @@ Engine::Engine()
 
     currentScene = std::make_unique<SceneHolder>();
     currentViewport = std::make_unique<SceneViewport>();
-}
-
-Engine::~Engine()
-{
-    
 }
 
 bool Engine::Initialize()
@@ -63,8 +53,6 @@ bool Engine::Initialize()
         return false;
     }
 
-    currentViewport->Initialize(START_WIDTH, START_HEIGHT);
-
     glfwMakeContextCurrent(window);
     glfwSwapInterval(0); // Disable Vsyncs for FPS tests.
     glfwSetFramebufferSizeCallback(window, UpdateEngineWindowSize);
@@ -84,7 +72,9 @@ bool Engine::Initialize()
         return false;
     }
 
-    //TESTS
+    currentViewport->Initialize(START_WIDTH, START_HEIGHT);
+
+    //CODE REVIEW : TESTS
     renderer = renderSystem->CreateRenderer();
     mesh = renderSystem->CreateMeshModel();
     sceneObjectTest = std::make_shared<SceneObject>();
@@ -96,8 +86,6 @@ bool Engine::Initialize()
     sceneObjectTest->GetTransform().SetPosition(glm::vec3(0.0f, 0.0f, -10.0f));
 
     currentScene->AddObjectInScene(*sceneObjectTest);
-
-    inputSystem->AddKeyActionCallback(GLFW_KEY_Z, 0, GLFW_PRESS, TESTInput);
 
     return true;
 }
@@ -118,13 +106,16 @@ void Engine::Quit()
     glfwTerminate();
 }
 
-void Engine::Update(float deltaTime)
+void Engine::Update(float dt)
 {
+    deltaTime = dt;
     //Update Loop
-    sceneObjectTest->GetTransform().Rotate(glm::vec3(0.0f, 0.1f, 0.0f) * deltaTime);
+    currentViewport->Update();
+
+    sceneObjectTest->GetTransform().Rotate(glm::vec3(0.0f, 90.0f, 0.0f) * deltaTime);
 }
 
-void Engine::LateUpdate(float deltaTime)
+void Engine::LateUpdate(float dt)
 {
     //Late Update Loop
 }
@@ -145,13 +136,10 @@ void Engine::UpdateWindowSize(GLFWwindow* window, int width, int height)
     currentViewport->ChangeSize(width, height);
 }
 
-
-void Engine::InputEvents()
+void Engine::ProcessInputs()
 {
     //Input handling
-
-    //Temp - Quit input
-    glfwPollEvents();
+    inputSystem->InputEvents();
 
     //REVIEW : See where we could put the Quit input
     if (glfwGetKey(window, GLFW_KEY_ESCAPE) == GLFW_PRESS)
@@ -161,7 +149,12 @@ void Engine::InputEvents()
     //End Temp - Quit input
 }
 
-bool Engine::IsRunning()
+float Engine::DeltaTime()
+{
+    return GetInstance()->deltaTime;
+}
+
+bool Engine::IsRunning() const
 {
     return !glfwWindowShouldClose(window);
 }

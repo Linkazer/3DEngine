@@ -4,6 +4,7 @@
 #include <GLFW\glfw3.h>
 
 #include "Engine\Engine.h"
+#include <chrono>
 
 int main()
 {
@@ -16,15 +17,20 @@ int main()
         return -1;
     }
 
-    float lastTick = (float)glfwGetTime();
-    float currentTick = lastTick;
+    float deltaTime = 0.0f;
+    std::chrono::steady_clock::time_point currentTime;
+    std::chrono::steady_clock::time_point lastTime = std::chrono::high_resolution_clock::now();
 
     //Engine loop
     while (engine->IsRunning())
     {
-        engine->InputEvents();
-        engine->Update(currentTick);
-        engine->LateUpdate(currentTick);
+        currentTime = std::chrono::high_resolution_clock::now();
+        deltaTime = std::chrono::duration<float>(currentTime - lastTime).count();
+        lastTime = currentTime;
+
+        engine->ProcessInputs();
+        engine->Update(deltaTime);
+        engine->LateUpdate(deltaTime);
         engine->Render();
     }
 

@@ -1,3 +1,4 @@
+#pragma once
 #include "Singleton.h"
 
 #include <map>
@@ -5,12 +6,23 @@
 #include <functional>
 #include <memory>
 
-#pragma once
-class KeyAction;
-class GLFWwindow;
-template<typename ReturnType, typename... Args>
-class Delegate;
-class Handle;
+#include <glm\glm.hpp>
+
+#include "Engine\Delegate.h"
+
+#include "Engine\InputSystem\InputKey.h"
+#include "Engine\InputSystem\KeyInput.h"
+
+class GLFWwindow; //CODE REVIEW : Voir pour éviter d'avoir une GLFW window. Il faudrait sûrement passer par une classe intermédiaire comme pour le système d'input.
+class IInputProvider;
+
+
+struct KeyInputEvents
+{
+	Delegate<void> startedDelegate;
+	Delegate<void> performedDelegate;
+	Delegate<void> canceledDelegate;
+};
 
 class InputSystem : public Singleton<InputSystem>
 {
@@ -23,14 +35,19 @@ public :
 
 	void InputEvents();
 
-	bool GetKey(int keyID);
+	static DelegateHandle AddKeyInputCallback(const KeyInput& input, InputEvent event, std::function<void()> callback);
+	static void RemoveKeyInputCallback(const KeyInput& input, InputEvent event, const DelegateHandle& handle);
 
-	static void AddKeyActionCallback(int keyID, int modID, int actionID, std::function<void()> callback);
-	static void RemoveKeyActionCallback(int keyID, int modID, int actionID, const Handle& callbackHandle);
+	static const glm::vec2& GetMousePosition();
+	static void ShowMouse(bool show);
 
 private :
-	std::map<KeyAction, std::unique_ptr<Delegate<void>>> keyActionEvents;
+	std::map<KeyInput, KeyInputEvents> keyInputEvents;
+	std::vector<KeyInput> pressedKeys;
 
-	static void ProcessKeyInput(GLFWwindow* window, int key, int scancode, int action, int mods);
+	std::unique_ptr<IInputProvider> inputProvider;
+
+	void OnStartInput(const KeyInput& input);
+	void OnReleaseInput(const KeyInput& input);
 };
 

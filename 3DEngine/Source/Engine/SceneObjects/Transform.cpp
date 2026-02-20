@@ -53,6 +53,15 @@ void Transform::Rotate(const glm::vec3& rotationToApply, bool rotateLocal)
 	}
 }
 
+void Transform::Rotate(float pitch, float yaw, float roll)
+{
+	glm::qua qPitch = glm::angleAxis(glm::radians(pitch), glm::vec3(1, 0, 0));
+	glm::qua qYaw = glm::angleAxis(glm::radians(yaw), glm::vec3(0, 1, 0));
+	glm::qua qRoll = glm::angleAxis(glm::radians(roll), glm::vec3(0, 0, 1));
+
+	rotation = qRoll * qYaw * qPitch;
+}
+
 
 const glm::mat4& Transform::GetModelMatrix()
 {
