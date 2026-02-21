@@ -4,17 +4,10 @@
 
 #include "Engine\SceneObjects\Transform.h"
 
-SOC_Camera::SOC_Camera()
+SOC_Camera::SOC_Camera(SceneObject& nParentObject)
+	: SceneObjectComponent(nParentObject)
+	, transform(nullptr)
 {
-}
-
-SOC_Camera::~SOC_Camera()
-{
-}
-
-std::unique_ptr<SceneObjectComponent> SOC_Camera::CloneAsUniquePtr(void) const
-{
-	return std::make_unique<SOC_Camera>(*this);
 }
 
 void SOC_Camera::Initialize()
@@ -22,12 +15,12 @@ void SOC_Camera::Initialize()
 	
 }
 
-void SOC_Camera::Destroy()
+void SOC_Camera::OnDestroy()
 {
 	
 }
 
-glm::mat4 SOC_Camera::GetViewMatrix()
+glm::mat4 SOC_Camera::GetViewMatrix() const
 {
 	glm::mat4 view;
 	view = glm::lookAt(transform->GetPosition(), transform->GetPosition() + transform->GetForwardVector(), transform->GetUpVector());
@@ -35,7 +28,7 @@ glm::mat4 SOC_Camera::GetViewMatrix()
 	return view;
 }
 
-glm::mat4 SOC_Camera::GetProjectionMatrix()
+glm::mat4 SOC_Camera::GetProjectionMatrix() const
 {
 	glm::mat4 projection;
 	if (isPerspective)

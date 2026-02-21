@@ -1,45 +1,52 @@
 #include "SceneHolder.h"
 
-#include "Engine\SceneObjects\SceneObject.h"
-
 #include <iostream>
 
 SceneHolder::SceneHolder()
-{
-}
-
-SceneHolder::~SceneHolder()
+	: objectsInScene(std::vector<std::unique_ptr<SceneObject>>())
 {
 }
 
 void SceneHolder::Update()
 {
-	for (SceneObject* sceneObj : objectsInScene)
+	for (const auto& sceneObj : objectsInScene)
 	{
 		sceneObj->Update();
 	}
 }
 
-void SceneHolder::FixedUpdate()
+void SceneHolder::LateUpdate()
 {
-	for (SceneObject* sceneObj : objectsInScene)
+	for (const auto& sceneObj : objectsInScene)
 	{
-		sceneObj->FixedUpdate();
+		sceneObj->LateUpdate();
 	}
 }
 
-void SceneHolder::AddObjectInScene(SceneObject& objectToAdd)
+SceneObject& SceneHolder::CreateObjectInScene()
 {
-	objectToAdd.Initialize();
-
-	objectsInScene.push_back(&objectToAdd);
+	auto createdObject = std::make_unique<SceneObject>();
+	SceneObject& ref = *createdObject;
+	objectsInScene.push_back(std::move(createdObject));
+	return ref;
 }
 
-void SceneHolder::RemoveObjectInScene(SceneObject& objectToRemove)
+void SceneHolder::RemoveObjectFromScene(SceneObject& objectToRemove)
 {
-	auto it = std::find(begin(objectsInScene), end(objectsInScene), &objectToRemove);
-	if (it != end(objectsInScene))
+	RemoveObjectFromScene(&objectToRemove);
+}
+
+void SceneHolder::RemoveObjectFromScene(SceneObject* objectToRemove)
+{
+	auto it = std::remove_if(objectsInScene.begin(), objectsInScene.end(),
+		[objectToRemove](const std::unique_ptr<SceneObject>& ptr)
+		{
+			return ptr.get() == objectToRemove;
+		});
+
+	if (it != objectsInScene.end())
 	{
+		it->get()->Destroy();
 		objectsInScene.erase(it);
 	}
 }
@@ -48,6 +55,6 @@ void SceneHolder::TEST_RemoveAllObjects()
 {
 	while (objectsInScene.size() > 0)
 	{
-		RemoveObjectInScene(*(objectsInScene[0]));
+		RemoveObjectFromScene(*(objectsInScene[0]));
 	}
 }

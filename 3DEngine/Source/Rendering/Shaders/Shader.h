@@ -1,16 +1,14 @@
-#ifndef SHADER_H
-#define SHADER_H
+#pragma once
 
 #include <string>
 #include <glm/glm.hpp>
 #include <glad/glad.h>
 
-#pragma once
 class Shader
 {
 public:
 	explicit Shader(const char* vertexShaderPath, const char* fragmentShaderPath);
-	~Shader();
+	~Shader() = default;
 
 	void Use() const; //NOTE : A const function means this function can't change any member variable of the class.
 
@@ -31,4 +29,3 @@ private:
 
 	void CheckCompileError(GLuint shaderId, std::string type);
 };
-#endif // !SHADER_H

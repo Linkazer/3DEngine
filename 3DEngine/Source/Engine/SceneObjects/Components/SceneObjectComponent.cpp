@@ -1,21 +1,15 @@
 #include "SceneObjectComponent.h"
 
-SceneObjectComponent::SceneObjectComponent()
+#include <cassert>
+
+SceneObjectComponent::SceneObjectComponent(SceneObject& nParentObject)
+	: parentObject(&nParentObject)
 {
 }
 
-SceneObjectComponent::~SceneObjectComponent()
+void SceneObjectComponent::Initialize(SceneObject& nParentObject)
 {
-}
-
-std::unique_ptr<SceneObjectComponent> SceneObjectComponent::CloneAsUniquePtr(void) const
-{
-	return std::make_unique<SceneObjectComponent>(*this);
-}
-
-void SceneObjectComponent::Initialize(SceneObject* nParentObject)
-{
-	parentObject = nParentObject;
+	parentObject = &nParentObject;
 	Initialize();
 }
 
@@ -23,7 +17,7 @@ void SceneObjectComponent::Initialize()
 {
 }
 
-void SceneObjectComponent::Destroy()
+void SceneObjectComponent::OnDestroy()
 {
 }
 
@@ -31,6 +25,12 @@ void SceneObjectComponent::Update()
 {
 }
 
-void SceneObjectComponent::FixedUpdate()
+void SceneObjectComponent::LateUpdate()
 {
+}
+
+SceneObject& SceneObjectComponent::GetParentObject() const
+{
+	assert(parentObject != nullptr);
+	return *parentObject;
 }

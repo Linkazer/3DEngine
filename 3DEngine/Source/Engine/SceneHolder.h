@@ -1,11 +1,9 @@
-#ifndef SCENEHOLDER_H
-#define SCENEHOLDER_H
+#pragma once
 
 #include <vector>
 #include <memory>
 
-#pragma once
-class SceneObject;
+#include "Engine\SceneObjects\SceneObject.h"
 
 /// <summary>
 /// 
@@ -14,7 +12,7 @@ class SceneHolder
 {
 public :
 	SceneHolder();
-	~SceneHolder();
+	~SceneHolder() = default;
 
 	/// <summary>
 	/// Handle the Update loop for the loaded scene.
@@ -23,18 +21,19 @@ public :
 	/// <summary>
 	/// Handle the FixedUpdate loop for the loaded scene.
 	/// </summary>
-	void FixedUpdate();
+	void LateUpdate();
 
 	/// <summary>
 	/// Add a new SceneObject in the scene.
 	/// </summary>
 	/// <param name="objectToAdd">The SceneObject to add.</param>
-	void AddObjectInScene(SceneObject& objectToAdd); //REVIEW : Voir si on envoi juste de la donnée et on crée l'objet dans la scène
+	SceneObject& CreateObjectInScene();
 	/// <summary>
 	/// Remove a SceneObject from the scene.
 	/// </summary>
 	/// <param name="objectToRemove">The SceneObhect to remove.</param>
-	void RemoveObjectInScene(SceneObject& objectToRemove);
+	void RemoveObjectFromScene(SceneObject& objectToRemove);
+	void RemoveObjectFromScene(SceneObject* objectToRemove);
 
 	void TEST_RemoveAllObjects();
 
@@ -42,10 +41,8 @@ public :
 	/// Get all the SceneObjects currently in the scene.
 	/// </summary>
 	/// <returns>All the SceneObjects currently in the scene</returns>
-	inline std::vector<SceneObject*> GetAllObjectsInScene() { return objectsInScene; } //REVIEW : Voir pour envoyer une référence ?
+	inline const std::vector<std::unique_ptr<SceneObject>>& GetAllObjectsInScene() const { return objectsInScene; }
 
 private :
-	std::vector<SceneObject*>  objectsInScene;
+	std::vector<std::unique_ptr<SceneObject>>  objectsInScene; //CODE REVIEW : Remove uniquePtr ?
 };
-
-#endif // !SCENEHOLDER_H

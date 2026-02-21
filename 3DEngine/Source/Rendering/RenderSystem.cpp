@@ -1,17 +1,23 @@
 #include "RenderSystem.h"
 
 #include <memory>
+#include <cassert>
 
-#include "Rendering\RenderAPI.h"
 #include "Rendering\API\RenderAPI_OpenGL.h"
 #include "Engine\SceneObjects\Components\SOC_Renderer.h"
 
-RenderSystem::RenderSystem()
+static RenderSystem* renderSystem;
+
+RenderSystem& GetRenderSystem()
 {
+	assert(renderSystem && "Render System not initialized!");
+	return *renderSystem;
 }
 
-RenderSystem::~RenderSystem()
+RenderSystem::RenderSystem()
+	: renderAPI(std::make_unique<RenderAPI_OpenGL>())
 {
+	renderSystem = this;
 }
 
 bool RenderSystem::Initialize()
@@ -35,7 +41,7 @@ void RenderSystem::Render(GLFWwindow& window, SceneViewport& viewportToRender)
 	renderAPI->Render(window, viewportToRender);
 }
 
-std::shared_ptr<SOC_Renderer> RenderSystem::CreateRenderer()
+std::unique_ptr<SOC_Renderer> RenderSystem::CreateRenderer()
 {
 	return renderAPI->CreateRenderer();
 }
@@ -45,11 +51,12 @@ std::shared_ptr<MeshModel> RenderSystem::CreateMeshModel()
 	return renderAPI->CreateMeshModel();
 }
 
-void RenderSystem::AddRendererToRender(const SOC_Renderer& rendererToAdd)
+void RenderSystem::AddRendererToRender(SOC_Renderer& rendererToAdd)
 {
 	renderAPI->AddRendererToRender(rendererToAdd);
 }
 
-void RenderSystem::RemoveRendererToRender(const SOC_Renderer& rendererToRemove)
+void RenderSystem::RemoveRendererToRender(SOC_Renderer& rendererToRemove)
 {
+	renderAPI->RemoveRendererToRender(rendererToRemove);
 }

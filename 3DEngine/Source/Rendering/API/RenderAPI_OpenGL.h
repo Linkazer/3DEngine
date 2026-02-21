@@ -1,12 +1,10 @@
-#ifndef RENDERAPI_OPENGL_H
-#define RENDERAPI_OPENGL_H
+#pragma once
 
 #include "Rendering\RenderAPI.h"
 
 #include <vector>
 #include <memory>
 
-#pragma once
 class GLFWwindow;
 class SceneViewport;
 class SOC_Renderer;
@@ -25,17 +23,15 @@ public :
 
 	void Render(GLFWwindow& window, SceneViewport& viewportToRender) override;
 
-	std::shared_ptr<SOC_Renderer> CreateRenderer() override;
+	std::unique_ptr<SOC_Renderer> CreateRenderer() override;
 	std::shared_ptr<MeshModel> CreateMeshModel() override;
 
-	void AddRendererToRender(const SOC_Renderer& rendererToAdd) override;
-	void RemoveRendererToRender(const SOC_Renderer& rendererToRemove) override;
+	void AddRendererToRender(SOC_Renderer& rendererToAdd) override;
+	void RemoveRendererToRender(SOC_Renderer& rendererToRemove) override;
 
 private :
-	std::vector<const OpenGL_SOC_Renderer*> renderersToRender;
+	std::vector<OpenGL_SOC_Renderer*> renderersToRender;
 
 	//Test
 	std::unique_ptr<Shader> testShader;
 };
-
-#endif // !RENDERAPI_OPENGL_H

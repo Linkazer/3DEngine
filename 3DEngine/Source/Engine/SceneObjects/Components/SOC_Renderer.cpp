@@ -2,20 +2,17 @@
 
 #include "Rendering\RenderSystem.h"
 
-SOC_Renderer::SOC_Renderer()
-{
-}
-
-SOC_Renderer::~SOC_Renderer()
+SOC_Renderer::SOC_Renderer(SceneObject& nParentObject)
+	: SceneObjectComponent(nParentObject)
 {
 }
 
 void SOC_Renderer::Initialize()
 {
-	RenderSystem::GetInstance()->AddRendererToRender(*this);
+	GetRenderSystem().AddRendererToRender(*this);
 }
 
-void SOC_Renderer::Destroy()
+void SOC_Renderer::OnDestroy()
 {
-	RenderSystem::GetInstance()->RemoveRendererToRender(*this);
+	GetRenderSystem().RemoveRendererToRender(*this);
 }

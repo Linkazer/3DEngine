@@ -1,34 +1,28 @@
-#ifndef SOC_CAMERA_H
-#define SOC_CAMERA_H
+#pragma once
 
 #include <glm\glm.hpp>
 
 #include <Engine\SceneObjects\Components\SceneObjectComponent.h>
 
-#pragma once
 class Transform;
 
 class SOC_Camera : public SceneObjectComponent
 {
 public :
-	SOC_Camera();
-	virtual ~SOC_Camera();
-
-	std::unique_ptr <SceneObjectComponent> CloneAsUniquePtr() const override;
+	SOC_Camera(SceneObject& nParentObject);
+	virtual ~SOC_Camera() = default;
 
 	void Initialize() override;
-	void Destroy() override;
+	void OnDestroy() override;
 
-	glm::mat4 GetViewMatrix();
+	glm::mat4 GetViewMatrix() const;
 
-	glm::mat4 GetProjectionMatrix();
+	glm::mat4 GetProjectionMatrix() const;
 
 	void SetTransform(Transform* nTransform);
 
 private :
 	bool isPerspective = true;
 
-	Transform* transform;
+	Transform* transform; //CODE REVIEW : Utiliser une référence
 };
-
-#endif // !SOC_CAMERA_H

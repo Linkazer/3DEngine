@@ -1,10 +1,9 @@
-#ifndef TRANSFORM_H
-#define TRANSFORM_H
+#pragma once
 
 #include <glm/glm.hpp>
 #include <glm/gtc/quaternion.hpp>
 
-#pragma once
+
 /// <summary>
 /// Handle the transformation space data and logic of a SceneObject.
 /// </summary>
@@ -69,5 +68,3 @@ private :
 
 	glm::quat EulerToQuat(const glm::vec3& euler);
 };
-
-#endif // !TRANSFORM_H

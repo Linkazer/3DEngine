@@ -67,10 +67,6 @@ Shader::Shader(const char* vertexShaderPath, const char* fragmentShaderPath)
     glDeleteShader(fragmentShaderId);
 }
 
-Shader::~Shader()
-{
-}
-
 void Shader::Use() const
 {
     glUseProgram(id);

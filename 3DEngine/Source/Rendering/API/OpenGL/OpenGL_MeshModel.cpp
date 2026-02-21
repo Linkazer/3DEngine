@@ -8,10 +8,9 @@
 #include <iostream>
 
 OpenGL_MeshModel::OpenGL_MeshModel()
-{
-}
-
-OpenGL_MeshModel::~OpenGL_MeshModel()
+	: VAO(0)
+	, EBO(0)
+	, VBO(0)
 {
 }
 

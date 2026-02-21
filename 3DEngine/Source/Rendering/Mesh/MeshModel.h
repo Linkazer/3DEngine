@@ -1,24 +1,20 @@
-#ifndef MESHMODEL_H
-#define MESHMODEL_H
+#pragma once
 
 #include <vector>
 
-#pragma once
-class VertexData;
+#include "Rendering\Data\VertexData.h"
 
 class MeshModel
 {
 public :
 	MeshModel();
-	virtual ~MeshModel();
+	virtual ~MeshModel() = default;
 
 	virtual void LoadMesh();
 
-	std::vector<unsigned int> GetIndices() { return indices; }
+	std::vector<unsigned int> GetIndices() const { return indices; }
 
 protected :
 	std::vector<VertexData> vertices;
 	std::vector<unsigned int> indices;
 };
-
-#endif // !MESHMODEL_H

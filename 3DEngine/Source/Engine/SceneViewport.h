@@ -1,33 +1,27 @@
-#ifndef SCENEVIEWPORT_H
-#define SCENEVIEWPORT_H
+#pragma once
 
 #include <memory>
 
 #include <glm\glm.hpp>
 
 #include "Engine\Delegate.h"
-
-#pragma once
-class SOC_Camera;
-class Transform;
-class Handle;
+#include "Engine\SceneObjects\Transform.h"
+#include "Engine\SceneObjects\Components\SOC_Camera.h"
 
 class SceneViewport
 {
 public :
 	SceneViewport();
-	virtual ~SceneViewport();
+	~SceneViewport() = default;
 
 	void Initialize(int width, int height);
 	void Clean();
 
 	void Update();
 
-	void Render();
-
 	void ChangeSize(int nWidth, int nHeight);
 
-	SOC_Camera& GetCamera() { return *viewportCamera; }
+	const SOC_Camera& GetCamera() { return *viewportCamera; }
 
 	//TEST
 	void MoveForward(float value);
@@ -37,8 +31,8 @@ private :
 	int viewportHeight = 720;
 	int viewportWidth = 1280;
 
-	std::unique_ptr<SOC_Camera> viewportCamera;
-	std::unique_ptr<Transform> viewportTransform;
+	std::unique_ptr<SOC_Camera> viewportCamera; //CODE REVIEW : Remive uniquePtr ?
+	std::unique_ptr<Transform> viewportTransform; //CODE REVIEW : Remive uniquePtr ?
 
 	DelegateHandle moveForwardCallback;
 	DelegateHandle moveBackwardCallback;
@@ -52,8 +46,4 @@ private :
 	glm::vec2 currentMousePos;
 	float pitch = 0.0f; //Rotation x
 	float yaw = 0.0f; //Rotation y
-
-	//Voir comment on gère les inputs (si on fait une classe commune d'input et qu'il faut sélectionner le viewport, ou si on active les inputs de la fenetre quand on la sélectionne)
 };
-
-#endif // !SCENEVIEWPORT_H

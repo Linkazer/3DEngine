@@ -2,17 +2,9 @@
 
 #include "Rendering\API\OpenGL\OpenGL_MeshModel.h"
 
-OpenGL_SOC_Renderer::OpenGL_SOC_Renderer()
+OpenGL_SOC_Renderer::OpenGL_SOC_Renderer(SceneObject& nParentObject)
+    : SOC_Renderer(nParentObject)
 {
-}
-
-OpenGL_SOC_Renderer::~OpenGL_SOC_Renderer()
-{
-}
-
-std::unique_ptr<SceneObjectComponent> OpenGL_SOC_Renderer::CloneAsUniquePtr() const
-{
-    return std::make_unique<OpenGL_SOC_Renderer>(*this);
 }
 
 void OpenGL_SOC_Renderer::Initialize()
@@ -20,19 +12,29 @@ void OpenGL_SOC_Renderer::Initialize()
     SOC_Renderer::Initialize();
 }
 
-void OpenGL_SOC_Renderer::Destroy()
+void OpenGL_SOC_Renderer::OnDestroy()
 {
-    SOC_Renderer::Destroy();
+    SOC_Renderer::OnDestroy();
 }
 
 int OpenGL_SOC_Renderer::GetVAO() const
 {
-    return mesh->GetVAO();
+    if (mesh != nullptr)
+    {
+        return mesh->GetVAO();
+    }
+
+    return 0;
 }
 
-std::vector<unsigned int> OpenGL_SOC_Renderer:: GetIndices() const
+std::vector<unsigned int> OpenGL_SOC_Renderer::GetIndices() const
 {
-    return mesh->GetIndices();
+    if (mesh != nullptr)
+    {
+        return mesh->GetIndices();
+    }
+
+    return std::vector<unsigned int>();
 }
 
 void OpenGL_SOC_Renderer::SetModel(MeshModel& meshToSet)

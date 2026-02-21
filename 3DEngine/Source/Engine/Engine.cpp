@@ -1,15 +1,10 @@
 #include "Engine.h"
 
 #include <iostream>
+#include <cassert>
 #include <GLFW\glfw3.h>
 
-#include "Rendering\RenderSystem.h"
-#include "Engine\InputSystem\InputSystem.h"
-
-#include "Engine\SceneHolder.h"
-#include "Engine\SceneViewport.h"
-
-//Tests
+//TESTS
 #include "Engine\SceneObjects\SceneObject.h"
 #include "Engine\SceneObjects\Components\SOC_Renderer.h"
 #include "Rendering\Mesh\MeshModel.h"
@@ -18,25 +13,32 @@
 const int START_HEIGHT = 720;
 const int START_WIDTH = 1280;
 
+static Engine* engine;
+
+const Engine& GetEngine()
+{
+    assert(engine && "Engine not initialized!");
+    return *engine;
+}
+
 void UpdateEngineWindowSize(GLFWwindow* window, int width, int height);
 
 Engine::Engine()
+    : renderSystem(std::make_unique<RenderSystem>())
+    , inputSystem(std::make_unique<InputSystem>())
+    , currentScene(std::make_unique<SceneHolder>())
+    , currentViewport(std::make_unique<SceneViewport>())
 {
-    renderSystem = std::make_unique<RenderSystem>();
-    inputSystem = std::make_unique<InputSystem>();
-
-    currentScene = std::make_unique<SceneHolder>();
-    currentViewport = std::make_unique<SceneViewport>();
+    engine = this;
 }
 
 bool Engine::Initialize()
 {
-    if (instance != this)
+    if (!glfwInit()) //Initialise GLFW
     {
         return false;
     }
 
-    glfwInit(); //Initialise GLFW
     glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 4); //Définit la version majeure d’OpenGL à utiliser (4.2)
     glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 2);  //Définit la version mineure d’OpenGL à utiliser (4.2)
     glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);  //Définit le type de profil à utiliser
@@ -57,11 +59,6 @@ bool Engine::Initialize()
     glfwSwapInterval(0); // Disable Vsyncs for FPS tests.
     glfwSetFramebufferSizeCallback(window, UpdateEngineWindowSize);
 
-    //Init Renderer used
-
-    //Init other Managers
-    // - Note : Vérifier qu'ils soient bien initalisé eux aussi. Si non, on renvoie une erreur et on initialise pas le moteur
-
     if (!renderSystem->Initialize())
     {
         return false;
@@ -75,17 +72,16 @@ bool Engine::Initialize()
     currentViewport->Initialize(START_WIDTH, START_HEIGHT);
 
     //CODE REVIEW : TESTS
-    renderer = renderSystem->CreateRenderer();
     mesh = renderSystem->CreateMeshModel();
-    sceneObjectTest = std::make_shared<SceneObject>();
-
     mesh->LoadMesh();
+
+    sceneObjectTest = &currentScene->CreateObjectInScene();
+
+    auto rnd = renderSystem->CreateRenderer();
+    renderer = &sceneObjectTest->AddComponentOfType<SOC_Renderer>(std::move(rnd));
     renderer->SetModel(*mesh);
 
-    sceneObjectTest->AddComponent(*renderer);
     sceneObjectTest->GetTransform().SetPosition(glm::vec3(0.0f, 0.0f, -10.0f));
-
-    currentScene->AddObjectInScene(*sceneObjectTest);
 
     return true;
 }
@@ -127,7 +123,7 @@ void Engine::Render()
 
 void UpdateEngineWindowSize(GLFWwindow* window, int width, int height)
 {
-    Engine::GetInstance()->UpdateWindowSize(window, width, height);
+    //GetEngine().UpdateWindowSize(window, width, height);
 }
 
 
@@ -139,7 +135,7 @@ void Engine::UpdateWindowSize(GLFWwindow* window, int width, int height)
 void Engine::ProcessInputs()
 {
     //Input handling
-    inputSystem->InputEvents();
+    inputSystem->ProcessInputs();
 
     //REVIEW : See where we could put the Quit input
     if (glfwGetKey(window, GLFW_KEY_ESCAPE) == GLFW_PRESS)
@@ -151,7 +147,7 @@ void Engine::ProcessInputs()
 
 float Engine::DeltaTime()
 {
-    return GetInstance()->deltaTime;
+    return GetEngine().deltaTime;
 }
 
 bool Engine::IsRunning() const

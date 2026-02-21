@@ -60,7 +60,7 @@ void RenderAPI_OpenGL::Render(GLFWwindow& window, SceneViewport& viewportToRende
 	for (int i = 0; i < renderersToRender.size(); i++)
 	{
 		//Model Matrix (Transform)
-		glm::mat4 modelMatrix = renderersToRender[i]->GetParentObject()->GetTransform().GetModelMatrix();
+		glm::mat4 modelMatrix = renderersToRender[i]->GetParentObject().GetTransform().GetModelMatrix();
 		testShader->SetMat4("model", modelMatrix);
 
 		glBindVertexArray(renderersToRender[i]->GetVAO());
@@ -71,10 +71,9 @@ void RenderAPI_OpenGL::Render(GLFWwindow& window, SceneViewport& viewportToRende
 	glfwSwapBuffers(&window);
 }
 
-void RenderAPI_OpenGL::AddRendererToRender(const SOC_Renderer& rendererToAdd)
+void RenderAPI_OpenGL::AddRendererToRender(SOC_Renderer& rendererToAdd)
 {
-	//CODE REVIEW : Voir si on a moyen d'améliorer sans passer par un cast ou quoi.
-	const OpenGL_SOC_Renderer* glRenderer = dynamic_cast<const OpenGL_SOC_Renderer*>(&rendererToAdd);
+	OpenGL_SOC_Renderer* glRenderer = dynamic_cast<OpenGL_SOC_Renderer*>(&rendererToAdd);
 	assert(glRenderer && "Renderer of wrong type sent to the OpenGL Render Engine.");
 
 	if (std::find(begin(renderersToRender), end(renderersToRender), glRenderer) == end(renderersToRender))
@@ -83,10 +82,9 @@ void RenderAPI_OpenGL::AddRendererToRender(const SOC_Renderer& rendererToAdd)
 	}
 }
 
-void RenderAPI_OpenGL::RemoveRendererToRender(const SOC_Renderer& rendererToRemove)
+void RenderAPI_OpenGL::RemoveRendererToRender(SOC_Renderer& rendererToRemove)
 {
-	//CODE REVIEW : Voir si on a moyen d'améliorer sans passer par un cast ou quoi.
-	const OpenGL_SOC_Renderer* glRenderer = dynamic_cast<const OpenGL_SOC_Renderer*>(&rendererToRemove);
+	OpenGL_SOC_Renderer* glRenderer = dynamic_cast<OpenGL_SOC_Renderer*>(&rendererToRemove);
 	assert(glRenderer && "Renderer of wrong type sent to the OpenGL Render Engine.");
 
 	renderersToRender.erase(
@@ -100,7 +98,7 @@ std::shared_ptr<MeshModel> RenderAPI_OpenGL::CreateMeshModel()
 	return std::make_shared<OpenGL_MeshModel>();
 }
 
-std::shared_ptr<SOC_Renderer> RenderAPI_OpenGL::CreateRenderer()
+std::unique_ptr<SOC_Renderer> RenderAPI_OpenGL::CreateRenderer()
 {
-	return std::make_shared<OpenGL_SOC_Renderer>();
+	return std::unique_ptr<OpenGL_SOC_Renderer>();
 }

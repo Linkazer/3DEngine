@@ -1,12 +1,6 @@
 #include "MeshModel.h"
 
-#include "Rendering\Data\VertexData.h"
-
 MeshModel::MeshModel()
-{
-}
-
-MeshModel::~MeshModel()
 {
 }
 

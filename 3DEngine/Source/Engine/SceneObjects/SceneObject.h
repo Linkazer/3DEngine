@@ -1,12 +1,12 @@
-#ifndef SCENEOBJECT_H
-#define SCENEOBJECT_H
+#pragma once
+
+#include <concepts>
 
 #include <memory>
 #include <vector>
 
-#pragma once
-class Transform;
-class SceneObjectComponent;
+#include "Engine\SceneObjects\Components\SceneObjectComponent.h"
+#include "Engine\SceneObjects\Transform.h"
 
 /// <summary>
 /// Contains the data and logic of a empty SceneObject.
@@ -15,13 +15,13 @@ class SceneObject
 {
 public :
 	SceneObject();
-	virtual ~SceneObject();
+	~SceneObject() = default;
 
 	/// <summary>
 	/// Get the Transform of the SceneObject.
 	/// </summary>
 	/// <returns>The Transform of the SceneObject.</returns>
-	inline Transform& GetTransform() { return *transform; }
+	inline Transform& GetTransform() const { return *transform; }
 
 	/// <summary>
 	/// Initialize the SceneObject. Called when it is added to the scene.
@@ -39,18 +39,30 @@ public :
 	/// <summary>
 	/// Handle the FixedUpdate loop logic of the SceneObject.
 	/// </summary>
-	void FixedUpdate();
+	void LateUpdate();
 
 	/// <summary>
-	/// Add a SceneObjectcomponent to the SceneObject.
+	/// Add a new component to the GameObject.
 	/// </summary>
-	/// <param name="componentToAdd">The SceneObjectComponent to add.</param>
-	void AddComponent(SceneObjectComponent& componentToAdd);
+	/// <typeparam name="ComponentType">The type of component to add.</typeparam>
+	/// <typeparam name="...Args">The type of arguments needed to create this type of component.</typeparam>
+	/// <param name="...args">The values of the argument needed to create this type of component</param>
+	/// <returns>A reference to the created component.</returns>
+	template<typename ComponentType, typename... Args>
+		requires std::derived_from<ComponentType, SceneObjectComponent>
+	ComponentType& AddComponentOfType(Args&&... args);
+
+	template<typename ComponentType>
+		requires std::derived_from<ComponentType, SceneObjectComponent>
+	ComponentType& AddComponentOfType(std::unique_ptr<ComponentType> componentToMove);
+
+	//CODE REVIEW - Amélioration : Probablement ajouter une fonction pour copier un composant (simple move ?) pour si on veut déplacer un composant d'un objet à l'autre.
+
 	/// <summary>
 	/// Remove a SceneObjectComponent from the SceneObject.
 	/// </summary>
 	/// <param name="componentToAdd">The ScneObjectComponent to remove.</param>
-	void RemoveComponent(SceneObjectComponent* componentToAdd);
+	void RemoveComponent(SceneObjectComponent* componentToRemove);
 
 private :
 	/// <summary>
@@ -64,4 +76,22 @@ private :
 };
 
 
-#endif // !SCENEOBJECT_H
+template<typename ComponentType, typename ...Args>
+	requires std::derived_from<ComponentType, SceneObjectComponent>
+ComponentType& SceneObject::AddComponentOfType(Args&&... args)
+{
+	auto component = std::make_unique<ComponentType>(*this, std::forward<Args>(args)...);
+	return AddComponentOfType<ComponentType>(std::move(component));
+}
+
+//CODE REVIEW : Quand on passera par les Manager de mesh, il faudrat modifier la fonction (c'est le Manager qui aura l'ownership)
+template<typename ComponentType>
+	requires std::derived_from<ComponentType, SceneObjectComponent>
+ComponentType& SceneObject::AddComponentOfType(std::unique_ptr<ComponentType> componentToMove)
+{
+	ComponentType& ref = *componentToMove;
+	components.emplace_back(std::move(componentToMove));
+
+	ref.Initialize(*this);
+	return ref;
+}

@@ -8,10 +8,18 @@
 //TEST
 #include <iostream>
 
-InputSystem::InputSystem()
-	:Singleton<InputSystem>()
+static InputSystem* inputSystem;
+
+InputSystem& GetInputSystem()
 {
-	inputProvider = std::make_unique<GLFWInputProvider>();
+	assert(inputSystem && "Input System not initialized!");
+	return *inputSystem;
+}
+
+InputSystem::InputSystem()
+	: inputProvider(std::make_unique<GLFWInputProvider>())
+{
+	inputSystem = this;
 }
 
 
@@ -27,9 +35,9 @@ void InputSystem::Clean()
 	inputProvider->Clean();
 }
 
-void InputSystem::InputEvents()
+void InputSystem::ProcessInputs()
 {
-	inputProvider->InputEvents();
+	inputProvider->ProcessInputs();
 
 	for (const KeyInput& key : pressedKeys)
 	{
@@ -45,11 +53,11 @@ DelegateHandle InputSystem::AddKeyInputCallback(const KeyInput& input, InputEven
 	switch (event)
 	{
 	case InputEvent::Started:
-		return instance->keyInputEvents[input].startedDelegate += callback;
+		return keyInputEvents[input].startedDelegate += callback;
 	case InputEvent::Performed:
-		return instance->keyInputEvents[input].performedDelegate += callback;
+		return keyInputEvents[input].performedDelegate += callback;
 	case InputEvent::Canceled:
-		return instance->keyInputEvents[input].canceledDelegate += callback;
+		return keyInputEvents[input].canceledDelegate += callback;
 	}
 	return DelegateHandle();
 }
@@ -59,25 +67,25 @@ void InputSystem::RemoveKeyInputCallback(const KeyInput& input, InputEvent event
 	switch (event)
 	{
 	case InputEvent::Started:
-		instance->keyInputEvents[input].startedDelegate -= handle;
+		keyInputEvents[input].startedDelegate -= handle;
 		break;
 	case InputEvent::Performed:
 		break;
-		instance->keyInputEvents[input].performedDelegate -= handle;
+		keyInputEvents[input].performedDelegate -= handle;
 	case InputEvent::Canceled:
-		instance->keyInputEvents[input].canceledDelegate -= handle;
+		keyInputEvents[input].canceledDelegate -= handle;
 		break;
 	}
 }
 
 const glm::vec2& InputSystem::GetMousePosition()
 {
-	return instance->inputProvider->GetMousePosition();
+	return inputProvider->GetMousePosition();
 }
 
 void InputSystem::ShowMouse(bool show)
 {
-	instance->inputProvider->ShowMouse(show);
+	inputProvider->ShowMouse(show);
 }
 
 void InputSystem::OnStartInput(const KeyInput& input)

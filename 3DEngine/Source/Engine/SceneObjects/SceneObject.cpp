@@ -1,50 +1,54 @@
 #include "SceneObject.h"
 
-#include "Engine\SceneObjects\Transform.h"
-#include "Engine\SceneObjects\Components\SceneObjectComponent.h"
-
 SceneObject::SceneObject()
-{
-	transform = std::make_unique<Transform>();
-}
-
-SceneObject::~SceneObject()
+	: transform(std::make_unique<Transform>())
+	, components(std::vector<std::unique_ptr<SceneObjectComponent>>())
 {
 }
 
 void SceneObject::Initialize()
 {
+	for (const auto& component : components)
+	{
+		component->Initialize(*this);
+	}
 }
 
 void SceneObject::Destroy()
 {
+	for (const auto& component : components)
+	{
+		component->OnDestroy();
+	}
 }
 
 void SceneObject::Update()
 {
+	for (const auto& component : components)
+	{
+		component->Update();
+	}
 }
 
-void SceneObject::FixedUpdate()
+void SceneObject::LateUpdate()
 {
-}
-
-void SceneObject::AddComponent(SceneObjectComponent& componentToAdd)
-{
-	//REVIEW - Check if exist ? (On devrait pouvoir en avoir plusieurs du même type en même temps possible, et là on fait que le créer)
-	components.push_back(componentToAdd.CloneAsUniquePtr());
-
-	components[components.size() - 1]->Initialize(this);
+	for (const auto& component : components)
+	{
+		component->LateUpdate();
+	}
 }
 
 void SceneObject::RemoveComponent(SceneObjectComponent* componentToRemove)
 {
-	std::vector<std::unique_ptr<SceneObjectComponent>>::iterator componentIterator = std::find_if(components.begin(), components.end(),
-		[componentToRemove](const std::unique_ptr<SceneObjectComponent> & objPointer)
+	auto it = std::remove_if(components.begin(), components.end(),
+		[componentToRemove](const std::unique_ptr<SceneObjectComponent>& ptr)
 		{
-			return objPointer.get() == componentToRemove;
+			return ptr.get() == componentToRemove;
 		});
 
-	componentIterator->get()->Destroy();
-
-	components.erase(std::remove(components.begin(), components.end(), *componentIterator));
+	if (it != components.end())
+	{
+		it->get()->OnDestroy();
+		components.erase(it);
+	}
 }

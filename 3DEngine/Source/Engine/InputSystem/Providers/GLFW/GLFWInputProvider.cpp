@@ -8,16 +8,17 @@ bool GLFWInputProvider::Initialize(GLFWwindow* nWindow, std::function<void(const
 {
     window = nWindow;
 
-    pressInputDelegate = Delegate<void, const KeyInput& >();
+    pressInputDelegate = Delegate<void, const KeyInput&>();
     pressInputDelegateHandle = pressInputDelegate += callbackPressInput;
 
-    releaseInputDelegate = Delegate<void, const KeyInput& >();
+    releaseInputDelegate = Delegate<void, const KeyInput&>();
     releaseInputDelegateHandle = releaseInputDelegate += callbackReleaseInput;
 
-    glfwSetKeyCallback(window, ProcessKeyInput);
+    glfwSetWindowUserPointer(window, this);
+    glfwSetKeyCallback(window, KeyCallback);
 
     //Mouse Input
-    glfwSetCursorPosCallback(window, MousePositionCallback);
+    glfwSetCursorPosCallback(window, CursorPosCallback);
 
     return true;
 }
@@ -31,34 +32,40 @@ void GLFWInputProvider::Clean()
     //glfwSetKeyCallback(window, NULL);
 }
 
-void GLFWInputProvider::InputEvents()
+void GLFWInputProvider::ProcessInputs()
 {
     glfwPollEvents();
 }
 
-void GLFWInputProvider::OnPressInput(KeyInput inputPressed)
+void GLFWInputProvider::OnPressInput(const KeyInput& inputPressed)
 {
     pressInputDelegate.Invoke(inputPressed);
 }
 
-void GLFWInputProvider::OnReleaseInput(KeyInput inputReleased)
+void GLFWInputProvider::OnReleaseInput(const KeyInput& inputReleased)
 {
     releaseInputDelegate.Invoke(inputReleased);
 }
 
-void GLFWInputProvider::ProcessKeyInput(GLFWwindow* window, int key, int scancode, int action, int mods)
+void GLFWInputProvider::ProcessKeyInput(int key, int scancode, int action, int mods)
 {
     KeyInput input = GetKeyInput(key, mods);
 
     switch (action)
     {
-    case GLFW_PRESS :
+    case GLFW_PRESS:
         pressInputDelegate.Invoke(input);
         break;
-    case GLFW_RELEASE :
+    case GLFW_RELEASE:
         releaseInputDelegate.Invoke(input);
         break;
     }
+}
+
+void GLFWInputProvider::UpdateMousePosition(double newMousePosX, double newMousePosY)
+{
+    mousePosition.x = newMousePosX;
+    mousePosition.y = newMousePosY;
 }
 
 KeyInput GLFWInputProvider::GetKeyInput(int key, int mods)
@@ -180,10 +187,24 @@ InputModifier GLFWInputProvider::GlfwModsToInputModifier(int mods)
     return result;
 }
 
-void GLFWInputProvider::MousePositionCallback(GLFWwindow* window, double newMousePosX, double newMousePosY)
+void GLFWInputProvider::KeyCallback(GLFWwindow* window, int key, int scancode, int action, int mods)
 {
-    mousePosition.x = newMousePosX;
-    mousePosition.y = newMousePosY;
+    GLFWInputProvider* instance = static_cast<GLFWInputProvider*>(glfwGetWindowUserPointer(window));
+
+    if (instance != nullptr)
+    {
+        instance->ProcessKeyInput(key, scancode, action, mods);
+    }
+}
+
+void GLFWInputProvider::CursorPosCallback(GLFWwindow* window, double newMousePosX, double newMousePosY)
+{
+    GLFWInputProvider* instance = static_cast<GLFWInputProvider*>(glfwGetWindowUserPointer(window));
+
+    if (instance != nullptr)
+    {
+        instance->UpdateMousePosition(newMousePosX, newMousePosY);
+    }
 }
 
 void GLFWInputProvider::ShowMouse(bool show)

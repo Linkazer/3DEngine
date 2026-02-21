@@ -1,5 +1,4 @@
 #pragma once
-#include "Singleton.h"
 
 #include <map>
 #include <vector>
@@ -12,10 +11,9 @@
 
 #include "Engine\InputSystem\InputKey.h"
 #include "Engine\InputSystem\KeyInput.h"
+#include "Engine\InputSystem\IInputProvider.h"
 
 class GLFWwindow; //CODE REVIEW : Voir pour éviter d'avoir une GLFW window. Il faudrait sûrement passer par une classe intermédiaire comme pour le système d'input.
-class IInputProvider;
-
 
 struct KeyInputEvents
 {
@@ -24,22 +22,25 @@ struct KeyInputEvents
 	Delegate<void> canceledDelegate;
 };
 
-class InputSystem : public Singleton<InputSystem>
+class InputSystem
 {
 public :
 	InputSystem();
 	~InputSystem() = default;
 
+	InputSystem(const InputSystem&) = delete;
+	InputSystem& operator=(const InputSystem&) = delete;
+
 	bool Initialize(GLFWwindow* window);
 	void Clean();
 
-	void InputEvents();
+	void ProcessInputs();
 
-	static DelegateHandle AddKeyInputCallback(const KeyInput& input, InputEvent event, std::function<void()> callback);
-	static void RemoveKeyInputCallback(const KeyInput& input, InputEvent event, const DelegateHandle& handle);
+	DelegateHandle AddKeyInputCallback(const KeyInput& input, InputEvent event, std::function<void()> callback);
+	void RemoveKeyInputCallback(const KeyInput& input, InputEvent event, const DelegateHandle& handle);
 
-	static const glm::vec2& GetMousePosition();
-	static void ShowMouse(bool show);
+	const glm::vec2& GetMousePosition();
+	void ShowMouse(bool show);
 
 private :
 	std::map<KeyInput, KeyInputEvents> keyInputEvents;
@@ -51,3 +52,4 @@ private :
 	void OnReleaseInput(const KeyInput& input);
 };
 
+InputSystem& GetInputSystem();

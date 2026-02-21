@@ -3,7 +3,3 @@
 RenderAPI::RenderAPI()
 {
 }
-
-RenderAPI::~RenderAPI()
-{
-}

@@ -1,23 +1,18 @@
-#ifndef SOC_RENDERER_H
-#define SOC_RENDERER_H
+#pragma once
 
 #include "Engine\SceneObjects\Components\SceneObjectComponent.h"
 
-#pragma once
 class MeshModel;
 
 class SOC_Renderer : public SceneObjectComponent
 {
 public :
-	SOC_Renderer();
-	virtual ~SOC_Renderer();
+	SOC_Renderer(SceneObject& nParentObject);
+	virtual ~SOC_Renderer() = default;
 
-	virtual std::unique_ptr <SceneObjectComponent> CloneAsUniquePtr() const override = 0;
-
+	using SceneObjectComponent::Initialize; //Note : Nécessaire pour éviter de cacher les surcharges de la classe mère.
 	virtual void Initialize() override;
-	virtual void Destroy() override;
+	virtual void OnDestroy() override;
 
 	virtual void SetModel(MeshModel& meshToSet) = 0;
 };
-
-#endif // !SOC_RENDERER_H

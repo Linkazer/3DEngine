@@ -17,10 +17,10 @@ public :
 	virtual bool Initialize(GLFWwindow* window, std::function<void(const KeyInput&)> callbackPressInput, std::function<void(const KeyInput&)> callbackReleaseInput) = 0;
 	virtual void Clean() = 0;
 
-	virtual void InputEvents() = 0;
+	virtual void ProcessInputs() = 0;
 
-	virtual void OnPressInput(KeyInput inputPressed) = 0;
-	virtual void OnReleaseInput(KeyInput inputReleased) = 0;
+	virtual void OnPressInput(const KeyInput& inputPressed) = 0;
+	virtual void OnReleaseInput(const KeyInput& inputReleased) = 0;
 
 	virtual const glm::vec2& GetMousePosition() const = 0;
 	virtual void ShowMouse(bool show) = 0;
