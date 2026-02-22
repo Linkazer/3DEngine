@@ -1,36 +1,38 @@
 #pragma once
 
 #include "Rendering\RenderAPI.h"
+#include "Rendering\API\OpenGL\Mesh\OpenGLMeshRenderer.h"
+
+#include "Rendering\Shaders\Shader.h"
 
 #include <vector>
 #include <memory>
 
-class GLFWwindow;
+class Window;
 class SceneViewport;
 class SOC_Renderer;
+class MeshRenderer;
 class MeshModel;
-class OpenGL_SOC_Renderer;
-class Shader;
 
-class RenderAPI_OpenGL : public RenderAPI
+class RenderAPI_OpenGL : public RenderAPI<OpenGLMeshRenderer>
 {
 public :
-	RenderAPI_OpenGL();
-	~RenderAPI_OpenGL() override;
+	RenderAPI_OpenGL() = default;
+	~RenderAPI_OpenGL() override = default;
 
 	bool Initialize() override;
 	void Clean() override;
 
-	void Render(GLFWwindow& window, SceneViewport& viewportToRender) override;
+	void Render(Window& window, SceneViewport& viewportToRender) override;
 
-	std::unique_ptr<SOC_Renderer> CreateRenderer() override;
+	std::unique_ptr<MeshRenderer> CreateRenderer(Transform& linkedTransform) override;
 	std::shared_ptr<MeshModel> CreateMeshModel() override;
 
-	void AddRendererToRender(SOC_Renderer& rendererToAdd) override;
-	void RemoveRendererToRender(SOC_Renderer& rendererToRemove) override;
+	void AddApiRendererToRender(OpenGLMeshRenderer& rendererToAdd) override;
+	void RemoveApiRendererToRender(OpenGLMeshRenderer& rendererToRemove) override;
 
 private :
-	std::vector<OpenGL_SOC_Renderer*> renderersToRender;
+	std::vector<OpenGLMeshRenderer*> renderersToRender;
 
 	//Test
 	std::unique_ptr<Shader> testShader;

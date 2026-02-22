@@ -13,7 +13,7 @@
 #include "Engine\InputSystem\KeyInput.h"
 #include "Engine\InputSystem\IInputProvider.h"
 
-class GLFWwindow; //CODE REVIEW : Voir pour éviter d'avoir une GLFW window. Il faudrait sûrement passer par une classe intermédiaire comme pour le système d'input.
+class Window;
 
 struct KeyInputEvents
 {
@@ -31,10 +31,12 @@ public :
 	InputSystem(const InputSystem&) = delete;
 	InputSystem& operator=(const InputSystem&) = delete;
 
-	bool Initialize(GLFWwindow* window);
+	bool Initialize(Window& window);
 	void Clean();
 
 	void ProcessInputs();
+
+	bool GetKeyPressed(const KeyInput& key);
 
 	DelegateHandle AddKeyInputCallback(const KeyInput& input, InputEvent event, std::function<void()> callback);
 	void RemoveKeyInputCallback(const KeyInput& input, InputEvent event, const DelegateHandle& handle);

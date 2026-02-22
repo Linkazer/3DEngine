@@ -7,6 +7,8 @@
 #include "Engine\InputSystem\KeyInput.h"
 #include "Engine\Delegate.h"
 
+class Window;
+class WindowGlfw;
 class GLFWwindow;
 
 class GLFWInputProvider : public IInputProvider
@@ -15,7 +17,7 @@ public :
 	GLFWInputProvider() = default;
 	virtual ~GLFWInputProvider() override = default;
 
-	bool Initialize(GLFWwindow* nWindow, std::function<void(const KeyInput&)> callbackPressInput, std::function<void(const KeyInput&)> callbackReleaseInput) override;
+	bool Initialize(Window& nWindow, std::function<void(const KeyInput&)> callbackPressInput, std::function<void(const KeyInput&)> callbackReleaseInput) override;
 	void Clean() override;
 
 	void ProcessInputs() override;
@@ -43,7 +45,7 @@ private :
 
 	glm::vec2 mousePosition{ 0.0f, 0.0f };
 
-	GLFWwindow* window; //CODE REVIEW : A revoir (Pointeur direct vers Window)
+	WindowGlfw* window; //CODE REVIEW : A revoir (Pointeur direct vers Window)
 	static void KeyCallback(GLFWwindow* window, int key, int scancode, int action, int mods);
 	static void CursorPosCallback(GLFWwindow* window, double newMousePosX, double newMousePosY);
 };

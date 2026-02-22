@@ -1,31 +1,23 @@
 #include "RenderAPI_OpenGL.h"
 
 #include <glad\glad.h>
-#include <GLFW\glfw3.h>
 
 #include <iostream>
 #include <cassert>
 
-#include "Rendering\API\OpenGL\OpenGL_SOC_Renderer.h"
 #include "Rendering\API\OpenGL\OpenGL_MeshModel.h"
+#include "Rendering\API\OpenGL\Mesh\OpenGLMeshRenderer.h"
 #include "Rendering\Shaders\Shader.h"
+#include "Engine\Window\Window.h"
 
 #include "Engine\SceneViewport.h"
 #include "Engine\SceneObjects\Components\SOC_Camera.h"
 #include "Engine\SceneObjects\SceneObject.h"
 #include "Engine\SceneObjects\Transform.h"
 
-RenderAPI_OpenGL::RenderAPI_OpenGL()
-{
-}
-
-RenderAPI_OpenGL::~RenderAPI_OpenGL()
-{
-}
-
 bool RenderAPI_OpenGL::Initialize()
 {
-	if (!gladLoadGLLoader((GLADloadproc)glfwGetProcAddress))
+	if (!gladLoadGLLoader((GLADloadproc)Window::GetProcAdress))
 	{
 		std::cout << "Failed to initialize GLAD" << std::endl;
 		return false;
@@ -40,9 +32,8 @@ void RenderAPI_OpenGL::Clean()
 {
 }
 
-void RenderAPI_OpenGL::Render(GLFWwindow& window, SceneViewport& viewportToRender)
+void RenderAPI_OpenGL::Render(Window& window, SceneViewport& viewportToRender)
 {
-	//------
 	glClearColor(0.2f, 0.3f, 0.3f, 1.0f);
 	glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
@@ -60,7 +51,7 @@ void RenderAPI_OpenGL::Render(GLFWwindow& window, SceneViewport& viewportToRende
 	for (int i = 0; i < renderersToRender.size(); i++)
 	{
 		//Model Matrix (Transform)
-		glm::mat4 modelMatrix = renderersToRender[i]->GetParentObject().GetTransform().GetModelMatrix();
+		glm::mat4 modelMatrix = renderersToRender[i]->GetTransform().GetModelMatrix();
 		testShader->SetMat4("model", modelMatrix);
 
 		glBindVertexArray(renderersToRender[i]->GetVAO());
@@ -68,29 +59,12 @@ void RenderAPI_OpenGL::Render(GLFWwindow& window, SceneViewport& viewportToRende
 	}
 	glBindVertexArray(0);
 
-	glfwSwapBuffers(&window);
+	window.SwapBuffers();
 }
 
-void RenderAPI_OpenGL::AddRendererToRender(SOC_Renderer& rendererToAdd)
+std::unique_ptr<MeshRenderer> RenderAPI_OpenGL::CreateRenderer(Transform& linkedTransform)
 {
-	OpenGL_SOC_Renderer* glRenderer = dynamic_cast<OpenGL_SOC_Renderer*>(&rendererToAdd);
-	assert(glRenderer && "Renderer of wrong type sent to the OpenGL Render Engine.");
-
-	if (std::find(begin(renderersToRender), end(renderersToRender), glRenderer) == end(renderersToRender))
-	{
-		renderersToRender.push_back(glRenderer);
-	}
-}
-
-void RenderAPI_OpenGL::RemoveRendererToRender(SOC_Renderer& rendererToRemove)
-{
-	OpenGL_SOC_Renderer* glRenderer = dynamic_cast<OpenGL_SOC_Renderer*>(&rendererToRemove);
-	assert(glRenderer && "Renderer of wrong type sent to the OpenGL Render Engine.");
-
-	renderersToRender.erase(
-		std::remove(renderersToRender.begin(), renderersToRender.end(), glRenderer),
-		renderersToRender.end()
-	);
+	return std::make_unique<OpenGLMeshRenderer>(linkedTransform);
 }
 
 std::shared_ptr<MeshModel> RenderAPI_OpenGL::CreateMeshModel()
@@ -98,7 +72,18 @@ std::shared_ptr<MeshModel> RenderAPI_OpenGL::CreateMeshModel()
 	return std::make_shared<OpenGL_MeshModel>();
 }
 
-std::unique_ptr<SOC_Renderer> RenderAPI_OpenGL::CreateRenderer()
+void RenderAPI_OpenGL::AddApiRendererToRender(OpenGLMeshRenderer& rendererToAdd)
 {
-	return std::unique_ptr<OpenGL_SOC_Renderer>();
+	if (std::find(begin(renderersToRender), end(renderersToRender), &rendererToAdd) == end(renderersToRender))
+	{
+		renderersToRender.push_back(&rendererToAdd);
+	}
+}
+
+void RenderAPI_OpenGL::RemoveApiRendererToRender(OpenGLMeshRenderer& rendererToRemove)
+{
+	renderersToRender.erase(
+		std::remove(renderersToRender.begin(), renderersToRender.end(), &rendererToRemove),
+		renderersToRender.end()
+	);
 }

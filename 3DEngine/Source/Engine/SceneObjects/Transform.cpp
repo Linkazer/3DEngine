@@ -63,17 +63,17 @@ void Transform::Rotate(float pitch, float yaw, float roll)
 }
 
 
-const glm::mat4& Transform::GetModelMatrix()
+const glm::mat4& Transform::GetModelMatrix() const
 {
-	modelMatrix = glm::mat4(1.0f);
+	glm::mat4 matrixToReturn = glm::mat4(1.0f);
 
 	glm::mat4 translationMatrix = glm::translate(glm::mat4(1.0f), position);
 	glm::mat4 rotationMatrix = glm::mat4_cast(rotation);
 	glm::mat4 scalationMatrix = glm::scale(glm::mat4(1.0f), scale);
 
-	modelMatrix = translationMatrix * rotationMatrix * scalationMatrix;
+	matrixToReturn = translationMatrix * rotationMatrix * scalationMatrix;
 
-	return modelMatrix;
+	return matrixToReturn;
 }
 
 glm::vec3 Transform::GetForwardVector() const

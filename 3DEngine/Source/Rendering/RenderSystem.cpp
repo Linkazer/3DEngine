@@ -4,7 +4,7 @@
 #include <cassert>
 
 #include "Rendering\API\RenderAPI_OpenGL.h"
-#include "Engine\SceneObjects\Components\SOC_Renderer.h"
+#include "Rendering\API\OpenGL\OpenGL_MeshModel.h"
 
 static RenderSystem* renderSystem;
 
@@ -36,27 +36,17 @@ void RenderSystem::Clean()
 	}
 }
 
-void RenderSystem::Render(GLFWwindow& window, SceneViewport& viewportToRender)
+void RenderSystem::Render(Window& window, SceneViewport& viewportToRender)
 {
 	renderAPI->Render(window, viewportToRender);
 }
 
-std::unique_ptr<SOC_Renderer> RenderSystem::CreateRenderer()
+std::unique_ptr<MeshRenderer> RenderSystem::CreateRenderer(Transform& linkedTransform)
 {
-	return renderAPI->CreateRenderer();
+	return renderAPI->CreateRenderer(linkedTransform);
 }
 
 std::shared_ptr<MeshModel> RenderSystem::CreateMeshModel()
 {
 	return renderAPI->CreateMeshModel();
-}
-
-void RenderSystem::AddRendererToRender(SOC_Renderer& rendererToAdd)
-{
-	renderAPI->AddRendererToRender(rendererToAdd);
-}
-
-void RenderSystem::RemoveRendererToRender(SOC_Renderer& rendererToRemove)
-{
-	renderAPI->RemoveRendererToRender(rendererToRemove);
 }

@@ -8,11 +8,12 @@
 #include "Engine\SceneHolder.h"
 #include "Engine\SceneViewport.h"
 
-class GLFWwindow;
+#include "Engine\Window\Window.h"
 
 //Tests
 class SceneObject;
 class SOC_Renderer;
+class MeshRenderer;
 class MeshModel;
 
 /// <summary>
@@ -62,8 +63,6 @@ public :
 	/// </summary>
 	void Render();
 
-	void UpdateWindowSize(GLFWwindow* window, int width, int height); //CODE REVIEW : Mettre dans une classe Window
-
 	static float DeltaTime(); //CODE REVIEW : Mettre dans une classe Time
 
 	/// <summary>
@@ -73,10 +72,12 @@ public :
 	bool IsRunning() const;
 
 private :
+	bool isRunning = true;
 	/// <summary>
 	/// The current Window used by the engine.
 	/// </summary>
-	GLFWwindow* window = nullptr; //CODE REVIEW : Mettre dans une classe Window spécifique à GLFW
+	std::unique_ptr<Window> window;
+	std::unique_ptr<Window> windowTest;
 
 	float deltaTime = 0.0f; //CODE REVIEW : Mettre dans une classe Time
 
@@ -96,6 +97,7 @@ private :
 	//CODE REVIEW : Tests
 	SceneObject* sceneObjectTest;
 	SOC_Renderer* renderer;
+	MeshRenderer* meshRenderer;
 	std::shared_ptr<MeshModel> mesh;
 };
 

@@ -131,6 +131,7 @@
   <ItemGroup>
     <ClCompile Include="3DEngine.cpp" />
     <ClCompile Include="glad.c" />
+    <ClCompile Include="Source\Engine\Camera\Camera.cpp" />
     <ClCompile Include="Source\Engine\Delegate.cpp" />
     <ClCompile Include="Source\Engine\Engine.cpp" />
     <ClCompile Include="Source\Engine\InputSystem\IInputProvider.cpp" />
@@ -143,10 +144,13 @@
     <ClCompile Include="Source\Engine\SceneObjects\SceneObject.cpp" />
     <ClCompile Include="Source\Engine\SceneObjects\Transform.cpp" />
     <ClCompile Include="Source\Engine\SceneViewport.cpp" />
+    <ClCompile Include="Source\Engine\Window\GLFW\WindowGlfw.cpp" />
+    <ClCompile Include="Source\Engine\Window\Window.cpp" />
+    <ClCompile Include="Source\Rendering\API\OpenGL\Mesh\OpenGLMeshRenderer.cpp" />
     <ClCompile Include="Source\Rendering\API\OpenGL\OpenGL_MeshModel.cpp" />
-    <ClCompile Include="Source\Rendering\API\OpenGL\OpenGL_SOC_Renderer.cpp" />
     <ClCompile Include="Source\Rendering\API\RenderAPI_OpenGL.cpp" />
     <ClCompile Include="Source\Rendering\Mesh\MeshModel.cpp" />
+    <ClCompile Include="Source\Rendering\Mesh\MeshRenderer.cpp" />
     <ClCompile Include="Source\Rendering\RenderAPI.cpp" />
     <ClCompile Include="Source\Rendering\RenderSystem.cpp" />
     <ClCompile Include="Source\Rendering\Shaders\Shader.cpp" />
@@ -154,6 +158,7 @@
     <ClCompile Include="stb_image.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="Source\Engine\Camera\Camera.h" />
     <ClInclude Include="Source\Engine\Delegate.h" />
     <ClInclude Include="Source\Engine\Engine.h" />
     <ClInclude Include="Source\Engine\InputSystem\IInputProvider.h" />
@@ -168,10 +173,13 @@
     <ClInclude Include="Source\Engine\SceneObjects\SceneObject.h" />
     <ClInclude Include="Source\Engine\SceneObjects\Transform.h" />
     <ClInclude Include="Source\Engine\SceneViewport.h" />
+    <ClInclude Include="Source\Engine\Window\GLFW\WindowGlfw.h" />
+    <ClInclude Include="Source\Engine\Window\Window.h" />
+    <ClInclude Include="Source\Rendering\API\OpenGL\Mesh\OpenGLMeshRenderer.h" />
     <ClInclude Include="Source\Rendering\API\OpenGL\OpenGL_MeshModel.h" />
-    <ClInclude Include="Source\Rendering\API\OpenGL\OpenGL_SOC_Renderer.h" />
     <ClInclude Include="Source\Rendering\API\RenderAPI_OpenGL.h" />
     <ClInclude Include="Source\Rendering\Mesh\MeshModel.h" />
+    <ClInclude Include="Source\Rendering\Mesh\MeshRenderer.h" />
     <ClInclude Include="Source\Rendering\RenderAPI.h" />
     <ClInclude Include="Source\Rendering\RenderSystem.h" />
     <ClInclude Include="Source\Rendering\Shaders\Shader.h" />

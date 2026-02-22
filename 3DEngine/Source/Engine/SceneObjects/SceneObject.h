@@ -80,12 +80,16 @@ template<typename ComponentType, typename ...Args>
 	requires std::derived_from<ComponentType, SceneObjectComponent>
 ComponentType& SceneObject::AddComponentOfType(Args&&... args)
 {
-	auto component = std::make_unique<ComponentType>(*this, std::forward<Args>(args)...);
-	return AddComponentOfType<ComponentType>(std::move(component));
+	auto component = std::make_unique<ComponentType>(std::forward<Args>(args)...); //NOTE LENDEMAIN : Dans le cas où on a un unique_ptr dans ComponentType, on est niqué
+	ComponentType& ref = *component;
+	components.emplace_back(std::move(component));
+
+	ref.Initialize(*this);
+	return ref;
 }
 
-//CODE REVIEW : Quand on passera par les Manager de mesh, il faudrat modifier la fonction (c'est le Manager qui aura l'ownership)
-template<typename ComponentType>
+//CODE REVIEW : Quand on passera par les Manager de mesh, il faudra modifier la fonction (c'est le Manager qui aura l'ownership)
+/*template<typename ComponentType>
 	requires std::derived_from<ComponentType, SceneObjectComponent>
 ComponentType& SceneObject::AddComponentOfType(std::unique_ptr<ComponentType> componentToMove)
 {
@@ -94,4 +98,4 @@ ComponentType& SceneObject::AddComponentOfType(std::unique_ptr<ComponentType> co
 
 	ref.Initialize(*this);
 	return ref;
-}
+}*/

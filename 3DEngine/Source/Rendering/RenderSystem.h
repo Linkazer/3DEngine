@@ -4,10 +4,11 @@
 
 #include "Rendering\RenderAPI.h"
 
-class GLFWwindow;
+class Window;
 class SceneViewport;
-class SOC_Renderer;
+class MeshRenderer;
 class MeshModel;
+class Transform;
 
 class RenderSystem
 {
@@ -21,16 +22,15 @@ public :
 	bool Initialize();
 	void Clean();
 
-	void Render(GLFWwindow& window, SceneViewport& viewportToRender);
+	void Render(Window& window, SceneViewport& viewportToRender);
 
-	std::unique_ptr<SOC_Renderer> CreateRenderer();
+	std::unique_ptr<MeshRenderer> CreateRenderer(Transform& linkedTransform);
 	std::shared_ptr<MeshModel> CreateMeshModel(); //CODE REVIEW : A revoir quand on aura les Managers/Loader de mesh.
 
-	void AddRendererToRender(SOC_Renderer& rendererToAdd);
-	void RemoveRendererToRender(SOC_Renderer& rendererToRemove);
+	inline IRenderAPI& GetAPI() { return *renderAPI; }
 
 private :
-	std::unique_ptr<RenderAPI> renderAPI;
+	std::unique_ptr<IRenderAPI> renderAPI;
 };
 
 RenderSystem& GetRenderSystem();

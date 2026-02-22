@@ -6,7 +6,7 @@
 #include "Engine\InputSystem\KeyInput.h"
 #include "Engine\Delegate.h"
 
-class GLFWwindow;
+class Window;
 
 class IInputProvider
 {
@@ -14,7 +14,7 @@ public :
 	IInputProvider() = default;
 	virtual ~IInputProvider() = default;
 
-	virtual bool Initialize(GLFWwindow* window, std::function<void(const KeyInput&)> callbackPressInput, std::function<void(const KeyInput&)> callbackReleaseInput) = 0;
+	virtual bool Initialize(Window& window, std::function<void(const KeyInput&)> callbackPressInput, std::function<void(const KeyInput&)> callbackReleaseInput) = 0;
 	virtual void Clean() = 0;
 
 	virtual void ProcessInputs() = 0;

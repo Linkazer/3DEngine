@@ -1,6 +1,9 @@
 #include "SceneViewport.h"
 
 #include <GLFW\glfw3.h>
+#include <glm\glm.hpp>
+
+#include "Engine\Window\Window.h"
 
 //TEST
 #include "Engine\InputSystem\InputSystem.h"
@@ -11,8 +14,8 @@
 #include <algorithm>
 
 SceneViewport::SceneViewport()
-	: viewportTransform(std::make_unique<Transform>())
-	, viewportCamera(std::make_unique<SOC_Camera>())
+	: viewportTransform()
+	, viewportCamera(viewportTransform)
 	, moveForwardCallback()
 	, moveBackwardCallback()
 	, moveRightCallback()
@@ -22,19 +25,20 @@ SceneViewport::SceneViewport()
 {
 }
 
-void SceneViewport::Initialize(int width, int height)
+void SceneViewport::Initialize(Window& nWindow)
 {
-	ChangeSize(width, height);
-
-	viewportCamera->Initialize();
-	viewportCamera->SetTransform(viewportTransform.get());
+	windowUsed = &nWindow;
 
 	moveForwardCallback = GetInputSystem().AddKeyInputCallback({ InputKey::W, InputModifier::None }, InputEvent::Performed, [this]() {MoveForward(1.0f); });
 	moveBackwardCallback = GetInputSystem().AddKeyInputCallback({ InputKey::S, InputModifier::None }, InputEvent::Performed, [this]() {MoveForward(-1.0f); });
 	moveRightCallback = GetInputSystem().AddKeyInputCallback({ InputKey::D, InputModifier::None }, InputEvent::Performed, [this]() {MoveSideway(1.0f); });
 	moveLeftCallback = GetInputSystem().AddKeyInputCallback({ InputKey::A, InputModifier::None }, InputEvent::Performed, [this]() {MoveSideway(-1.0f); });
 
-	GetInputSystem().ShowMouse(false);
+	ChangeSize(windowUsed->GetResolution());
+
+	changeWindowSizeCallback = windowUsed->OnChangeWindowSize() += [this](glm::ivec2 nRes) {ChangeSize(nRes); };
+
+	//GetInputSystem().ShowMouse(false);
 }
 
 void SceneViewport::Clean() 
@@ -44,7 +48,7 @@ void SceneViewport::Clean()
 	GetInputSystem().RemoveKeyInputCallback({ InputKey::D, InputModifier::None }, InputEvent::Performed, moveRightCallback);
 	GetInputSystem().RemoveKeyInputCallback({ InputKey::A, InputModifier::None }, InputEvent::Performed, moveLeftCallback);
 
-	viewportCamera->OnDestroy();
+	windowUsed->OnChangeWindowSize() -= changeWindowSizeCallback;
 }
 
 void SceneViewport::Update()
@@ -60,7 +64,7 @@ void SceneViewport::Update()
 		pitch -= mouseDirection.y;
 		yaw -= mouseDirection.x;
 
-		viewportTransform->Rotate(pitch, yaw, 0.0f);
+		viewportTransform.Rotate(pitch, yaw, 0.0f);
 
 		//pitch = std::clamp(pitch, -89.0f, 89.0f); //Lock l'angle de caméra pour éviter de la retourner
 	}
@@ -68,20 +72,20 @@ void SceneViewport::Update()
 	lastMousePos = currentMousePos;
 }
 
-void SceneViewport::ChangeSize(int nWidth, int nHeight)
+void SceneViewport::ChangeSize(glm::ivec2 nResolution)
 {
-	viewportWidth = nWidth;
-	viewportHeight = nHeight;
+	resolution = nResolution;
+	viewportCamera.SetResolution(resolution);
 
-	glViewport(0, 0, viewportWidth, viewportHeight);
+	glViewport(0, 0, resolution.x, resolution.y); //CODE REVIEW : Voir pour bouger cette fonction, elle est spécifique à OpenGL
 }
 
 void SceneViewport::MoveForward(float value)
 {
-	viewportTransform->SetPosition(viewportTransform->GetPosition() + viewportTransform->GetForwardVector() * value * cameraSpeed * Engine::DeltaTime());
+	viewportTransform.SetPosition(viewportTransform.GetPosition() + viewportTransform.GetForwardVector() * value * cameraSpeed * Engine::DeltaTime());
 }
 
 void SceneViewport::MoveSideway(float value)
 {
-	viewportTransform->SetPosition(viewportTransform->GetPosition() + viewportTransform->GetRightVector() * value * cameraSpeed * Engine::DeltaTime());
+	viewportTransform.SetPosition(viewportTransform.GetPosition() + viewportTransform.GetRightVector() * value * cameraSpeed * Engine::DeltaTime());
 }

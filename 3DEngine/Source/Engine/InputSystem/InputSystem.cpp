@@ -1,7 +1,5 @@
 #include "InputSystem.h"
 
-#include <GLFW\glfw3.h>
-
 #include "Engine\InputSystem\IInputProvider.h"
 #include "Engine\InputSystem\Providers\GLFW\GLFWInputProvider.h"
 
@@ -23,7 +21,7 @@ InputSystem::InputSystem()
 }
 
 
-bool InputSystem::Initialize(GLFWwindow* window)
+bool InputSystem::Initialize(Window& window)
 {
 	inputProvider->Initialize(window, [this](const KeyInput& input) { OnStartInput(input); }, [this](const KeyInput& input) { OnReleaseInput(input); });
 
@@ -46,6 +44,11 @@ void InputSystem::ProcessInputs()
 			keyInputEvents[key].performedDelegate.Invoke();
 		}
 	}
+}
+
+bool InputSystem::GetKeyPressed(const KeyInput& key)
+{
+	return std::find(pressedKeys.begin(), pressedKeys.end(), key) != pressedKeys.end();
 }
 
 DelegateHandle InputSystem::AddKeyInputCallback(const KeyInput& input, InputEvent event, std::function<void()> callback)

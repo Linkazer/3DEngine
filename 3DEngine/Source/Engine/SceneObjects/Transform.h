@@ -53,7 +53,7 @@ public :
 	/// Get the Model matrix corresponding to the position, rotation and scale of the Transform.
 	/// </summary>
 	/// <returns>The Model matrix of the SceneObject.</returns>
-	const glm::mat4& GetModelMatrix();
+	const glm::mat4& GetModelMatrix() const;
 
 	glm::vec3 GetForwardVector() const;
 	glm::vec3 GetRightVector() const;

@@ -35,6 +35,6 @@ public :
 
 	SceneObject& GetParentObject() const;
 
-private :
+protected :
 	SceneObject* parentObject;
 };

@@ -1,12 +1,14 @@
 #include "GLFWInputProvider.h"
 
 #include <GLFW\glfw3.h>
+#include "Engine\Window\Window.h"
+#include "Engine\Window\GLFW\WindowGlfw.h"
 
 #include <array>
 
-bool GLFWInputProvider::Initialize(GLFWwindow* nWindow, std::function<void(const KeyInput&)> callbackPressInput, std::function<void(const KeyInput&)> callbackReleaseInput)
+bool GLFWInputProvider::Initialize(Window& nWindow, std::function<void(const KeyInput&)> callbackPressInput, std::function<void(const KeyInput&)> callbackReleaseInput)
 {
-    window = nWindow;
+    window = dynamic_cast<WindowGlfw*>(&nWindow);
 
     pressInputDelegate = Delegate<void, const KeyInput&>();
     pressInputDelegateHandle = pressInputDelegate += callbackPressInput;
@@ -14,11 +16,11 @@ bool GLFWInputProvider::Initialize(GLFWwindow* nWindow, std::function<void(const
     releaseInputDelegate = Delegate<void, const KeyInput&>();
     releaseInputDelegateHandle = releaseInputDelegate += callbackReleaseInput;
 
-    glfwSetWindowUserPointer(window, this);
-    glfwSetKeyCallback(window, KeyCallback);
+    glfwSetWindowUserPointer(window->GetWindow(), this);
+    glfwSetKeyCallback(window->GetWindow(), KeyCallback);
 
     //Mouse Input
-    glfwSetCursorPosCallback(window, CursorPosCallback);
+    glfwSetCursorPosCallback(window->GetWindow(), CursorPosCallback);
 
     return true;
 }
@@ -213,11 +215,11 @@ void GLFWInputProvider::ShowMouse(bool show)
     {
         if (!show)
         {
-            glfwSetInputMode(window, GLFW_CURSOR, GLFW_CURSOR_DISABLED);
+            glfwSetInputMode(window->GetWindow(), GLFW_CURSOR, GLFW_CURSOR_DISABLED);
         }
         else
         {
-            glfwSetInputMode(window, GLFW_CURSOR, GLFW_CURSOR_NORMAL);
+            glfwSetInputMode(window->GetWindow(), GLFW_CURSOR, GLFW_CURSOR_NORMAL);
         }
         isMouseShown = show;
     }
