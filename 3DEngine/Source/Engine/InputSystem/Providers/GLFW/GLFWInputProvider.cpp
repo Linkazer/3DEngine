@@ -6,7 +6,11 @@
 
 #include <array>
 
-bool GLFWInputProvider::Initialize(Window& nWindow, std::function<void(const KeyInput&)> callbackPressInput, std::function<void(const KeyInput&)> callbackReleaseInput)
+bool GLFWInputProvider::Initialize(Window& nWindow
+							, std::function<void(const KeyInput&)> callbackPressInput
+							, std::function<void(const KeyInput&)> callbackReleaseInput
+							, std::function<void(int)> callbackPressMouseButton
+							, std::function<void(int)> callbackReleaseMouseButton)
 {
     window = dynamic_cast<WindowGlfw*>(&nWindow);
 
@@ -16,8 +20,15 @@ bool GLFWInputProvider::Initialize(Window& nWindow, std::function<void(const Key
     releaseInputDelegate = Delegate<const KeyInput&>();
     releaseInputDelegateHandle = releaseInputDelegate.AddCallback(callbackReleaseInput);
 
+    pressMouseButtonDelegate = Delegate<int>();
+    pressMouseButtonDelegateHandle = pressMouseButtonDelegate.AddCallback(callbackPressMouseButton);
+
+    releaseMouseButtonDelegate = Delegate<int>();
+    releaseMouseButtonDelegateHandle = releaseMouseButtonDelegate.AddCallback(callbackReleaseMouseButton);
+
     glfwSetWindowUserPointer(window->GetWindow(), this);
     glfwSetKeyCallback(window->GetWindow(), KeyCallback);
+    glfwSetMouseButtonCallback(window->GetWindow(), MouseButtonCallback);
 
     //Mouse Input
     glfwSetCursorPosCallback(window->GetWindow(), CursorPosCallback);
@@ -30,23 +41,13 @@ void GLFWInputProvider::Clean()
     pressInputDelegate.RemoveCallback(pressInputDelegateHandle);
     releaseInputDelegate.RemoveCallback(releaseInputDelegateHandle);
 
-    //CORE REVIEW : Need window
-    //glfwSetKeyCallback(window, NULL);
+    pressMouseButtonDelegate.RemoveCallback(pressMouseButtonDelegateHandle);
+    releaseMouseButtonDelegate.RemoveCallback(releaseMouseButtonDelegateHandle);
 }
 
 void GLFWInputProvider::ProcessInputs()
 {
     glfwPollEvents();
-}
-
-void GLFWInputProvider::OnPressInput(const KeyInput& inputPressed)
-{
-    pressInputDelegate.Invoke(inputPressed);
-}
-
-void GLFWInputProvider::OnReleaseInput(const KeyInput& inputReleased)
-{
-    releaseInputDelegate.Invoke(inputReleased);
 }
 
 void GLFWInputProvider::ProcessKeyInput(int key, int scancode, int action, int mods)
@@ -60,6 +61,19 @@ void GLFWInputProvider::ProcessKeyInput(int key, int scancode, int action, int m
         break;
     case GLFW_RELEASE:
         releaseInputDelegate.Invoke(input);
+        break;
+    }
+}
+
+void GLFWInputProvider::ProcessMouseButton(int button, int action, int mods)
+{
+    switch (action)
+    {
+    case GLFW_PRESS:
+        pressMouseButtonDelegate.Invoke(button);
+        break;
+    case GLFW_RELEASE:
+        releaseMouseButtonDelegate.Invoke(button);
         break;
     }
 }
@@ -196,6 +210,16 @@ void GLFWInputProvider::KeyCallback(GLFWwindow* window, int key, int scancode, i
     if (instance != nullptr)
     {
         instance->ProcessKeyInput(key, scancode, action, mods);
+    }
+}
+
+void GLFWInputProvider::MouseButtonCallback(GLFWwindow* window, int button, int action, int mods)
+{
+    GLFWInputProvider* instance = static_cast<GLFWInputProvider*>(glfwGetWindowUserPointer(window));
+
+    if (instance != nullptr)
+    {
+        instance->ProcessMouseButton(button, action, mods);
     }
 }
 

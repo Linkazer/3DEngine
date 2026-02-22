@@ -144,6 +144,7 @@
     <ClCompile Include="Source\Engine\SceneObjects\SceneObject.cpp" />
     <ClCompile Include="Source\Engine\SceneObjects\Transform.cpp" />
     <ClCompile Include="Source\Engine\SceneViewport.cpp" />
+    <ClCompile Include="Source\Engine\Viewport\ViewportInputs.cpp" />
     <ClCompile Include="Source\Engine\Window\GLFW\WindowGlfw.cpp" />
     <ClCompile Include="Source\Engine\Window\Window.cpp" />
     <ClCompile Include="Source\Rendering\API\OpenGL\Mesh\OpenGLMeshRenderer.cpp" />
@@ -173,6 +174,7 @@
     <ClInclude Include="Source\Engine\SceneObjects\SceneObject.h" />
     <ClInclude Include="Source\Engine\SceneObjects\Transform.h" />
     <ClInclude Include="Source\Engine\SceneViewport.h" />
+    <ClInclude Include="Source\Engine\Viewport\ViewportInputs.h" />
     <ClInclude Include="Source\Engine\Window\GLFW\WindowGlfw.h" />
     <ClInclude Include="Source\Engine\Window\Window.h" />
     <ClInclude Include="Source\Rendering\API\OpenGL\Mesh\OpenGLMeshRenderer.h" />

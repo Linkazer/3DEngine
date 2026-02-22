@@ -115,6 +115,12 @@
     <Filter Include="Fichiers sources\Engine\Window\GLFW">
       <UniqueIdentifier>{751b218c-d1cd-4ee6-8e00-a4f0d9809b8a}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Fichiers d%27en-tête\Engine\Viewport">
+      <UniqueIdentifier>{a37e312f-cad5-4d17-b77c-853536a1136a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Fichiers sources\Engine\Viewport">
+      <UniqueIdentifier>{2b79c655-f3ff-4529-a746-1572c574c0dc}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="glad.c">
@@ -168,9 +174,6 @@
     <ClCompile Include="Source\Engine\SceneObjects\Components\SceneObjectComponent.cpp">
       <Filter>Fichiers sources\Engine\Scene\SceneObject</Filter>
     </ClCompile>
-    <ClCompile Include="Source\Engine\SceneViewport.cpp">
-      <Filter>Fichiers sources\Engine</Filter>
-    </ClCompile>
     <ClCompile Include="Source\Rendering\Shaders\Shader.cpp">
       <Filter>Fichiers sources\Rendering\Shader</Filter>
     </ClCompile>
@@ -197,6 +200,12 @@
     </ClCompile>
     <ClCompile Include="Source\Engine\Window\GLFW\WindowGlfw.cpp">
       <Filter>Fichiers sources\Engine\Window\GLFW</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Engine\SceneViewport.cpp">
+      <Filter>Fichiers sources\Engine\Viewport</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Engine\Viewport\ViewportInputs.cpp">
+      <Filter>Fichiers sources\Engine\Viewport</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -257,9 +266,6 @@
     <ClInclude Include="Source\Rendering\RenderSystem.h">
       <Filter>Fichiers d%27en-tête\Rendering</Filter>
     </ClInclude>
-    <ClInclude Include="Source\Engine\SceneViewport.h">
-      <Filter>Fichiers d%27en-tête\Engine</Filter>
-    </ClInclude>
     <ClInclude Include="Source\Rendering\Shaders\Shader.h">
       <Filter>Fichiers d%27en-tête\Rendering\Shaders</Filter>
     </ClInclude>
@@ -283,6 +289,12 @@
     </ClInclude>
     <ClInclude Include="Source\Engine\Window\GLFW\WindowGlfw.h">
       <Filter>Fichiers d%27en-tête\Engine\Window\GLFW</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\SceneViewport.h">
+      <Filter>Fichiers d%27en-tête\Engine\Viewport</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\Viewport\ViewportInputs.h">
+      <Filter>Fichiers d%27en-tête\Engine\Viewport</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

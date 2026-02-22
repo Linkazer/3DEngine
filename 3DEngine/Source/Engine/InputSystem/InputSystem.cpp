@@ -23,7 +23,11 @@ InputSystem::InputSystem()
 
 bool InputSystem::Initialize(Window& window)
 {
-	inputProvider->Initialize(window, [this](const KeyInput& input) { OnStartInput(input); }, [this](const KeyInput& input) { OnReleaseInput(input); });
+	inputProvider->Initialize(window
+		, [this](const KeyInput& input) { OnPressInput(input); }
+		, [this](const KeyInput& input) { OnReleaseInput(input); }
+		, [this](int mouseButton) { OnPressMouseButton(mouseButton); }
+		, [this](int mouseButton) { OnReleaseMouseButton(mouseButton); });
 
 	return true;
 }
@@ -51,6 +55,11 @@ bool InputSystem::GetKeyPressed(const KeyInput& key)
 	return std::find(pressedKeys.begin(), pressedKeys.end(), key) != pressedKeys.end();
 }
 
+bool InputSystem::GetMouseButtonPressed(int button)
+{
+	return std::find(pressedMouseButtons.begin(), pressedMouseButtons.end(), button) != pressedMouseButtons.end();
+}
+
 DelegateHandle InputSystem::AddKeyInputCallback(const KeyInput& input, InputEvent event, std::function<void()> callback)
 {
 	switch (event)
@@ -73,10 +82,40 @@ void InputSystem::RemoveKeyInputCallback(const KeyInput& input, InputEvent event
 		keyInputEvents[input].startedDelegate.RemoveCallback(handle);
 		break;
 	case InputEvent::Performed:
-		break;
 		keyInputEvents[input].performedDelegate.RemoveCallback(handle);
+		break;
 	case InputEvent::Canceled:
 		keyInputEvents[input].canceledDelegate.RemoveCallback(handle);
+		break;
+	}
+}
+
+DelegateHandle InputSystem::AddMouseButtonCallback(int button, InputEvent event, std::function<void()> callback)
+{
+	switch (event)
+	{
+	case InputEvent::Started:
+		return mouseButtonEvents[button].startedDelegate.AddCallback(callback);
+	case InputEvent::Performed:
+		return mouseButtonEvents[button].performedDelegate.AddCallback(callback);
+	case InputEvent::Canceled:
+		return mouseButtonEvents[button].canceledDelegate.AddCallback(callback);
+	}
+	return DelegateHandle();
+}
+
+void InputSystem::RemoveMouseButtonCallback(int button, InputEvent event, const DelegateHandle& handle)
+{
+	switch (event)
+	{
+	case InputEvent::Started:
+		mouseButtonEvents[button].startedDelegate.RemoveCallback(handle);
+		break;
+	case InputEvent::Performed:
+		mouseButtonEvents[button].performedDelegate.RemoveCallback(handle);
+		break;
+	case InputEvent::Canceled:
+		mouseButtonEvents[button].canceledDelegate.RemoveCallback(handle);
 		break;
 	}
 }
@@ -91,7 +130,7 @@ void InputSystem::ShowMouse(bool show)
 	inputProvider->ShowMouse(show);
 }
 
-void InputSystem::OnStartInput(const KeyInput& input)
+void InputSystem::OnPressInput(const KeyInput& input)
 {
 	if (std::find(pressedKeys.begin(), pressedKeys.end(), input) == pressedKeys.end())
 	{
@@ -114,6 +153,33 @@ void InputSystem::OnReleaseInput(const KeyInput& input)
 		if (keyInputEvents.contains(input))
 		{
 			keyInputEvents[input].canceledDelegate.Invoke();
+		}
+	}
+}
+
+void InputSystem::OnPressMouseButton(int mouseButton)
+{
+	if (std::find(pressedMouseButtons.begin(), pressedMouseButtons.end(), mouseButton) == pressedMouseButtons.end())
+	{
+		pressedMouseButtons.push_back(mouseButton);
+
+		if (mouseButtonEvents.contains(mouseButton))
+		{
+			mouseButtonEvents[mouseButton].startedDelegate.Invoke();
+		}
+	}
+}
+
+void InputSystem::OnReleaseMouseButton(int mouseButton)
+{
+	auto it = std::find(pressedMouseButtons.begin(), pressedMouseButtons.end(), mouseButton);
+	if (it != pressedMouseButtons.end())
+	{
+		pressedMouseButtons.erase(it);
+
+		if (mouseButtonEvents.contains(mouseButton))
+		{
+			mouseButtonEvents[mouseButton].canceledDelegate.Invoke();
 		}
 	}
 }
