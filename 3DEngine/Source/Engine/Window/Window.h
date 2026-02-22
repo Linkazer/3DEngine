@@ -22,9 +22,9 @@ public :
 
 	virtual glm::ivec2 GetResolution() = 0;
 
-	inline Delegate<void, glm::ivec2>& OnChangeWindowSize() { return onChangeWindowSize; }
+	inline Delegate<glm::ivec2>& OnChangeWindowSize() { return onChangeWindowSize; }
 protected :
-	Delegate<void, glm::ivec2> onChangeWindowSize;
+	Delegate<glm::ivec2> onChangeWindowSize;
 };
 
 Window& GetWindowInstance();

@@ -56,11 +56,11 @@ DelegateHandle InputSystem::AddKeyInputCallback(const KeyInput& input, InputEven
 	switch (event)
 	{
 	case InputEvent::Started:
-		return keyInputEvents[input].startedDelegate += callback;
+		return keyInputEvents[input].startedDelegate.AddCallback(callback);
 	case InputEvent::Performed:
-		return keyInputEvents[input].performedDelegate += callback;
+		return keyInputEvents[input].performedDelegate.AddCallback(callback);
 	case InputEvent::Canceled:
-		return keyInputEvents[input].canceledDelegate += callback;
+		return keyInputEvents[input].canceledDelegate.AddCallback(callback);
 	}
 	return DelegateHandle();
 }
@@ -70,13 +70,13 @@ void InputSystem::RemoveKeyInputCallback(const KeyInput& input, InputEvent event
 	switch (event)
 	{
 	case InputEvent::Started:
-		keyInputEvents[input].startedDelegate -= handle;
+		keyInputEvents[input].startedDelegate.RemoveCallback(handle);
 		break;
 	case InputEvent::Performed:
 		break;
-		keyInputEvents[input].performedDelegate -= handle;
+		keyInputEvents[input].performedDelegate.RemoveCallback(handle);
 	case InputEvent::Canceled:
-		keyInputEvents[input].canceledDelegate -= handle;
+		keyInputEvents[input].canceledDelegate.RemoveCallback(handle);
 		break;
 	}
 }

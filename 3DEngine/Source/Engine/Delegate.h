@@ -8,27 +8,28 @@ struct DelegateHandle
 	std::size_t id;
 };
 
-template<typename ReturnType, typename... Args>
+template<typename... Args>
 class Delegate
 {
 public :
+	using Callback = std::function<void(Args...)>;
 
-	DelegateHandle operator+=(const std::function<ReturnType(Args...)>& func)
+	DelegateHandle AddCallback(Callback callback)
 	{
-		DelegateHandle toReturn;
-		toReturn.id = ++nextId;
+		DelegateHandle handle;
+		handle.id = ++nextId;
 
-		callbacks.push_back({ toReturn.id, std::move(func) });
+		callbacks.push_back({ handle.id, callback });
 
-		return toReturn;
+		return handle;
 	}
 
-	void operator-=(const DelegateHandle& handle)
+	void RemoveCallback(DelegateHandle handle)
 	{
 		std::erase_if(callbacks, [&](auto& c) {return c.first == handle.id; });
 	}
 
-	ReturnType Invoke(Args... args)
+	void Invoke(Args... args)
 	{
 		for (auto& [id, func] : callbacks)
 		{
@@ -37,7 +38,7 @@ public :
 	}
 
 private :
-	std::vector<std::pair<std::size_t, std::function<ReturnType(Args...)>>> callbacks;
+	std::vector<std::pair<std::size_t, std::function<void(Args...)>>> callbacks;
 	std::size_t nextId;
 };
 

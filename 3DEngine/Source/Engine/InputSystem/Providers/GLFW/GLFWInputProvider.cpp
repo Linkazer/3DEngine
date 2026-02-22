@@ -10,11 +10,11 @@ bool GLFWInputProvider::Initialize(Window& nWindow, std::function<void(const Key
 {
     window = dynamic_cast<WindowGlfw*>(&nWindow);
 
-    pressInputDelegate = Delegate<void, const KeyInput&>();
-    pressInputDelegateHandle = pressInputDelegate += callbackPressInput;
+    pressInputDelegate = Delegate<const KeyInput&>();
+    pressInputDelegateHandle = pressInputDelegate.AddCallback(callbackPressInput);
 
-    releaseInputDelegate = Delegate<void, const KeyInput&>();
-    releaseInputDelegateHandle = releaseInputDelegate += callbackReleaseInput;
+    releaseInputDelegate = Delegate<const KeyInput&>();
+    releaseInputDelegateHandle = releaseInputDelegate.AddCallback(callbackReleaseInput);
 
     glfwSetWindowUserPointer(window->GetWindow(), this);
     glfwSetKeyCallback(window->GetWindow(), KeyCallback);
@@ -27,8 +27,8 @@ bool GLFWInputProvider::Initialize(Window& nWindow, std::function<void(const Key
 
 void GLFWInputProvider::Clean()
 {
-    pressInputDelegate -= pressInputDelegateHandle;
-    releaseInputDelegate -= releaseInputDelegateHandle;
+    pressInputDelegate.RemoveCallback(pressInputDelegateHandle);
+    releaseInputDelegate.RemoveCallback(releaseInputDelegateHandle);
 
     //CORE REVIEW : Need window
     //glfwSetKeyCallback(window, NULL);

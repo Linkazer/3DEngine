@@ -17,9 +17,9 @@ class Window;
 
 struct KeyInputEvents
 {
-	Delegate<void> startedDelegate;
-	Delegate<void> performedDelegate;
-	Delegate<void> canceledDelegate;
+	Delegate<> startedDelegate;
+	Delegate<> performedDelegate;
+	Delegate<> canceledDelegate;
 };
 
 class InputSystem

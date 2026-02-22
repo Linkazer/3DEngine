@@ -36,7 +36,7 @@ void SceneViewport::Initialize(Window& nWindow)
 
 	ChangeSize(windowUsed->GetResolution());
 
-	changeWindowSizeCallback = windowUsed->OnChangeWindowSize() += [this](glm::ivec2 nRes) {ChangeSize(nRes); };
+	changeWindowSizeCallback = windowUsed->OnChangeWindowSize().AddCallback([this](glm::ivec2 nRes) {ChangeSize(nRes); });
 
 	//GetInputSystem().ShowMouse(false);
 }
@@ -48,7 +48,7 @@ void SceneViewport::Clean()
 	GetInputSystem().RemoveKeyInputCallback({ InputKey::D, InputModifier::None }, InputEvent::Performed, moveRightCallback);
 	GetInputSystem().RemoveKeyInputCallback({ InputKey::A, InputModifier::None }, InputEvent::Performed, moveLeftCallback);
 
-	windowUsed->OnChangeWindowSize() -= changeWindowSizeCallback;
+	windowUsed->OnChangeWindowSize().RemoveCallback(changeWindowSizeCallback);
 }
 
 void SceneViewport::Update()

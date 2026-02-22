@@ -29,8 +29,8 @@ public :
 	void ShowMouse(bool show) override;
 
 private :
-	Delegate<void, const KeyInput&> pressInputDelegate;
-	Delegate<void, const KeyInput&> releaseInputDelegate;
+	Delegate<const KeyInput&> pressInputDelegate;
+	Delegate<const KeyInput&> releaseInputDelegate;
 
 	DelegateHandle pressInputDelegateHandle;
 	DelegateHandle releaseInputDelegateHandle;

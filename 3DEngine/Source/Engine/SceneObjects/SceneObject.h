@@ -75,7 +75,6 @@ private :
 	std::vector<std::unique_ptr<SceneObjectComponent>> components;
 };
 
-
 template<typename ComponentType, typename ...Args>
 	requires std::derived_from<ComponentType, SceneObjectComponent>
 ComponentType& SceneObject::AddComponentOfType(Args&&... args)
