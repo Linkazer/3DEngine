@@ -24,11 +24,11 @@ glm::mat4 Camera::GetProjectionMatrix() const
 	glm::mat4 projection;
 	if (isPerspective)
 	{
-		projection = glm::perspective(glm::radians(45.0f), resolution.x / resolution.y, 0.1f, 100.0f); //REVIEW : See where we can retrieve the window dimension.
+		projection = glm::perspective(glm::radians(45.0f), resolution.x / resolution.y, 0.1f, 100.0f);
 	}
 	else
 	{
-		projection = glm::ortho(0.0f, resolution.x, 0.0f, resolution.y, 0.1f, 100.0f); //REVIEW : See where we can retrieve the window dimension.
+		projection = glm::ortho(0.0f, resolution.x, 0.0f, resolution.y, 0.1f, 100.0f);
 	}
 
 	return projection;

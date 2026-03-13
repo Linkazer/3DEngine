@@ -1,19 +1,25 @@
 #pragma once
-#include "Engine\InputSystem\InputKey.h"
+#include "Engine\InputSystem\Key.h"
 
-struct KeyInput
+namespace Inputs
 {
-public:
-	InputKey key = InputKey::Unknown;
-	InputModifier modifier = InputModifier::None;
-
-	bool operator==(const KeyInput& ka2) const
+	/// <summary>
+	/// Contains the data of a keyboard Input.
+	/// </summary>
+	struct KeyInput
 	{
-		return key == ka2.key && modifier == ka2.modifier;
-	}
+	public:
+		Key key = Key::Unknown;
+		Modifier modifier = Modifier::None;
 
-	auto operator<=>(const KeyInput& ka2) const
-	{
-		return key <=> ka2.key;
-	}
-};
+		bool operator==(const KeyInput& ka2) const
+		{
+			return key == ka2.key && modifier == ka2.modifier;
+		}
+
+		auto operator<=>(const KeyInput& ka2) const
+		{
+			return key <=> ka2.key;
+		}
+	};
+}

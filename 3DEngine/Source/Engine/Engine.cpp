@@ -8,7 +8,9 @@
 #include "Engine\SceneObjects\Components\SOC_Renderer.h"
 #include "Rendering\Mesh\MeshModel.h"
 #include "Engine\SceneObjects\Transform.h"
-#include "Engine\Window\GLFW\WindowGlfw.h"
+#include "Engine\Window\GLFW\GLFWWindowProvider.h"
+
+using namespace Inputs;
 
 static Engine* engine;
 
@@ -23,7 +25,7 @@ Engine::Engine()
     , inputSystem(std::make_unique<InputSystem>())
     , currentScene(std::make_unique<SceneHolder>())
     , currentViewport(std::make_unique<SceneViewport>())
-    , window(std::make_unique<WindowGlfw>())
+    , window(std::make_unique<GLFWWindowProvider>())
     , isRunning(true)
 {
     engine = this;
@@ -103,7 +105,7 @@ void Engine::ProcessInputs()
     inputSystem->ProcessInputs();
 
     //REVIEW : See where we could put the Quit input
-    if (inputSystem->GetKeyPressed({ InputKey::Escape, InputModifier::None }))
+    if (inputSystem->GetKeyPressed({ Key::Escape, Modifier::None }))
     {
         window->Close();
         isRunning = false;
@@ -118,5 +120,5 @@ float Engine::DeltaTime()
 
 bool Engine::IsRunning() const
 {
-    return isRunning;
+    return isRunning && window->ShouldWindowClose();
 }

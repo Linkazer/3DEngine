@@ -3,19 +3,20 @@
 #include <memory>
 #include <cassert>
 
-#include "Rendering\API\RenderAPI_OpenGL.h"
-#include "Rendering\API\OpenGL\OpenGL_MeshModel.h"
+#include "Rendering\API\OpenGLRenderProvider.h"
 
+// This pointer keep the only existing RenderSystem.
 static RenderSystem* renderSystem;
 
 RenderSystem& GetRenderSystem()
 {
+	// We make sure only one RenderSystem exists.
 	assert(renderSystem && "Render System not initialized!");
 	return *renderSystem;
 }
 
 RenderSystem::RenderSystem()
-	: renderAPI(std::make_unique<RenderAPI_OpenGL>())
+	: renderAPI(std::make_unique<OpenGLRenderProvider>())
 {
 	renderSystem = this;
 }
@@ -23,7 +24,7 @@ RenderSystem::RenderSystem()
 bool RenderSystem::Initialize()
 {
 	//CODE REVIEW : Mettre le choix de l'API, sauvegardé dans un fichier ou quoi
-	renderAPI = std::make_unique<RenderAPI_OpenGL>();
+	renderAPI = std::make_unique<OpenGLRenderProvider>();
 
 	return renderAPI->Initialize();
 }
@@ -36,7 +37,7 @@ void RenderSystem::Clean()
 	}
 }
 
-void RenderSystem::Render(Window& window, SceneViewport& viewportToRender)
+void RenderSystem::Render(WindowProvider& window, SceneViewport& viewportToRender)
 {
 	renderAPI->Render(window, viewportToRender);
 }

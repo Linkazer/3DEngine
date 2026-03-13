@@ -1,11 +1,14 @@
 #pragma once
 #include "Rendering\Mesh\MeshModel.h"
 
-class OpenGL_MeshModel : public MeshModel
+/// <summary>
+/// MeshModel used by the OpenGLRenderProvider.
+/// </summary>
+class OpenGLMeshModel : public MeshModel
 {
 public:
-	OpenGL_MeshModel();
-	~OpenGL_MeshModel() override = default;
+	OpenGLMeshModel();
+	~OpenGLMeshModel() override = default;
 
 	void LoadMesh() override;
 

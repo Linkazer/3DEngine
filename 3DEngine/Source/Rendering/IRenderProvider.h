@@ -2,37 +2,53 @@
 
 #include <memory>
 
-class Window;
+class WindowProvider;
 class SceneViewport;
 class MeshRenderer;
 class MeshModel;
 class Transform;
 
-class IRenderAPI
+/// <summary>
+/// Manage the communication between the RenderSystem and a RenderProvider, using a specific API.
+/// </summary>
+class IRenderProvider
 {
 public :
-	IRenderAPI() = default;
-	virtual ~IRenderAPI() = default;
+	IRenderProvider() = default;
+	virtual ~IRenderProvider() = default;
 
 	virtual bool Initialize() = 0;
 	virtual void Clean() = 0;
 
-	virtual void Render(Window& window, SceneViewport& viewportToRender) = 0;
+	virtual void Render(WindowProvider& window, SceneViewport& viewportToRender) = 0;
 
+	/// <summary>
+	/// Create a MeshRenderer depending of the API used by the Provider.
+	/// </summary>
+	/// <param name="linkedTransform">The Transform the MeshRenderer must use.</param>
+	/// <returns></returns>
 	virtual std::unique_ptr<MeshRenderer> CreateRenderer(Transform& linkedTransform) = 0;
+	/// <summary>
+	/// Create a MeshModel depending of the API used by the Provider.
+	/// </summary>
+	/// <returns></returns>
 	virtual std::shared_ptr<MeshModel> CreateMeshModel() = 0;
 
 	virtual void AddRendererToRender(MeshRenderer& rendererToAdd) = 0;
 	virtual void RemoveRendererToRender(MeshRenderer& rendererToRemove) = 0;
 };
 
+/// <summary>
+/// Interface used to implement a RenderProvider, specifying the different type of data it uses.
+/// </summary>
+/// <typeparam name="RendererType">The type of MeshRenderer used by the API.</typeparam>
 template <typename RendererType>
 	requires std::derived_from<RendererType, MeshRenderer>
-class RenderAPI : public IRenderAPI
+class IRenderProviderImplementation : public IRenderProvider
 {
 public :
-	RenderAPI() = default;
-	virtual ~RenderAPI() = default;
+	IRenderProviderImplementation() = default;
+	virtual ~IRenderProviderImplementation() = default;
 
 	void AddRendererToRender(MeshRenderer& rendererToAdd) override;
 	void RemoveRendererToRender(MeshRenderer& rendererToRemove) override;
@@ -43,7 +59,7 @@ public :
 
 template<typename RendererType>
 	requires std::derived_from<RendererType, MeshRenderer>
-inline void RenderAPI<RendererType>::AddRendererToRender(MeshRenderer& rendererToAdd)
+inline void IRenderProviderImplementation<RendererType>::AddRendererToRender(MeshRenderer& rendererToAdd)
 {
 	auto* rnd = dynamic_cast<RendererType*>(&rendererToAdd);
 	if (rnd != nullptr)
@@ -54,7 +70,7 @@ inline void RenderAPI<RendererType>::AddRendererToRender(MeshRenderer& rendererT
 
 template<typename RendererType>
 	requires std::derived_from<RendererType, MeshRenderer>
-inline void RenderAPI<RendererType>::RemoveRendererToRender(MeshRenderer& rendererToRemove)
+inline void IRenderProviderImplementation<RendererType>::RemoveRendererToRender(MeshRenderer& rendererToRemove)
 {
 	auto* rnd = dynamic_cast<RendererType*>(&rendererToRemove);
 	if (rnd != nullptr)

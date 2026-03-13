@@ -3,11 +3,18 @@
 #include <vector>
 #include <cstddef>
 
+/// <summary>
+/// To keep in order to remove a method from the Delegate late.
+/// </summary>
 struct DelegateHandle
 {
 	std::size_t id;
 };
 
+/// <summary>
+/// Manager a list of callback that can be called by the owner of the Delegate.
+/// </summary>
+/// <typeparam name="...Args">The arguments the Delegate's methods must take.</typeparam>
 template<typename... Args>
 class Delegate
 {

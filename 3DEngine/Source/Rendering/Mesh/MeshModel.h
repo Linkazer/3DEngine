@@ -4,6 +4,9 @@
 
 #include "Rendering\Data\VertexData.h"
 
+/// <summary>
+/// Contains the data of a Model.
+/// </summary>
 class MeshModel
 {
 public :

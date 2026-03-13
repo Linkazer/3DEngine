@@ -6,7 +6,7 @@ MeshModel::MeshModel()
 
 void MeshModel::LoadMesh()
 {
-    //TEST : Ici, on load un cube pour l'instant
+    //CODE REVIEW - TEST : Ici, on load un cube pour l'instant
     vertices = {
         // Face +X
         {{ 0.5f, -0.5f, -0.5f}, { 1, 0, 0}, {0, 0}},

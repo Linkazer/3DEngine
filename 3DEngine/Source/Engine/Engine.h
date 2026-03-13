@@ -8,13 +8,15 @@
 #include "Engine\SceneHolder.h"
 #include "Engine\SceneViewport.h"
 
-#include "Engine\Window\Window.h"
+#include "Engine\Window\WindowProvider.h"
 
 //Tests
 class SceneObject;
 class SOC_Renderer;
 class MeshRenderer;
 class MeshModel;
+
+using namespace Inputs;
 
 /// <summary>
 /// Contains all the main logic of the Engine, like initialisation, update loop, ...
@@ -76,8 +78,8 @@ private :
 	/// <summary>
 	/// The current Window used by the engine.
 	/// </summary>
-	std::unique_ptr<Window> window;
-	std::unique_ptr<Window> windowTest;
+	std::unique_ptr<WindowProvider> window;
+	std::unique_ptr<WindowProvider> windowTest;
 
 	float deltaTime = 0.0f; //CODE REVIEW : Mettre dans une classe Time
 

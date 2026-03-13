@@ -4,6 +4,9 @@
 
 class Transform;
 
+/// <summary>
+/// Manage Camera's data used for the rendering.
+/// </summary>
 class Camera
 {
 public :

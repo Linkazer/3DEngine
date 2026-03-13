@@ -1,10 +1,12 @@
 #include "ViewportInputs.h"
 
 #include "Engine\InputSystem\InputSystem.h"
-#include "Engine\InputSystem\InputKey.h"
+#include "Engine\InputSystem\Key.h"
 #include "Engine\Delegate.h"
 #include "Engine\Engine.h"
 #include <iostream>
+
+using namespace Inputs;
 
 ViewportInputs::ViewportInputs(Transform& nTransform)
 	: transform(nTransform)
@@ -19,20 +21,20 @@ ViewportInputs::ViewportInputs(Transform& nTransform)
 
 void ViewportInputs::Initialize()
 {
-	moveForwardCallback = GetInputSystem().AddKeyInputCallback({ InputKey::W, InputModifier::None }, InputEvent::Performed, [this]() {MoveForward(1.0f); });
-	moveBackwardCallback = GetInputSystem().AddKeyInputCallback({ InputKey::S, InputModifier::None }, InputEvent::Performed, [this]() {MoveForward(-1.0f); });
-	moveRightCallback = GetInputSystem().AddKeyInputCallback({ InputKey::D, InputModifier::None }, InputEvent::Performed, [this]() {MoveSideway(1.0f); });
-	moveLeftCallback = GetInputSystem().AddKeyInputCallback({ InputKey::A, InputModifier::None }, InputEvent::Performed, [this]() {MoveSideway(-1.0f); });
+	moveForwardCallback = GetInputSystem().AddKeyInputCallback({ Key::W, Modifier::None }, InputEvent::Performed, [this]() {MoveForward(1.0f); });
+	moveBackwardCallback = GetInputSystem().AddKeyInputCallback({ Key::S, Modifier::None }, InputEvent::Performed, [this]() {MoveForward(-1.0f); });
+	moveRightCallback = GetInputSystem().AddKeyInputCallback({ Key::D, Modifier::None }, InputEvent::Performed, [this]() {MoveSideway(1.0f); });
+	moveLeftCallback = GetInputSystem().AddKeyInputCallback({ Key::A, Modifier::None }, InputEvent::Performed, [this]() {MoveSideway(-1.0f); });
 
 	//GetInputSystem().ShowMouse(false);
 }
 
 void ViewportInputs::Clean()
 {
-	GetInputSystem().RemoveKeyInputCallback({ InputKey::W, InputModifier::None }, InputEvent::Performed, moveForwardCallback);
-	GetInputSystem().RemoveKeyInputCallback({ InputKey::S, InputModifier::None }, InputEvent::Performed, moveBackwardCallback);
-	GetInputSystem().RemoveKeyInputCallback({ InputKey::D, InputModifier::None }, InputEvent::Performed, moveRightCallback);
-	GetInputSystem().RemoveKeyInputCallback({ InputKey::A, InputModifier::None }, InputEvent::Performed, moveLeftCallback);
+	GetInputSystem().RemoveKeyInputCallback({ Key::W, Modifier::None }, InputEvent::Performed, moveForwardCallback);
+	GetInputSystem().RemoveKeyInputCallback({ Key::S, Modifier::None }, InputEvent::Performed, moveBackwardCallback);
+	GetInputSystem().RemoveKeyInputCallback({ Key::D, Modifier::None }, InputEvent::Performed, moveRightCallback);
+	GetInputSystem().RemoveKeyInputCallback({ Key::A, Modifier::None }, InputEvent::Performed, moveLeftCallback);
 }
 
 void ViewportInputs::Update()

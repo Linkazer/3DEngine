@@ -3,7 +3,7 @@
 #include <GLFW\glfw3.h>
 #include <glm\glm.hpp>
 
-#include "Engine\Window\Window.h"
+#include "Engine\Window\WindowProvider.h"
 
 //TEST
 
@@ -17,7 +17,7 @@ SceneViewport::SceneViewport()
 {
 }
 
-void SceneViewport::Initialize(Window& nWindow)
+void SceneViewport::Initialize(WindowProvider& nWindow)
 {
 	windowUsed = &nWindow;
 

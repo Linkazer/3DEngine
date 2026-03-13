@@ -8,7 +8,7 @@ OpenGLMeshRenderer::OpenGLMeshRenderer(Transform& nTransform)
 
 void OpenGLMeshRenderer::SetModel(MeshModel* meshToSet)
 {
-	mesh = dynamic_cast<OpenGL_MeshModel*>(meshToSet); //CODE REVIEW : Voir si on peut se passer du cast
+	mesh = dynamic_cast<OpenGLMeshModel*>(meshToSet); //CODE REVIEW : Voir si on peut se passer du cast
 }
 
 int OpenGLMeshRenderer::GetVAO() const

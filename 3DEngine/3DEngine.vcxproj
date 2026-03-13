@@ -145,14 +145,13 @@
     <ClCompile Include="Source\Engine\SceneObjects\Transform.cpp" />
     <ClCompile Include="Source\Engine\SceneViewport.cpp" />
     <ClCompile Include="Source\Engine\Viewport\ViewportInputs.cpp" />
-    <ClCompile Include="Source\Engine\Window\GLFW\WindowGlfw.cpp" />
-    <ClCompile Include="Source\Engine\Window\Window.cpp" />
+    <ClCompile Include="Source\Engine\Window\GLFW\GLFWWindowProvider.cpp" />
+    <ClCompile Include="Source\Engine\Window\WindowProvider.cpp" />
     <ClCompile Include="Source\Rendering\API\OpenGL\Mesh\OpenGLMeshRenderer.cpp" />
-    <ClCompile Include="Source\Rendering\API\OpenGL\OpenGL_MeshModel.cpp" />
-    <ClCompile Include="Source\Rendering\API\RenderAPI_OpenGL.cpp" />
+    <ClCompile Include="Source\Rendering\API\OpenGL\OpenGLMeshModel.cpp" />
+    <ClCompile Include="Source\Rendering\API\OpenGLRenderProvider.cpp" />
     <ClCompile Include="Source\Rendering\Mesh\MeshModel.cpp" />
     <ClCompile Include="Source\Rendering\Mesh\MeshRenderer.cpp" />
-    <ClCompile Include="Source\Rendering\RenderAPI.cpp" />
     <ClCompile Include="Source\Rendering\RenderSystem.cpp" />
     <ClCompile Include="Source\Rendering\Shaders\Shader.cpp" />
     <ClCompile Include="Source\Singleton.cpp" />
@@ -163,7 +162,8 @@
     <ClInclude Include="Source\Engine\Delegate.h" />
     <ClInclude Include="Source\Engine\Engine.h" />
     <ClInclude Include="Source\Engine\InputSystem\IInputProvider.h" />
-    <ClInclude Include="Source\Engine\InputSystem\InputKey.h" />
+    <ClInclude Include="Source\Engine\InputSystem\InputEvent.h" />
+    <ClInclude Include="Source\Engine\InputSystem\Key.h" />
     <ClInclude Include="Source\Engine\InputSystem\InputSystem.h" />
     <ClInclude Include="Source\Engine\InputSystem\KeyInput.h" />
     <ClInclude Include="Source\Engine\InputSystem\Providers\GLFW\GLFWInputProvider.h" />
@@ -175,19 +175,19 @@
     <ClInclude Include="Source\Engine\SceneObjects\Transform.h" />
     <ClInclude Include="Source\Engine\SceneViewport.h" />
     <ClInclude Include="Source\Engine\Viewport\ViewportInputs.h" />
-    <ClInclude Include="Source\Engine\Window\GLFW\WindowGlfw.h" />
-    <ClInclude Include="Source\Engine\Window\Window.h" />
+    <ClInclude Include="Source\Engine\Window\GLFW\GLFWWindowProvider.h" />
+    <ClInclude Include="Source\Engine\Window\WindowProvider.h" />
     <ClInclude Include="Source\Rendering\API\OpenGL\Mesh\OpenGLMeshRenderer.h" />
-    <ClInclude Include="Source\Rendering\API\OpenGL\OpenGL_MeshModel.h" />
-    <ClInclude Include="Source\Rendering\API\RenderAPI_OpenGL.h" />
+    <ClInclude Include="Source\Rendering\API\OpenGL\OpenGLMeshModel.h" />
+    <ClInclude Include="Source\Rendering\API\OpenGLRenderProvider.h" />
+    <ClInclude Include="Source\Rendering\Data\VertexData.h" />
     <ClInclude Include="Source\Rendering\Mesh\MeshModel.h" />
     <ClInclude Include="Source\Rendering\Mesh\MeshRenderer.h" />
-    <ClInclude Include="Source\Rendering\RenderAPI.h" />
+    <ClInclude Include="Source\Rendering\IRenderProvider.h" />
     <ClInclude Include="Source\Rendering\RenderSystem.h" />
     <ClInclude Include="Source\Rendering\Shaders\Shader.h" />
     <ClInclude Include="Source\Singleton.h" />
     <ClInclude Include="stb_image.h" />
-    <ClInclude Include="VertexData.h" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Source\Rendering\Shaders\BasicShader.fs" />

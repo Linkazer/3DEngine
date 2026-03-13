@@ -1,23 +1,21 @@
-#include "RenderAPI_OpenGL.h"
+#include "OpenGLRenderProvider.h"
 
 #include <glad\glad.h>
 
 #include <iostream>
 #include <cassert>
 
-#include "Rendering\API\OpenGL\OpenGL_MeshModel.h"
+#include "Rendering\API\OpenGL\OpenGLMeshModel.h"
 #include "Rendering\API\OpenGL\Mesh\OpenGLMeshRenderer.h"
 #include "Rendering\Shaders\Shader.h"
-#include "Engine\Window\Window.h"
+#include "Engine\Window\WindowProvider.h"
 
 #include "Engine\SceneViewport.h"
-#include "Engine\SceneObjects\Components\SOC_Camera.h"
-#include "Engine\SceneObjects\SceneObject.h"
 #include "Engine\SceneObjects\Transform.h"
 
-bool RenderAPI_OpenGL::Initialize()
+bool OpenGLRenderProvider::Initialize()
 {
-	if (!gladLoadGLLoader((GLADloadproc)Window::GetProcAdress))
+	if (!gladLoadGLLoader((GLADloadproc)WindowProvider::GetProcAdress))
 	{
 		std::cout << "Failed to initialize GLAD" << std::endl;
 		return false;
@@ -28,11 +26,11 @@ bool RenderAPI_OpenGL::Initialize()
 	return true;
 }
 
-void RenderAPI_OpenGL::Clean()
+void OpenGLRenderProvider::Clean()
 {
 }
 
-void RenderAPI_OpenGL::Render(Window& window, SceneViewport& viewportToRender)
+void OpenGLRenderProvider::Render(WindowProvider& window, SceneViewport& viewportToRender)
 {
 	glClearColor(0.2f, 0.3f, 0.3f, 1.0f);
 	glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
@@ -62,17 +60,17 @@ void RenderAPI_OpenGL::Render(Window& window, SceneViewport& viewportToRender)
 	window.SwapBuffers();
 }
 
-std::unique_ptr<MeshRenderer> RenderAPI_OpenGL::CreateRenderer(Transform& linkedTransform)
+std::unique_ptr<MeshRenderer> OpenGLRenderProvider::CreateRenderer(Transform& linkedTransform)
 {
 	return std::make_unique<OpenGLMeshRenderer>(linkedTransform);
 }
 
-std::shared_ptr<MeshModel> RenderAPI_OpenGL::CreateMeshModel()
+std::shared_ptr<MeshModel> OpenGLRenderProvider::CreateMeshModel()
 {
-	return std::make_shared<OpenGL_MeshModel>();
+	return std::make_shared<OpenGLMeshModel>();
 }
 
-void RenderAPI_OpenGL::AddApiRendererToRender(OpenGLMeshRenderer& rendererToAdd)
+void OpenGLRenderProvider::AddApiRendererToRender(OpenGLMeshRenderer& rendererToAdd)
 {
 	if (std::find(begin(renderersToRender), end(renderersToRender), &rendererToAdd) == end(renderersToRender))
 	{
@@ -80,7 +78,7 @@ void RenderAPI_OpenGL::AddApiRendererToRender(OpenGLMeshRenderer& rendererToAdd)
 	}
 }
 
-void RenderAPI_OpenGL::RemoveApiRendererToRender(OpenGLMeshRenderer& rendererToRemove)
+void OpenGLRenderProvider::RemoveApiRendererToRender(OpenGLMeshRenderer& rendererToRemove)
 {
 	renderersToRender.erase(
 		std::remove(renderersToRender.begin(), renderersToRender.end(), &rendererToRemove),

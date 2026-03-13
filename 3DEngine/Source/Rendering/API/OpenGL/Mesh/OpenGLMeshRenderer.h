@@ -3,8 +3,11 @@
 #include <vector>
 
 #include "Rendering\Mesh\MeshRenderer.h"
-#include "Rendering\API\OpenGL\OpenGL_MeshModel.h"
+#include "Rendering\API\OpenGL\OpenGLMeshModel.h"
 
+/// <summary>
+/// MeshRenderer used by the OpenGLRenderProvider.
+/// </summary>
 class OpenGLMeshRenderer : public MeshRenderer
 {
 public :
@@ -17,6 +20,6 @@ public :
 	std::vector<unsigned int> GetIndices() const;
 
 private :
-	OpenGL_MeshModel* mesh;
+	OpenGLMeshModel* mesh;
 };
 

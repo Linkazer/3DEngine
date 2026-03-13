@@ -6,7 +6,7 @@
 #include "Engine\SceneObjects\SceneObject.h"
 
 /// <summary>
-/// 
+/// Manage the loaded scene and all object instantiated inside.
 /// </summary>
 class SceneHolder
 {

@@ -3,17 +3,22 @@
 
 #include "Engine\Delegate.h"
 
-class Window
+/// <summary>
+/// Manage the main window used by the engine to render the user interface and the loaded scene.
+/// </summary>
+class WindowProvider
 {
 public :
-	Window();
-	virtual ~Window() = default;
+	WindowProvider();
+	virtual ~WindowProvider() = default;
 
-	Window(const Window&) = delete;
-	Window& operator=(const Window&) = delete;
+	WindowProvider(const WindowProvider&) = delete;
+	WindowProvider& operator=(const WindowProvider&) = delete;
 
 	virtual bool Initialize() = 0;
 	virtual void Close() = 0;
+
+	virtual bool ShouldWindowClose() = 0;
 
 	static void* GetProcAdress(const char* name);
 	virtual void SwapBuffers() = 0;
@@ -27,4 +32,4 @@ protected :
 	Delegate<glm::ivec2> onChangeWindowSize;
 };
 
-Window& GetWindowInstance();
+WindowProvider& GetWindowInstance();

@@ -1,16 +1,16 @@
-#include "Window.h"
+#include "WindowProvider.h"
 
 #include <Windows.h>
 
-static Window* windowInstance;
+static WindowProvider* windowInstance;
 
 
-Window::Window()
+WindowProvider::WindowProvider()
 {
     windowInstance = this;
 }
 
-void* Window::GetProcAdress(const char* name)
+void* WindowProvider::GetProcAdress(const char* name)
 {
 #ifdef _WIN32
     void* proc = (void*)wglGetProcAddress(name);
@@ -31,7 +31,7 @@ void* Window::GetProcAdress(const char* name)
 #endif
 }
 
-Window& GetWindowInstance()
+WindowProvider& GetWindowInstance()
 {
     assert(windowInstance && "Window not initialized!");
     return *windowInstance;

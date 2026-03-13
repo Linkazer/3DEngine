@@ -1,14 +1,15 @@
 #include "InputSystem.h"
 
-#include "Engine\InputSystem\IInputProvider.h"
 #include "Engine\InputSystem\Providers\GLFW\GLFWInputProvider.h"
 
 //TEST
 #include <iostream>
 
+using namespace Inputs;
+
 static InputSystem* inputSystem;
 
-InputSystem& GetInputSystem()
+InputSystem& Inputs::GetInputSystem()
 {
 	assert(inputSystem && "Input System not initialized!");
 	return *inputSystem;
@@ -21,7 +22,7 @@ InputSystem::InputSystem()
 }
 
 
-bool InputSystem::Initialize(Window& window)
+bool InputSystem::Initialize(WindowProvider& window)
 {
 	inputProvider->Initialize(window
 		, [this](const KeyInput& input) { OnPressInput(input); }
@@ -58,6 +59,16 @@ bool InputSystem::GetKeyPressed(const KeyInput& key)
 bool InputSystem::GetMouseButtonPressed(int button)
 {
 	return std::find(pressedMouseButtons.begin(), pressedMouseButtons.end(), button) != pressedMouseButtons.end();
+}
+
+const glm::vec2& InputSystem::GetMousePosition()
+{
+	return inputProvider->GetMousePosition();
+}
+
+void InputSystem::ShowMouse(bool show)
+{
+	inputProvider->ShowMouse(show);
 }
 
 DelegateHandle InputSystem::AddKeyInputCallback(const KeyInput& input, InputEvent event, std::function<void()> callback)
@@ -118,16 +129,6 @@ void InputSystem::RemoveMouseButtonCallback(int button, InputEvent event, const 
 		mouseButtonEvents[button].canceledDelegate.RemoveCallback(handle);
 		break;
 	}
-}
-
-const glm::vec2& InputSystem::GetMousePosition()
-{
-	return inputProvider->GetMousePosition();
-}
-
-void InputSystem::ShowMouse(bool show)
-{
-	inputProvider->ShowMouse(show);
 }
 
 void InputSystem::OnPressInput(const KeyInput& input)

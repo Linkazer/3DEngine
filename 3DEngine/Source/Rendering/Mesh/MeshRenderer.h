@@ -4,6 +4,9 @@
 
 class MeshModel;
 
+/// <summary>
+/// Manage the data used by the RenderSystem to render a MeshModel according to a Transform.
+/// </summary>
 class MeshRenderer
 {
 public :

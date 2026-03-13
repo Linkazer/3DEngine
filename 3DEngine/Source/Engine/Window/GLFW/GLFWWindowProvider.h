@@ -2,17 +2,22 @@
 
 #include <GLFW\glfw3.h>
 
-#include "Engine\Window\Window.h"
+#include "Engine\Window\WindowProvider.h"
 
-class WindowGlfw : public Window
+/// <summary>
+/// WindowProvider using the GLFW API. Manage all operations specifics to GLFW.
+/// </summary>
+class GLFWWindowProvider : public WindowProvider
 {
 public :
-	WindowGlfw();
-	~WindowGlfw() override = default;
+	GLFWWindowProvider();
+	~GLFWWindowProvider() override = default;
 
 	bool Initialize() override;
 
 	void Close() override;
+
+	bool ShouldWindowClose() override;
 
 	void SwapBuffers() override;
 

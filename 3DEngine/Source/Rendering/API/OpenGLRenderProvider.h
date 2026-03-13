@@ -1,6 +1,6 @@
 #pragma once
 
-#include "Rendering\RenderAPI.h"
+#include "Rendering\IRenderProvider.h"
 #include "Rendering\API\OpenGL\Mesh\OpenGLMeshRenderer.h"
 
 #include "Rendering\Shaders\Shader.h"
@@ -8,24 +8,28 @@
 #include <vector>
 #include <memory>
 
-class Window;
+class WindowProvider;
 class SceneViewport;
-class SOC_Renderer;
 class MeshRenderer;
 class MeshModel;
 
-class RenderAPI_OpenGL : public RenderAPI<OpenGLMeshRenderer>
+/// <summary>
+/// RenderProvider using the OpenGL API. Manage all operations specifics to OpenGL.
+/// </summary>
+class OpenGLRenderProvider : public IRenderProviderImplementation<OpenGLMeshRenderer>
 {
 public :
-	RenderAPI_OpenGL() = default;
-	~RenderAPI_OpenGL() override = default;
+	OpenGLRenderProvider() = default;
+	~OpenGLRenderProvider() override = default;
 
 	bool Initialize() override;
 	void Clean() override;
 
-	void Render(Window& window, SceneViewport& viewportToRender) override;
+	void Render(WindowProvider& window, SceneViewport& viewportToRender) override;
 
+	// Returns an OpenGLMeshRenderer as a MeshRenderer.
 	std::unique_ptr<MeshRenderer> CreateRenderer(Transform& linkedTransform) override;
+	// Returns an OpenGLMeshModel as a MeshModel.
 	std::shared_ptr<MeshModel> CreateMeshModel() override;
 
 	void AddApiRendererToRender(OpenGLMeshRenderer& rendererToAdd) override;

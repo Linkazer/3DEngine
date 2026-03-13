@@ -1,4 +1,4 @@
-#include "OpenGL_MeshModel.h"
+#include "OpenGLMeshModel.h"
 
 #include <glad/glad.h>
 
@@ -7,14 +7,14 @@
 //TEST
 #include <iostream>
 
-OpenGL_MeshModel::OpenGL_MeshModel()
+OpenGLMeshModel::OpenGLMeshModel()
 	: VAO(0)
 	, EBO(0)
 	, VBO(0)
 {
 }
 
-void OpenGL_MeshModel::LoadMesh()
+void OpenGLMeshModel::LoadMesh()
 {
 	MeshModel::LoadMesh();
 
@@ -45,7 +45,7 @@ void OpenGL_MeshModel::LoadMesh()
 	glBindVertexArray(0);
 }
 
-unsigned int OpenGL_MeshModel::GetVAO() const
+unsigned int OpenGLMeshModel::GetVAO() const
 {
 	return VAO;
 }

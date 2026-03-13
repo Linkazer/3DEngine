@@ -1,16 +1,16 @@
-#include "WindowGlfw.h"
+#include "GLFWWindowProvider.h"
 
 const int START_HEIGHT = 720;
 const int START_WIDTH = 1280;
 
-WindowGlfw::WindowGlfw()
-    : Window()
+GLFWWindowProvider::GLFWWindowProvider()
+    : WindowProvider()
     , window(nullptr)
 {
     resolution = { START_WIDTH, START_HEIGHT };
 }
 
-bool WindowGlfw::Initialize()
+bool GLFWWindowProvider::Initialize()
 {
     if (!glfwInit()) //Initialise GLFW
     {
@@ -38,28 +38,33 @@ bool WindowGlfw::Initialize()
     return true;
 }
 
-void WindowGlfw::Close()
+void GLFWWindowProvider::Close()
 {
     glfwSetWindowShouldClose(window, true);
 }
 
-void WindowGlfw::SwapBuffers()
+bool GLFWWindowProvider::ShouldWindowClose()
+{
+    return !glfwWindowShouldClose(window);
+}
+
+void GLFWWindowProvider::SwapBuffers()
 {
     glfwSwapBuffers(window);
 }
 
-void WindowGlfw::SetResolution(const glm::ivec2& nResolution)
+void GLFWWindowProvider::SetResolution(const glm::ivec2& nResolution)
 {
     resolution = nResolution;
     onChangeWindowSize.Invoke(resolution);
 }
 
-glm::ivec2 WindowGlfw::GetResolution()
+glm::ivec2 GLFWWindowProvider::GetResolution()
 {
     return resolution;
 }
 
-void WindowGlfw::UpdateWindowSize(GLFWwindow* nWindow, int nWidth, int nHeight)
+void GLFWWindowProvider::UpdateWindowSize(GLFWwindow* nWindow, int nWidth, int nHeight)
 {
     GetWindowInstance().SetResolution(glm::ivec2(nWidth, nHeight));
 }

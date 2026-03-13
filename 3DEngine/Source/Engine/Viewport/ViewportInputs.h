@@ -5,6 +5,9 @@
 
 class Transform;
 
+/// <summary>
+/// Manage a Viewport's inputs to move its Camera.
+/// </summary>
 class ViewportInputs
 {
 public :

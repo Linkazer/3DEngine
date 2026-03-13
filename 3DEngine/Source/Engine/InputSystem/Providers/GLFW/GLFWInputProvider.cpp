@@ -1,18 +1,20 @@
 #include "GLFWInputProvider.h"
 
 #include <GLFW\glfw3.h>
-#include "Engine\Window\Window.h"
-#include "Engine\Window\GLFW\WindowGlfw.h"
+#include "Engine\Window\WindowProvider.h"
+#include "Engine\Window\GLFW\GLFWWindowProvider.h"
 
 #include <array>
 
-bool GLFWInputProvider::Initialize(Window& nWindow
+using namespace Inputs;
+
+bool GLFWInputProvider::Initialize(WindowProvider& nWindow
 							, std::function<void(const KeyInput&)> callbackPressInput
 							, std::function<void(const KeyInput&)> callbackReleaseInput
 							, std::function<void(int)> callbackPressMouseButton
 							, std::function<void(int)> callbackReleaseMouseButton)
 {
-    window = dynamic_cast<WindowGlfw*>(&nWindow);
+    window = dynamic_cast<GLFWWindowProvider*>(&nWindow);
 
     pressInputDelegate = Delegate<const KeyInput&>();
     pressInputDelegateHandle = pressInputDelegate.AddCallback(callbackPressInput);
@@ -89,117 +91,117 @@ KeyInput GLFWInputProvider::GetKeyInput(int key, int mods)
     return KeyInput{ GlfwKeyToInputKey(key), GlfwModsToInputModifier(mods) };
 }
 
-InputKey GLFWInputProvider::GlfwKeyToInputKey(int glfwKey)
+Key GLFWInputProvider::GlfwKeyToInputKey(int glfwKey)
 {
     // Table statique initialisée une seule fois
-    static const std::array<InputKey, GLFW_KEY_LAST + 1> s_GlfwToEngineKey = [] {
-        std::array<InputKey, GLFW_KEY_LAST + 1> table{};
-        table.fill(InputKey::Unknown);
+    static const std::array<Key, GLFW_KEY_LAST + 1> s_GlfwToEngineKey = [] {
+        std::array<Key, GLFW_KEY_LAST + 1> table{};
+        table.fill(Key::Unknown);
 
         // Lettres
-        table[GLFW_KEY_A] = InputKey::A;
-        table[GLFW_KEY_B] = InputKey::B;
-        table[GLFW_KEY_C] = InputKey::C;
-        table[GLFW_KEY_D] = InputKey::D;
-        table[GLFW_KEY_E] = InputKey::E;
-        table[GLFW_KEY_F] = InputKey::F;
-        table[GLFW_KEY_G] = InputKey::G;
-        table[GLFW_KEY_H] = InputKey::H;
-        table[GLFW_KEY_I] = InputKey::I;
-        table[GLFW_KEY_J] = InputKey::J;
-        table[GLFW_KEY_K] = InputKey::K;
-        table[GLFW_KEY_L] = InputKey::L;
-        table[GLFW_KEY_M] = InputKey::M;
-        table[GLFW_KEY_N] = InputKey::N;
-        table[GLFW_KEY_O] = InputKey::O;
-        table[GLFW_KEY_P] = InputKey::P;
-        table[GLFW_KEY_Q] = InputKey::Q;
-        table[GLFW_KEY_R] = InputKey::R;
-        table[GLFW_KEY_S] = InputKey::S;
-        table[GLFW_KEY_T] = InputKey::T;
-        table[GLFW_KEY_U] = InputKey::U;
-        table[GLFW_KEY_V] = InputKey::V;
-        table[GLFW_KEY_W] = InputKey::W;
-        table[GLFW_KEY_X] = InputKey::X;
-        table[GLFW_KEY_Y] = InputKey::Y;
-        table[GLFW_KEY_Z] = InputKey::Z;
+        table[GLFW_KEY_A] = Key::A;
+        table[GLFW_KEY_B] = Key::B;
+        table[GLFW_KEY_C] = Key::C;
+        table[GLFW_KEY_D] = Key::D;
+        table[GLFW_KEY_E] = Key::E;
+        table[GLFW_KEY_F] = Key::F;
+        table[GLFW_KEY_G] = Key::G;
+        table[GLFW_KEY_H] = Key::H;
+        table[GLFW_KEY_I] = Key::I;
+        table[GLFW_KEY_J] = Key::J;
+        table[GLFW_KEY_K] = Key::K;
+        table[GLFW_KEY_L] = Key::L;
+        table[GLFW_KEY_M] = Key::M;
+        table[GLFW_KEY_N] = Key::N;
+        table[GLFW_KEY_O] = Key::O;
+        table[GLFW_KEY_P] = Key::P;
+        table[GLFW_KEY_Q] = Key::Q;
+        table[GLFW_KEY_R] = Key::R;
+        table[GLFW_KEY_S] = Key::S;
+        table[GLFW_KEY_T] = Key::T;
+        table[GLFW_KEY_U] = Key::U;
+        table[GLFW_KEY_V] = Key::V;
+        table[GLFW_KEY_W] = Key::W;
+        table[GLFW_KEY_X] = Key::X;
+        table[GLFW_KEY_Y] = Key::Y;
+        table[GLFW_KEY_Z] = Key::Z;
 
         // Chiffres
-        table[GLFW_KEY_0] = InputKey::Num0;
-        table[GLFW_KEY_1] = InputKey::Num1;
-        table[GLFW_KEY_2] = InputKey::Num2;
-        table[GLFW_KEY_3] = InputKey::Num3;
-        table[GLFW_KEY_4] = InputKey::Num4;
-        table[GLFW_KEY_5] = InputKey::Num5;
-        table[GLFW_KEY_6] = InputKey::Num6;
-        table[GLFW_KEY_7] = InputKey::Num7;
-        table[GLFW_KEY_8] = InputKey::Num8;
-        table[GLFW_KEY_9] = InputKey::Num9;
+        table[GLFW_KEY_0] = Key::Num0;
+        table[GLFW_KEY_1] = Key::Num1;
+        table[GLFW_KEY_2] = Key::Num2;
+        table[GLFW_KEY_3] = Key::Num3;
+        table[GLFW_KEY_4] = Key::Num4;
+        table[GLFW_KEY_5] = Key::Num5;
+        table[GLFW_KEY_6] = Key::Num6;
+        table[GLFW_KEY_7] = Key::Num7;
+        table[GLFW_KEY_8] = Key::Num8;
+        table[GLFW_KEY_9] = Key::Num9;
 
         // Fonctions
-        table[GLFW_KEY_F1] = InputKey::F1;
-        table[GLFW_KEY_F2] = InputKey::F2;
-        table[GLFW_KEY_F3] = InputKey::F3;
-        table[GLFW_KEY_F4] = InputKey::F4;
-        table[GLFW_KEY_F5] = InputKey::F5;
-        table[GLFW_KEY_F6] = InputKey::F6;
-        table[GLFW_KEY_F7] = InputKey::F7;
-        table[GLFW_KEY_F8] = InputKey::F8;
-        table[GLFW_KEY_F9] = InputKey::F9;
-        table[GLFW_KEY_F10] = InputKey::F10;
-        table[GLFW_KEY_F11] = InputKey::F11;
-        table[GLFW_KEY_F12] = InputKey::F12;
+        table[GLFW_KEY_F1] = Key::F1;
+        table[GLFW_KEY_F2] = Key::F2;
+        table[GLFW_KEY_F3] = Key::F3;
+        table[GLFW_KEY_F4] = Key::F4;
+        table[GLFW_KEY_F5] = Key::F5;
+        table[GLFW_KEY_F6] = Key::F6;
+        table[GLFW_KEY_F7] = Key::F7;
+        table[GLFW_KEY_F8] = Key::F8;
+        table[GLFW_KEY_F9] = Key::F9;
+        table[GLFW_KEY_F10] = Key::F10;
+        table[GLFW_KEY_F11] = Key::F11;
+        table[GLFW_KEY_F12] = Key::F12;
 
         // Modificateurs
-        table[GLFW_KEY_LEFT_SHIFT] = InputKey::LeftShift;
-        table[GLFW_KEY_RIGHT_SHIFT] = InputKey::RightShift;
-        table[GLFW_KEY_LEFT_CONTROL] = InputKey::LeftCtrl;
-        table[GLFW_KEY_RIGHT_CONTROL] = InputKey::RightCtrl;
-        table[GLFW_KEY_LEFT_ALT] = InputKey::LeftAlt;
-        table[GLFW_KEY_RIGHT_ALT] = InputKey::RightAlt;
-        table[GLFW_KEY_LEFT_SUPER] = InputKey::LeftSuper;
-        table[GLFW_KEY_RIGHT_SUPER] = InputKey::RightSuper;
+        table[GLFW_KEY_LEFT_SHIFT] = Key::LeftShift;
+        table[GLFW_KEY_RIGHT_SHIFT] = Key::RightShift;
+        table[GLFW_KEY_LEFT_CONTROL] = Key::LeftCtrl;
+        table[GLFW_KEY_RIGHT_CONTROL] = Key::RightCtrl;
+        table[GLFW_KEY_LEFT_ALT] = Key::LeftAlt;
+        table[GLFW_KEY_RIGHT_ALT] = Key::RightAlt;
+        table[GLFW_KEY_LEFT_SUPER] = Key::LeftSuper;
+        table[GLFW_KEY_RIGHT_SUPER] = Key::RightSuper;
 
         // Navigation
-        table[GLFW_KEY_UP] = InputKey::Up;
-        table[GLFW_KEY_DOWN] = InputKey::Down;
-        table[GLFW_KEY_LEFT] = InputKey::Left;
-        table[GLFW_KEY_RIGHT] = InputKey::Right;
-        table[GLFW_KEY_PAGE_UP] = InputKey::PageUp;
-        table[GLFW_KEY_PAGE_DOWN] = InputKey::PageDown;
-        table[GLFW_KEY_HOME] = InputKey::Home;
-        table[GLFW_KEY_END] = InputKey::End;
-        table[GLFW_KEY_INSERT] = InputKey::Insert;
-        table[GLFW_KEY_DELETE] = InputKey::Delete;
+        table[GLFW_KEY_UP] = Key::Up;
+        table[GLFW_KEY_DOWN] = Key::Down;
+        table[GLFW_KEY_LEFT] = Key::Left;
+        table[GLFW_KEY_RIGHT] = Key::Right;
+        table[GLFW_KEY_PAGE_UP] = Key::PageUp;
+        table[GLFW_KEY_PAGE_DOWN] = Key::PageDown;
+        table[GLFW_KEY_HOME] = Key::Home;
+        table[GLFW_KEY_END] = Key::End;
+        table[GLFW_KEY_INSERT] = Key::Insert;
+        table[GLFW_KEY_DELETE] = Key::Delete;
 
         // Autres touches
-        table[GLFW_KEY_SPACE] = InputKey::Space;
-        table[GLFW_KEY_TAB] = InputKey::Tab;
-        table[GLFW_KEY_ENTER] = InputKey::Enter;
-        table[GLFW_KEY_ESCAPE] = InputKey::Escape;
-        table[GLFW_KEY_BACKSPACE] = InputKey::Backspace;
-        table[GLFW_KEY_CAPS_LOCK] = InputKey::CapsLock;
-        table[GLFW_KEY_NUM_LOCK] = InputKey::NumLock;
-        table[GLFW_KEY_SCROLL_LOCK] = InputKey::ScrollLock;
-        table[GLFW_KEY_PRINT_SCREEN] = InputKey::PrintScreen;
-        table[GLFW_KEY_PAUSE] = InputKey::Pause;
+        table[GLFW_KEY_SPACE] = Key::Space;
+        table[GLFW_KEY_TAB] = Key::Tab;
+        table[GLFW_KEY_ENTER] = Key::Enter;
+        table[GLFW_KEY_ESCAPE] = Key::Escape;
+        table[GLFW_KEY_BACKSPACE] = Key::Backspace;
+        table[GLFW_KEY_CAPS_LOCK] = Key::CapsLock;
+        table[GLFW_KEY_NUM_LOCK] = Key::NumLock;
+        table[GLFW_KEY_SCROLL_LOCK] = Key::ScrollLock;
+        table[GLFW_KEY_PRINT_SCREEN] = Key::PrintScreen;
+        table[GLFW_KEY_PAUSE] = Key::Pause;
 
         return table;
         }();
 
     if (glfwKey < 0 || glfwKey > GLFW_KEY_LAST)
-        return InputKey::Unknown;
+        return Key::Unknown;
 
     return s_GlfwToEngineKey[glfwKey];
 }
 
-InputModifier GLFWInputProvider::GlfwModsToInputModifier(int mods)
+Modifier GLFWInputProvider::GlfwModsToInputModifier(int mods)
 {
-    InputModifier result = InputModifier::None;
-    if (mods & GLFW_MOD_SHIFT) result = result | InputModifier::Shift;
-    if (mods & GLFW_MOD_CONTROL) result = result | InputModifier::Ctrl;
-    if (mods & GLFW_MOD_ALT) result = result | InputModifier::Alt;
-    if (mods & GLFW_MOD_SUPER) result = result | InputModifier::Super;
+    Modifier result = Modifier::None;
+    if (mods & GLFW_MOD_SHIFT) result = result | Modifier::Shift;
+    if (mods & GLFW_MOD_CONTROL) result = result | Modifier::Ctrl;
+    if (mods & GLFW_MOD_ALT) result = result | Modifier::Alt;
+    if (mods & GLFW_MOD_SUPER) result = result | Modifier::Super;
     return result;
 }
 

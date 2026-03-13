@@ -9,15 +9,18 @@
 #include "Engine\Camera\Camera.h"
 #include "Engine\Viewport\ViewportInputs.h"
 
-class Window;
+class WindowProvider;
 
+/// <summary>
+/// Viewport used to render the loaded scene in the user interface.
+/// </summary>
 class SceneViewport
 {
 public :
 	SceneViewport();
 	~SceneViewport() = default;
 
-	void Initialize(Window& nWindow);
+	void Initialize(WindowProvider& nWindow);
 	void Clean();
 
 	void Update();
@@ -29,7 +32,7 @@ public :
 private :
 	glm::ivec2 resolution{ 720, 1280 };
 
-	Window* windowUsed = nullptr;
+	WindowProvider* windowUsed = nullptr;
 	Camera viewportCamera;
 	Transform viewportTransform;
 	ViewportInputs inputHandler;

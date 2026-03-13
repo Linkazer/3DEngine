@@ -153,13 +153,7 @@
     <ClCompile Include="Source\Rendering\Mesh\MeshModel.cpp">
       <Filter>Fichiers sources\Rendering\Mesh</Filter>
     </ClCompile>
-    <ClCompile Include="Source\Rendering\API\OpenGL\OpenGL_MeshModel.cpp">
-      <Filter>Fichiers sources\Rendering\API\OpenGL</Filter>
-    </ClCompile>
-    <ClCompile Include="Source\Rendering\RenderAPI.cpp">
-      <Filter>Fichiers sources\Rendering</Filter>
-    </ClCompile>
-    <ClCompile Include="Source\Rendering\API\RenderAPI_OpenGL.cpp">
+    <ClCompile Include="Source\Rendering\API\OpenGLRenderProvider.cpp">
       <Filter>Fichiers sources\Rendering\API\OpenGL</Filter>
     </ClCompile>
     <ClCompile Include="Source\Rendering\RenderSystem.cpp">
@@ -195,10 +189,10 @@
     <ClCompile Include="Source\Rendering\API\OpenGL\Mesh\OpenGLMeshRenderer.cpp">
       <Filter>Fichiers sources\Rendering\API\OpenGL\Mesh</Filter>
     </ClCompile>
-    <ClCompile Include="Source\Engine\Window\Window.cpp">
+    <ClCompile Include="Source\Engine\Window\WindowProvider.cpp">
       <Filter>Fichiers sources\Engine\Window</Filter>
     </ClCompile>
-    <ClCompile Include="Source\Engine\Window\GLFW\WindowGlfw.cpp">
+    <ClCompile Include="Source\Engine\Window\GLFW\GLFWWindowProvider.cpp">
       <Filter>Fichiers sources\Engine\Window\GLFW</Filter>
     </ClCompile>
     <ClCompile Include="Source\Engine\SceneViewport.cpp">
@@ -206,6 +200,9 @@
     </ClCompile>
     <ClCompile Include="Source\Engine\Viewport\ViewportInputs.cpp">
       <Filter>Fichiers sources\Engine\Viewport</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Rendering\API\OpenGL\OpenGLMeshModel.cpp">
+      <Filter>Fichiers sources\Rendering\API\OpenGL\Mesh</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -242,7 +239,7 @@
     <ClInclude Include="Source\Engine\InputSystem\IInputProvider.h">
       <Filter>Fichiers d%27en-tête\Engine\InputSystem</Filter>
     </ClInclude>
-    <ClInclude Include="Source\Engine\InputSystem\InputKey.h">
+    <ClInclude Include="Source\Engine\InputSystem\Key.h">
       <Filter>Fichiers d%27en-tête\Engine\InputSystem</Filter>
     </ClInclude>
     <ClInclude Include="Source\Engine\InputSystem\InputSystem.h">
@@ -254,13 +251,10 @@
     <ClInclude Include="Source\Rendering\Mesh\MeshModel.h">
       <Filter>Fichiers d%27en-tête\Rendering\Mesh</Filter>
     </ClInclude>
-    <ClInclude Include="Source\Rendering\API\OpenGL\OpenGL_MeshModel.h">
-      <Filter>Fichiers d%27en-tête\Rendering\API\OpenGL</Filter>
-    </ClInclude>
-    <ClInclude Include="Source\Rendering\RenderAPI.h">
+    <ClInclude Include="Source\Rendering\IRenderProvider.h">
       <Filter>Fichiers d%27en-tête\Rendering</Filter>
     </ClInclude>
-    <ClInclude Include="Source\Rendering\API\RenderAPI_OpenGL.h">
+    <ClInclude Include="Source\Rendering\API\OpenGLRenderProvider.h">
       <Filter>Fichiers d%27en-tête\Rendering\API\OpenGL</Filter>
     </ClInclude>
     <ClInclude Include="Source\Rendering\RenderSystem.h">
@@ -272,9 +266,6 @@
     <ClInclude Include="Source\Engine\SceneObjects\Transform.h">
       <Filter>Fichiers d%27en-tête\Engine\Scene</Filter>
     </ClInclude>
-    <ClInclude Include="VertexData.h">
-      <Filter>Fichiers d%27en-tête\Rendering\Data</Filter>
-    </ClInclude>
     <ClInclude Include="Source\Engine\Camera\Camera.h">
       <Filter>Fichiers d%27en-tête\Engine\Camera</Filter>
     </ClInclude>
@@ -284,10 +275,10 @@
     <ClInclude Include="Source\Rendering\API\OpenGL\Mesh\OpenGLMeshRenderer.h">
       <Filter>Fichiers d%27en-tête\Rendering\API\OpenGL\Mesh</Filter>
     </ClInclude>
-    <ClInclude Include="Source\Engine\Window\Window.h">
+    <ClInclude Include="Source\Engine\Window\WindowProvider.h">
       <Filter>Fichiers d%27en-tête\Engine\Window</Filter>
     </ClInclude>
-    <ClInclude Include="Source\Engine\Window\GLFW\WindowGlfw.h">
+    <ClInclude Include="Source\Engine\Window\GLFW\GLFWWindowProvider.h">
       <Filter>Fichiers d%27en-tête\Engine\Window\GLFW</Filter>
     </ClInclude>
     <ClInclude Include="Source\Engine\SceneViewport.h">
@@ -295,6 +286,15 @@
     </ClInclude>
     <ClInclude Include="Source\Engine\Viewport\ViewportInputs.h">
       <Filter>Fichiers d%27en-tête\Engine\Viewport</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Rendering\Data\VertexData.h">
+      <Filter>Fichiers d%27en-tête\Rendering\Data</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\InputSystem\InputEvent.h">
+      <Filter>Fichiers d%27en-tête\Engine\InputSystem</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Rendering\API\OpenGL\OpenGLMeshModel.h">
+      <Filter>Fichiers d%27en-tête\Rendering\API\OpenGL\Mesh</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
