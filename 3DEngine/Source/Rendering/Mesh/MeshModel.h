@@ -3,6 +3,7 @@
 #include <vector>
 
 #include "Rendering\Data\VertexData.h"
+#include <Rendering\Mesh\MeshData.h>
 
 /// <summary>
 /// Contains the data of a Model.
@@ -13,11 +14,5 @@ public :
 	MeshModel();
 	virtual ~MeshModel() = default;
 
-	virtual void LoadMesh();
-
-	std::vector<unsigned int> GetIndices() const { return indices; }
-
-protected :
-	std::vector<VertexData> vertices;
-	std::vector<unsigned int> indices;
+	virtual void LoadMesh(const std::vector<MeshData>& meshesData);
 };

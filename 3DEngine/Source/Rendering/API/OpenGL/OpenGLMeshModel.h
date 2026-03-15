@@ -1,5 +1,6 @@
 #pragma once
 #include "Rendering\Mesh\MeshModel.h"
+#include <Rendering\API\OpenGL\Mesh\OpenGLMeshData.h>
 
 /// <summary>
 /// MeshModel used by the OpenGLRenderProvider.
@@ -10,12 +11,12 @@ public:
 	OpenGLMeshModel();
 	~OpenGLMeshModel() override = default;
 
-	void LoadMesh() override;
+	void LoadMesh(const std::vector<MeshData>& meshesData) override;
 
-	unsigned int GetVAO() const;
+	const std::vector<OpenGLMeshData> GetMeshes() const;
 
 private:
-	unsigned int VBO;
-	unsigned int EBO;
-	unsigned int VAO;
+	std::vector<OpenGLMeshData> meshes;
+
+	OpenGLMeshData ProcessMesh(const MeshData& meshData) const;
 };

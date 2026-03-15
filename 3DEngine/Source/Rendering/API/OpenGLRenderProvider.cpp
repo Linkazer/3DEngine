@@ -7,11 +7,17 @@
 
 #include "Rendering\API\OpenGL\OpenGLMeshModel.h"
 #include "Rendering\API\OpenGL\Mesh\OpenGLMeshRenderer.h"
+#include <Rendering\API\OpenGL\Mesh\OpenGLMeshData.h>
 #include "Rendering\Shaders\Shader.h"
 #include "Engine\Window\WindowProvider.h"
 
 #include "Engine\SceneViewport.h"
 #include "Engine\SceneObjects\Transform.h"
+
+OpenGLRenderProvider::OpenGLRenderProvider()
+	: assetManager(OpenGLAssetManager())
+{
+}
 
 bool OpenGLRenderProvider::Initialize()
 {
@@ -52,8 +58,11 @@ void OpenGLRenderProvider::Render(WindowProvider& window, SceneViewport& viewpor
 		glm::mat4 modelMatrix = renderersToRender[i]->GetTransform().GetModelMatrix();
 		testShader->SetMat4("model", modelMatrix);
 
-		glBindVertexArray(renderersToRender[i]->GetVAO());
-		glDrawElements(GL_TRIANGLES, static_cast<unsigned int>(renderersToRender[i]->GetIndices().size()), GL_UNSIGNED_INT, 0);
+		for (OpenGLMeshData meshData : renderersToRender[i]->GetMeshes())
+		{
+			glBindVertexArray(meshData.VAO);
+			glDrawElements(GL_TRIANGLES, static_cast<unsigned int>(meshData.indices.size()), GL_UNSIGNED_INT, 0);
+		}
 	}
 	glBindVertexArray(0);
 
@@ -65,9 +74,9 @@ std::unique_ptr<MeshRenderer> OpenGLRenderProvider::CreateRenderer(Transform& li
 	return std::make_unique<OpenGLMeshRenderer>(linkedTransform);
 }
 
-std::shared_ptr<MeshModel> OpenGLRenderProvider::CreateMeshModel()
+MeshModel* OpenGLRenderProvider::CreateMeshModel()
 {
-	return std::make_shared<OpenGLMeshModel>();
+	return assetManager.GetOrLoad("Ressources/Assets/backpack.obj");
 }
 
 void OpenGLRenderProvider::AddApiRendererToRender(OpenGLMeshRenderer& rendererToAdd)

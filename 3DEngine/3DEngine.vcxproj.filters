@@ -121,6 +121,9 @@
     <Filter Include="Fichiers sources\Engine\Viewport">
       <UniqueIdentifier>{2b79c655-f3ff-4529-a746-1572c574c0dc}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Fichiers d%27en-tête\Engine\AssetLoader">
+      <UniqueIdentifier>{3a78fdbf-27ef-4637-a040-808bee9cafef}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="glad.c">
@@ -203,6 +206,27 @@
     </ClCompile>
     <ClCompile Include="Source\Rendering\API\OpenGL\OpenGLMeshModel.cpp">
       <Filter>Fichiers sources\Rendering\API\OpenGL\Mesh</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Engine\AssetLoader\IAssetManager.cpp">
+      <Filter>Fichiers sources</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Engine\AssetLoader\OpenGLAssetManager.cpp">
+      <Filter>Fichiers sources</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Engine\AssetLoader\AssetLoaderSystem.cpp">
+      <Filter>Fichiers sources</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Engine\AssetLoader\IAssetLoaderProvider.cpp">
+      <Filter>Fichiers sources</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Engine\AssetLoader\AssimpAssetLoaderProvider.cpp">
+      <Filter>Fichiers sources</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Rendering\Mesh\MeshData.cpp">
+      <Filter>Fichiers sources</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Rendering\API\OpenGL\Mesh\OpenGLMeshData.cpp">
+      <Filter>Fichiers sources</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -294,6 +318,27 @@
       <Filter>Fichiers d%27en-tête\Engine\InputSystem</Filter>
     </ClInclude>
     <ClInclude Include="Source\Rendering\API\OpenGL\OpenGLMeshModel.h">
+      <Filter>Fichiers d%27en-tête\Rendering\API\OpenGL\Mesh</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\AssetLoader\IAssetManager.h">
+      <Filter>Fichiers d%27en-tête\Engine\AssetLoader</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\AssetLoader\OpenGLAssetManager.h">
+      <Filter>Fichiers d%27en-tête\Engine\AssetLoader</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\AssetLoader\AssetLoaderSystem.h">
+      <Filter>Fichiers d%27en-tête\Engine\AssetLoader</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\AssetLoader\AssimpAssetLoaderProvider.h">
+      <Filter>Fichiers d%27en-tête\Engine\AssetLoader</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\AssetLoader\IAssetLoaderProvider.h">
+      <Filter>Fichiers d%27en-tête\Engine\AssetLoader</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Rendering\Mesh\MeshData.h">
+      <Filter>Fichiers d%27en-tête\Rendering\Mesh</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Rendering\API\OpenGL\Mesh\OpenGLMeshData.h">
       <Filter>Fichiers d%27en-tête\Rendering\API\OpenGL\Mesh</Filter>
     </ClInclude>
   </ItemGroup>

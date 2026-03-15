@@ -23,6 +23,7 @@ const Engine& GetEngine()
 Engine::Engine()
     : renderSystem(std::make_unique<RenderSystem>())
     , inputSystem(std::make_unique<InputSystem>())
+    , assetLoaderSystem(std::make_unique<AssetLoaderSystem>())
     , currentScene(std::make_unique<SceneHolder>())
     , currentViewport(std::make_unique<SceneViewport>())
     , window(std::make_unique<GLFWWindowProvider>())
@@ -52,13 +53,12 @@ bool Engine::Initialize()
 
     //CODE REVIEW : TESTS
     mesh = renderSystem->CreateMeshModel();
-    mesh->LoadMesh();
 
     sceneObjectTest = &currentScene->CreateObjectInScene();
     
     auto rnd = renderSystem->CreateRenderer(sceneObjectTest->GetTransform());
     renderer = &sceneObjectTest->AddComponentOfType<SOC_Renderer>(*sceneObjectTest, std::move(rnd));
-    renderer->SetModel(mesh.get());
+    renderer->SetModel(mesh);
 
     sceneObjectTest->GetTransform().SetPosition(glm::vec3(0.0f, 0.0f, -10.0f));
 

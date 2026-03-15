@@ -47,7 +47,7 @@ std::unique_ptr<MeshRenderer> RenderSystem::CreateRenderer(Transform& linkedTran
 	return renderAPI->CreateRenderer(linkedTransform);
 }
 
-std::shared_ptr<MeshModel> RenderSystem::CreateMeshModel()
+MeshModel* RenderSystem::CreateMeshModel()
 {
 	return renderAPI->CreateMeshModel();
 }

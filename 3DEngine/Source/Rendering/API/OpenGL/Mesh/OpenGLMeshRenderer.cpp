@@ -11,22 +11,12 @@ void OpenGLMeshRenderer::SetModel(MeshModel* meshToSet)
 	mesh = dynamic_cast<OpenGLMeshModel*>(meshToSet); //CODE REVIEW : Voir si on peut se passer du cast
 }
 
-int OpenGLMeshRenderer::GetVAO() const
+std::vector<OpenGLMeshData> OpenGLMeshRenderer::GetMeshes() const
 {
     if (mesh != nullptr)
     {
-        return mesh->GetVAO();
+        return mesh->GetMeshes();
     }
 
-    return 0;
-}
-
-std::vector<unsigned int> OpenGLMeshRenderer::GetIndices() const
-{
-    if (mesh != nullptr)
-    {
-        return mesh->GetIndices();
-    }
-
-    return std::vector<unsigned int>();
+    return std::vector<OpenGLMeshData>();
 }

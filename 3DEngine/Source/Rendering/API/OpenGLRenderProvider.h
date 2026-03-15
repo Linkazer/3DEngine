@@ -5,6 +5,8 @@
 
 #include "Rendering\Shaders\Shader.h"
 
+#include <Engine\AssetLoader\OpenGLAssetManager.h>
+
 #include <vector>
 #include <memory>
 
@@ -19,7 +21,7 @@ class MeshModel;
 class OpenGLRenderProvider : public IRenderProviderImplementation<OpenGLMeshRenderer>
 {
 public :
-	OpenGLRenderProvider() = default;
+	OpenGLRenderProvider();
 	~OpenGLRenderProvider() override = default;
 
 	bool Initialize() override;
@@ -30,13 +32,15 @@ public :
 	// Returns an OpenGLMeshRenderer as a MeshRenderer.
 	std::unique_ptr<MeshRenderer> CreateRenderer(Transform& linkedTransform) override;
 	// Returns an OpenGLMeshModel as a MeshModel.
-	std::shared_ptr<MeshModel> CreateMeshModel() override;
+	MeshModel* CreateMeshModel() override;
 
 	void AddApiRendererToRender(OpenGLMeshRenderer& rendererToAdd) override;
 	void RemoveApiRendererToRender(OpenGLMeshRenderer& rendererToRemove) override;
 
 private :
 	std::vector<OpenGLMeshRenderer*> renderersToRender;
+
+	OpenGLAssetManager assetManager;
 
 	//Test
 	std::unique_ptr<Shader> testShader;

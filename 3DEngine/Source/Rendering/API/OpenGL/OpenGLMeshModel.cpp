@@ -8,31 +8,43 @@
 #include <iostream>
 
 OpenGLMeshModel::OpenGLMeshModel()
-	: VAO(0)
-	, EBO(0)
-	, VBO(0)
 {
 }
 
-void OpenGLMeshModel::LoadMesh()
+void OpenGLMeshModel::LoadMesh(const std::vector<MeshData>& meshesData)
 {
-	MeshModel::LoadMesh();
+	meshes.clear();
+
+	for (int i = 0; i < meshesData.size(); i++)
+	{
+		meshes.push_back(ProcessMesh(meshesData.at(i)));
+	}
+}
+
+const std::vector<OpenGLMeshData> OpenGLMeshModel::GetMeshes() const
+{
+	return meshes;
+}
+
+OpenGLMeshData OpenGLMeshModel::ProcessMesh(const MeshData& meshData) const
+{
+	OpenGLMeshData nMesh = OpenGLMeshData(&meshData.vertices, &meshData.indices);
 
 	//Generate Buffers
-	glGenVertexArrays(1, &VAO);
-	glGenBuffers(1, &VBO);
-	glGenBuffers(1, &EBO);
+	glGenVertexArrays(1, &nMesh.VAO);
+	glGenBuffers(1, &nMesh.VBO);
+	glGenBuffers(1, &nMesh.EBO);
 
 	//Link VAO
-	glBindVertexArray(VAO);
+	glBindVertexArray(nMesh.VAO);
 
 	//Link and setup VBO
-	glBindBuffer(GL_ARRAY_BUFFER, VBO);
-	glBufferData(GL_ARRAY_BUFFER, vertices.size() * sizeof(VertexData), &vertices[0], GL_STATIC_DRAW);
+	glBindBuffer(GL_ARRAY_BUFFER, nMesh.VBO);
+	glBufferData(GL_ARRAY_BUFFER, nMesh.vertices.size() * sizeof(VertexData), &nMesh.vertices[0], GL_STATIC_DRAW);
 
 	//Link and setup EBO
-	glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, EBO);
-	glBufferData(GL_ELEMENT_ARRAY_BUFFER, indices.size() * sizeof(unsigned int), &indices[0], GL_STATIC_DRAW);
+	glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, nMesh.EBO);
+	glBufferData(GL_ELEMENT_ARRAY_BUFFER, nMesh.indices.size() * sizeof(unsigned int), &nMesh.indices[0], GL_STATIC_DRAW);
 
 	//Vertex shader data setup
 	glEnableVertexAttribArray(0);
@@ -43,9 +55,6 @@ void OpenGLMeshModel::LoadMesh()
 	glVertexAttribPointer(2, 2, GL_FLOAT, GL_FALSE, sizeof(VertexData), (void*)offsetof(VertexData, uv));
 
 	glBindVertexArray(0);
-}
 
-unsigned int OpenGLMeshModel::GetVAO() const
-{
-	return VAO;
+	return nMesh;
 }

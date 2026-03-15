@@ -131,6 +131,11 @@
   <ItemGroup>
     <ClCompile Include="3DEngine.cpp" />
     <ClCompile Include="glad.c" />
+    <ClCompile Include="Source\Engine\AssetLoader\AssetLoaderSystem.cpp" />
+    <ClCompile Include="Source\Engine\AssetLoader\AssimpAssetLoaderProvider.cpp" />
+    <ClCompile Include="Source\Engine\AssetLoader\IAssetLoaderProvider.cpp" />
+    <ClCompile Include="Source\Engine\AssetLoader\IAssetManager.cpp" />
+    <ClCompile Include="Source\Engine\AssetLoader\OpenGLAssetManager.cpp" />
     <ClCompile Include="Source\Engine\Camera\Camera.cpp" />
     <ClCompile Include="Source\Engine\Delegate.cpp" />
     <ClCompile Include="Source\Engine\Engine.cpp" />
@@ -147,9 +152,11 @@
     <ClCompile Include="Source\Engine\Viewport\ViewportInputs.cpp" />
     <ClCompile Include="Source\Engine\Window\GLFW\GLFWWindowProvider.cpp" />
     <ClCompile Include="Source\Engine\Window\WindowProvider.cpp" />
+    <ClCompile Include="Source\Rendering\API\OpenGL\Mesh\OpenGLMeshData.cpp" />
     <ClCompile Include="Source\Rendering\API\OpenGL\Mesh\OpenGLMeshRenderer.cpp" />
     <ClCompile Include="Source\Rendering\API\OpenGL\OpenGLMeshModel.cpp" />
     <ClCompile Include="Source\Rendering\API\OpenGLRenderProvider.cpp" />
+    <ClCompile Include="Source\Rendering\Mesh\MeshData.cpp" />
     <ClCompile Include="Source\Rendering\Mesh\MeshModel.cpp" />
     <ClCompile Include="Source\Rendering\Mesh\MeshRenderer.cpp" />
     <ClCompile Include="Source\Rendering\RenderSystem.cpp" />
@@ -158,6 +165,11 @@
     <ClCompile Include="stb_image.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="Source\Engine\AssetLoader\AssetLoaderSystem.h" />
+    <ClInclude Include="Source\Engine\AssetLoader\AssimpAssetLoaderProvider.h" />
+    <ClInclude Include="Source\Engine\AssetLoader\IAssetLoaderProvider.h" />
+    <ClInclude Include="Source\Engine\AssetLoader\IAssetManager.h" />
+    <ClInclude Include="Source\Engine\AssetLoader\OpenGLAssetManager.h" />
     <ClInclude Include="Source\Engine\Camera\Camera.h" />
     <ClInclude Include="Source\Engine\Delegate.h" />
     <ClInclude Include="Source\Engine\Engine.h" />
@@ -177,10 +189,12 @@
     <ClInclude Include="Source\Engine\Viewport\ViewportInputs.h" />
     <ClInclude Include="Source\Engine\Window\GLFW\GLFWWindowProvider.h" />
     <ClInclude Include="Source\Engine\Window\WindowProvider.h" />
+    <ClInclude Include="Source\Rendering\API\OpenGL\Mesh\OpenGLMeshData.h" />
     <ClInclude Include="Source\Rendering\API\OpenGL\Mesh\OpenGLMeshRenderer.h" />
     <ClInclude Include="Source\Rendering\API\OpenGL\OpenGLMeshModel.h" />
     <ClInclude Include="Source\Rendering\API\OpenGLRenderProvider.h" />
     <ClInclude Include="Source\Rendering\Data\VertexData.h" />
+    <ClInclude Include="Source\Rendering\Mesh\MeshData.h" />
     <ClInclude Include="Source\Rendering\Mesh\MeshModel.h" />
     <ClInclude Include="Source\Rendering\Mesh\MeshRenderer.h" />
     <ClInclude Include="Source\Rendering\IRenderProvider.h" />

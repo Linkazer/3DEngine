@@ -29,7 +29,7 @@ public :
 	void Render(WindowProvider& window, SceneViewport& viewportToRender);
 
 	std::unique_ptr<MeshRenderer> CreateRenderer(Transform& linkedTransform);
-	std::shared_ptr<MeshModel> CreateMeshModel(); //CODE REVIEW : A revoir quand on aura les Managers/Loader de mesh.
+	MeshModel* CreateMeshModel(); //CODE REVIEW : A revoir quand on aura les Managers/Loader de mesh.
 
 	inline IRenderProvider& GetAPI() { return *renderAPI; }
 

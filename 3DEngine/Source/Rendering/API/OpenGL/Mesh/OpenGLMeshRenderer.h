@@ -16,8 +16,7 @@ public :
 
 	void SetModel(MeshModel* meshToSet) override;
 
-	int GetVAO() const;
-	std::vector<unsigned int> GetIndices() const;
+	std::vector<OpenGLMeshData> GetMeshes() const;
 
 private :
 	OpenGLMeshModel* mesh;

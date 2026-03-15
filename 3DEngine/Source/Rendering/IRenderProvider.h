@@ -32,7 +32,7 @@ public :
 	/// Create a MeshModel depending of the API used by the Provider.
 	/// </summary>
 	/// <returns></returns>
-	virtual std::shared_ptr<MeshModel> CreateMeshModel() = 0;
+	virtual MeshModel* CreateMeshModel() = 0;
 
 	virtual void AddRendererToRender(MeshRenderer& rendererToAdd) = 0;
 	virtual void RemoveRendererToRender(MeshRenderer& rendererToRemove) = 0;

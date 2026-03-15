@@ -4,6 +4,7 @@
 
 #include "Rendering\RenderSystem.h"
 #include "Engine\InputSystem\InputSystem.h"
+#include <Engine\AssetLoader\AssetLoaderSystem.h>
 
 #include "Engine\SceneHolder.h"
 #include "Engine\SceneViewport.h"
@@ -88,6 +89,7 @@ private :
 	/// </summary>
 	std::unique_ptr<RenderSystem> renderSystem;
 	std::unique_ptr<InputSystem> inputSystem;
+	std::unique_ptr<AssetLoaderSystem> assetLoaderSystem;
 
 	/// <summary>
 	/// Pointer to the current loaded scene.
@@ -100,7 +102,7 @@ private :
 	SceneObject* sceneObjectTest;
 	SOC_Renderer* renderer;
 	MeshRenderer* meshRenderer;
-	std::shared_ptr<MeshModel> mesh;
+	MeshModel* mesh;
 };
 
 const Engine& GetEngine();
