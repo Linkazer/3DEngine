@@ -4,6 +4,6 @@ MeshModel::MeshModel()
 {
 }
 
-void MeshModel::LoadMesh(const std::vector<MeshData>& meshesData)
+void MeshModel::LoadMesh(const MeshModelLoadedData& meshesData)
 {
 }

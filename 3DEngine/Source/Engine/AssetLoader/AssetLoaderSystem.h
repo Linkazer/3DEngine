@@ -2,8 +2,8 @@
 #include <concepts>
 #include <string>
 
-#include <Rendering\Mesh\MeshModel.h>
-#include <Rendering\Mesh\MeshData.h>
+#include <Engine\AssetLoader\MeshModelLoadedData.h>
+#include <Engine\AssetLoader\TextureLoadedData.h>
 #include <Engine\AssetLoader\IAssetLoaderProvider.h>
 
 class AssetLoaderSystem
@@ -16,7 +16,10 @@ public :
 	AssetLoaderSystem(const AssetLoaderSystem&) = delete;
 	AssetLoaderSystem& operator=(const AssetLoaderSystem&) = delete;
 
-	std::vector<MeshData> LoadMesh(const std::string path) const;
+	MeshModelLoadedData LoadMesh(const std::string path) const;
+	TextureLoadedData LoadTexture(const std::string path) const;
+	// Load Material
+	// Load Texture
 
 private :
 	std::unique_ptr<IAssetLoaderProvider> assetLoaderProvider;

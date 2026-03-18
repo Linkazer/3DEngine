@@ -30,17 +30,13 @@ public :
 	void Render(WindowProvider& window, SceneViewport& viewportToRender) override;
 
 	// Returns an OpenGLMeshRenderer as a MeshRenderer.
-	std::unique_ptr<MeshRenderer> CreateRenderer(Transform& linkedTransform) override;
-	// Returns an OpenGLMeshModel as a MeshModel.
-	MeshModel* CreateMeshModel() override;
+	std::unique_ptr<MeshRenderer> CreateRenderer(Transform& linkedTransform) override; // CODE REVIEW : Voir pour le Mettre dans l'Asset Manager
 
 	void AddApiRendererToRender(OpenGLMeshRenderer& rendererToAdd) override;
 	void RemoveApiRendererToRender(OpenGLMeshRenderer& rendererToRemove) override;
 
 private :
 	std::vector<OpenGLMeshRenderer*> renderersToRender;
-
-	OpenGLAssetManager assetManager;
 
 	//Test
 	std::unique_ptr<Shader> testShader;

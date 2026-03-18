@@ -3,7 +3,8 @@
 #include <string>
 #include <memory>
 
-#include <Rendering\Mesh\MeshModel.h>
+#include <Engine\AssetLoader\MeshModelLoadedData.h>
+#include <Engine\AssetLoader\TextureLoadedData.h>
 
 class IAssetLoaderProvider
 {
@@ -11,5 +12,6 @@ public :
 	IAssetLoaderProvider() = default;
 	virtual ~IAssetLoaderProvider() = default;
 
-	virtual std::vector<MeshData> LoadMesh(const std::string path) const = 0;
+	virtual MeshModelLoadedData LoadMesh(const std::string path) const = 0;
+	virtual TextureLoadedData LoadTexture(const std::string path) const = 0;
 };

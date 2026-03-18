@@ -4,18 +4,25 @@
 #include <memory>
 #include <string>
 
-#include <Engine\AssetLoader\IAssetManager.h>
 #include <Rendering\API\OpenGL\OpenGLMeshModel.h>
+#include <Rendering\Data\OpenGLMaterial.h>
+#include <Rendering\Data\OpenGLTexture.h>
 
-class OpenGLAssetManager : public IAssetManager<OpenGLMeshModel>
+#include <Engine\AssetLoader\MaterialLoadedData.h>
+
+class OpenGLAssetManager
 {
 public :
-	OpenGLAssetManager() = default;
-	~OpenGLAssetManager() override = default;
+	OpenGLAssetManager() = delete;
 
-	OpenGLMeshModel* GetOrLoad(const std::string path) override;
+	static OpenGLMeshModel* GetOrLoadMesh(const std::string path);
+	static OpenGLMaterial* GetOrLoadMaterial(const std::string id);
+	static OpenGLTexture* GetOrLoadTexture(const std::string id);
 
 private :
-	std::map<std::string, std::unique_ptr<OpenGLMeshModel>> loadedModels;
-};
+	inline static std::map<std::string, std::unique_ptr<OpenGLMeshModel>> loadedModels;
+	inline static std::map<std::string, std::unique_ptr<OpenGLMaterial>> loadedMaterials;
+	inline static std::map<std::string, std::unique_ptr<OpenGLTexture>> loadedTextures;
 
+	static void LoadMaterial(const MaterialLoadedData& loadedData);
+};

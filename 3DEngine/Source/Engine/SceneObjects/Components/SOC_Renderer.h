@@ -1,6 +1,7 @@
 #pragma once
 
 #include <memory>
+#include <string>
 
 #include "Engine\SceneObjects\Components\SceneObjectComponent.h"
 #include "Rendering\Mesh\MeshRenderer.h"
@@ -17,7 +18,7 @@ public :
 	virtual void Initialize() override;
 	virtual void OnDestroy() override;
 
-	void SetModel(MeshModel* meshToSet);
+	void SetModel(std::string meshPath);
 
 protected :
 	std::unique_ptr<MeshRenderer> meshRenderer;

@@ -28,11 +28,6 @@ public :
 	/// <param name="linkedTransform">The Transform the MeshRenderer must use.</param>
 	/// <returns></returns>
 	virtual std::unique_ptr<MeshRenderer> CreateRenderer(Transform& linkedTransform) = 0;
-	/// <summary>
-	/// Create a MeshModel depending of the API used by the Provider.
-	/// </summary>
-	/// <returns></returns>
-	virtual MeshModel* CreateMeshModel() = 0;
 
 	virtual void AddRendererToRender(MeshRenderer& rendererToAdd) = 0;
 	virtual void RemoveRendererToRender(MeshRenderer& rendererToRemove) = 0;

@@ -28,7 +28,7 @@ private :
 	float cameraSpeed = 2.5f;
 	glm::vec2 movementDirection;
 
-	float cameraRotationSpeed = 1080.0f;
+	float cameraRotationSpeed = 0.05f;
 	glm::vec2 lastMousePos;
 	glm::vec2 currentMousePos;
 	float pitch = 0.0f; //Rotation x

@@ -2,9 +2,6 @@
 
 #include "Engine\InputSystem\Providers\GLFW\GLFWInputProvider.h"
 
-//TEST
-#include <iostream>
-
 using namespace Inputs;
 
 static InputSystem* inputSystem;

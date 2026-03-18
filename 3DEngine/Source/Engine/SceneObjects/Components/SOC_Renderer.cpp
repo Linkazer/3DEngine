@@ -18,7 +18,7 @@ void SOC_Renderer::OnDestroy()
 	meshRenderer->RemoveFromRenderLoop();
 }
 
-void SOC_Renderer::SetModel(MeshModel* meshToSet)
+void SOC_Renderer::SetModel(std::string meshPath)
 {
-	meshRenderer->SetModel(meshToSet);
+	meshRenderer->SetModel(meshPath);
 }

@@ -17,7 +17,15 @@ AssetLoaderSystem::AssetLoaderSystem()
 	assetLoaderProvider = std::make_unique<AssimpAssetLoaderProvider>();
 }
 
-std::vector<MeshData> AssetLoaderSystem::LoadMesh(const std::string path) const
+MeshModelLoadedData AssetLoaderSystem::LoadMesh(const std::string path) const
 {
 	return assetLoaderProvider->LoadMesh(path);
 }
+
+TextureLoadedData AssetLoaderSystem::LoadTexture(const std::string path) const
+{
+	return assetLoaderProvider->LoadTexture(path);
+}
+
+// Load Material
+// Load Texture

@@ -1,14 +1,21 @@
 #include "OpenGLMeshRenderer.h"
 
+#include <Engine\AssetLoader\OpenGLAssetManager.h>
+
 OpenGLMeshRenderer::OpenGLMeshRenderer(Transform& nTransform)
     : MeshRenderer(nTransform)
     , mesh(nullptr)
 {
 }
 
-void OpenGLMeshRenderer::SetModel(MeshModel* meshToSet)
+void OpenGLMeshRenderer::SetModel(std::string meshPath)
 {
-	mesh = dynamic_cast<OpenGLMeshModel*>(meshToSet); //CODE REVIEW : Voir si on peut se passer du cast
+    mesh = OpenGLAssetManager::GetOrLoadMesh(meshPath);
+}
+
+void OpenGLMeshRenderer::SetMaterial(std::string id)
+{
+
 }
 
 std::vector<OpenGLMeshData> OpenGLMeshRenderer::GetMeshes() const
@@ -19,4 +26,14 @@ std::vector<OpenGLMeshData> OpenGLMeshRenderer::GetMeshes() const
     }
 
     return std::vector<OpenGLMeshData>();
+}
+
+const std::vector<OpenGLMaterial*> OpenGLMeshRenderer::GetMaterials() const
+{
+    if (mesh != nullptr)
+    {
+        return mesh->GetMaterials();
+    }
+
+    return std::vector<OpenGLMaterial*>();
 }

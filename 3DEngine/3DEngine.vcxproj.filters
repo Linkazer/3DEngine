@@ -207,9 +207,6 @@
     <ClCompile Include="Source\Rendering\API\OpenGL\OpenGLMeshModel.cpp">
       <Filter>Fichiers sources\Rendering\API\OpenGL\Mesh</Filter>
     </ClCompile>
-    <ClCompile Include="Source\Engine\AssetLoader\IAssetManager.cpp">
-      <Filter>Fichiers sources</Filter>
-    </ClCompile>
     <ClCompile Include="Source\Engine\AssetLoader\OpenGLAssetManager.cpp">
       <Filter>Fichiers sources</Filter>
     </ClCompile>
@@ -226,6 +223,12 @@
       <Filter>Fichiers sources</Filter>
     </ClCompile>
     <ClCompile Include="Source\Rendering\API\OpenGL\Mesh\OpenGLMeshData.cpp">
+      <Filter>Fichiers sources</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Rendering\Data\OpenGLMaterial.cpp">
+      <Filter>Fichiers sources</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Rendering\Data\OpenGLTexture.cpp">
       <Filter>Fichiers sources</Filter>
     </ClCompile>
   </ItemGroup>
@@ -320,9 +323,6 @@
     <ClInclude Include="Source\Rendering\API\OpenGL\OpenGLMeshModel.h">
       <Filter>Fichiers d%27en-tête\Rendering\API\OpenGL\Mesh</Filter>
     </ClInclude>
-    <ClInclude Include="Source\Engine\AssetLoader\IAssetManager.h">
-      <Filter>Fichiers d%27en-tête\Engine\AssetLoader</Filter>
-    </ClInclude>
     <ClInclude Include="Source\Engine\AssetLoader\OpenGLAssetManager.h">
       <Filter>Fichiers d%27en-tête\Engine\AssetLoader</Filter>
     </ClInclude>
@@ -340,6 +340,30 @@
     </ClInclude>
     <ClInclude Include="Source\Rendering\API\OpenGL\Mesh\OpenGLMeshData.h">
       <Filter>Fichiers d%27en-tête\Rendering\API\OpenGL\Mesh</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Rendering\Data\OpenGLTexture.h">
+      <Filter>Fichiers d%27en-tête\Rendering\Data</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Rendering\Data\Texture.h">
+      <Filter>Fichiers d%27en-tête\Rendering\Data</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Rendering\Data\Material.h">
+      <Filter>Fichiers d%27en-tête\Rendering\Data</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Rendering\Data\OpenGLMaterial.h">
+      <Filter>Fichiers d%27en-tête</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\AssetLoader\MeshLoadedData.h">
+      <Filter>Fichiers d%27en-tête\Engine\AssetLoader</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\AssetLoader\MeshModelLoadedData.h">
+      <Filter>Fichiers d%27en-tête\Engine\AssetLoader</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\AssetLoader\MaterialLoadedData.h">
+      <Filter>Fichiers d%27en-tête\Engine\AssetLoader</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\AssetLoader\TextureLoadedData.h">
+      <Filter>Fichiers d%27en-tête\Engine\AssetLoader</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

@@ -52,13 +52,11 @@ bool Engine::Initialize()
     currentViewport->Initialize(*window);
 
     //CODE REVIEW : TESTS
-    mesh = renderSystem->CreateMeshModel();
-
     sceneObjectTest = &currentScene->CreateObjectInScene();
     
     auto rnd = renderSystem->CreateRenderer(sceneObjectTest->GetTransform());
     renderer = &sceneObjectTest->AddComponentOfType<SOC_Renderer>(*sceneObjectTest, std::move(rnd));
-    renderer->SetModel(mesh);
+    renderer->SetModel("Ressources/Assets/backpack.obj");
 
     sceneObjectTest->GetTransform().SetPosition(glm::vec3(0.0f, 0.0f, -10.0f));
 
@@ -85,8 +83,6 @@ void Engine::Update(float dt)
     deltaTime = dt;
     //Update Loop
     currentViewport->Update();
-
-    sceneObjectTest->GetTransform().Rotate(glm::vec3(0.0f, 90.0f, 0.0f) * deltaTime);
 }
 
 void Engine::LateUpdate(float dt)

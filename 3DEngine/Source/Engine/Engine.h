@@ -102,7 +102,6 @@ private :
 	SceneObject* sceneObjectTest;
 	SOC_Renderer* renderer;
 	MeshRenderer* meshRenderer;
-	MeshModel* mesh;
 };
 
 const Engine& GetEngine();

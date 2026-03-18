@@ -5,6 +5,8 @@
 #include "Rendering\Data\VertexData.h"
 #include <Rendering\Mesh\MeshData.h>
 
+#include <Engine\AssetLoader\MeshModelLoadedData.h>
+
 /// <summary>
 /// Contains the data of a Model.
 /// </summary>
@@ -14,5 +16,5 @@ public :
 	MeshModel();
 	virtual ~MeshModel() = default;
 
-	virtual void LoadMesh(const std::vector<MeshData>& meshesData);
+	virtual void LoadMesh(const MeshModelLoadedData& meshesData);
 };

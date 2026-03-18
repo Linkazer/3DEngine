@@ -5,11 +5,6 @@
 
 #include "Engine\Window\WindowProvider.h"
 
-//TEST
-
-#include <iostream>
-#include <algorithm>
-
 SceneViewport::SceneViewport()
 	: viewportTransform()
 	, viewportCamera(viewportTransform)

@@ -48,10 +48,9 @@ void ViewportInputs::Update()
 
 		if (currentMousePos != lastMousePos)
 		{
-			glm::vec2 mouseDirection = currentMousePos - lastMousePos;
-			mouseDirection = glm::normalize(mouseDirection) * cameraRotationSpeed * Engine::DeltaTime();
+			glm::vec2 mouseDirection = (currentMousePos - lastMousePos) * cameraRotationSpeed;
 
-			std::cout << mouseDirection.x << std::endl;
+			//mouseDirection = glm::normalize(mouseDirection) * cameraRotationSpeed * Engine::DeltaTime();
 
 			pitch -= mouseDirection.y;
 			yaw -= mouseDirection.x;

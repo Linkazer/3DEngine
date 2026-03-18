@@ -6,18 +6,27 @@
 
 //TEST
 #include <iostream>
+#include <glm\glm.hpp>
+#include <Engine\AssetLoader\OpenGLAssetManager.h>
 
 OpenGLMeshModel::OpenGLMeshModel()
 {
 }
 
-void OpenGLMeshModel::LoadMesh(const std::vector<MeshData>& meshesData)
+void OpenGLMeshModel::LoadMesh(const MeshModelLoadedData& meshesData)
 {
 	meshes.clear();
 
-	for (int i = 0; i < meshesData.size(); i++)
+	for (int i = 0; i < meshesData.meshes.size(); i++)
 	{
-		meshes.push_back(ProcessMesh(meshesData.at(i)));
+		meshes.push_back(ProcessMesh(meshesData.meshes.at(i)));
+	}
+
+	materials.clear();
+
+	for(int i = 0; i < meshesData.materials.size(); i++)
+	{
+		materials.push_back(OpenGLAssetManager::GetOrLoadMaterial(meshesData.materials[i].id));
 	}
 }
 
@@ -26,9 +35,15 @@ const std::vector<OpenGLMeshData> OpenGLMeshModel::GetMeshes() const
 	return meshes;
 }
 
-OpenGLMeshData OpenGLMeshModel::ProcessMesh(const MeshData& meshData) const
+const std::vector<OpenGLMaterial*> OpenGLMeshModel::GetMaterials() const
 {
-	OpenGLMeshData nMesh = OpenGLMeshData(&meshData.vertices, &meshData.indices);
+	return materials;
+}
+
+OpenGLMeshData OpenGLMeshModel::ProcessMesh(const MeshLoadedData& meshData) const
+{
+	//CODE REVIEW : à mettre dans le Mesh
+	OpenGLMeshData nMesh = OpenGLMeshData(&meshData.vertices, &meshData.indices, meshData.materialId);
 
 	//Generate Buffers
 	glGenVertexArrays(1, &nMesh.VAO);
@@ -53,6 +68,10 @@ OpenGLMeshData OpenGLMeshModel::ProcessMesh(const MeshData& meshData) const
 	glVertexAttribPointer(1, 3, GL_FLOAT, GL_FALSE, sizeof(VertexData), (void*)offsetof(VertexData, normal));
 	glEnableVertexAttribArray(2);
 	glVertexAttribPointer(2, 2, GL_FLOAT, GL_FALSE, sizeof(VertexData), (void*)offsetof(VertexData, uv));
+	glEnableVertexAttribArray(3);
+	glVertexAttribPointer(3, 3, GL_FLOAT, GL_FALSE, sizeof(VertexData), (void*)offsetof(VertexData, tangent));
+	glEnableVertexAttribArray(4);
+	glVertexAttribPointer(4, 3, GL_FLOAT, GL_FALSE, sizeof(VertexData), (void*)offsetof(VertexData, bitangent));
 
 	glBindVertexArray(0);
 

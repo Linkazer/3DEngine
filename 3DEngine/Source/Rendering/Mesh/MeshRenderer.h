@@ -1,4 +1,5 @@
 #pragma once
+#include <string>
 
 #include "Engine\SceneObjects\Transform.h"
 
@@ -16,7 +17,8 @@ public :
 	void AddToRenderLoop();
 	void RemoveFromRenderLoop();
 
-	virtual void SetModel(MeshModel* meshToSet) = 0;
+	virtual void SetModel(std::string meshPath) = 0;
+	virtual void SetMaterial(std::string id) = 0;
 
 	const Transform& GetTransform() const { return transform; }
 

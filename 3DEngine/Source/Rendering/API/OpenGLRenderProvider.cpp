@@ -4,6 +4,7 @@
 
 #include <iostream>
 #include <cassert>
+#include <string>
 
 #include "Rendering\API\OpenGL\OpenGLMeshModel.h"
 #include "Rendering\API\OpenGL\Mesh\OpenGLMeshRenderer.h"
@@ -15,7 +16,6 @@
 #include "Engine\SceneObjects\Transform.h"
 
 OpenGLRenderProvider::OpenGLRenderProvider()
-	: assetManager(OpenGLAssetManager())
 {
 }
 
@@ -38,6 +38,8 @@ void OpenGLRenderProvider::Clean()
 
 void OpenGLRenderProvider::Render(WindowProvider& window, SceneViewport& viewportToRender)
 {
+	glEnable(GL_DEPTH_TEST);
+
 	glClearColor(0.2f, 0.3f, 0.3f, 1.0f);
 	glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
@@ -60,11 +62,20 @@ void OpenGLRenderProvider::Render(WindowProvider& window, SceneViewport& viewpor
 
 		for (OpenGLMeshData meshData : renderersToRender[i]->GetMeshes())
 		{
+			OpenGLMaterial& material = *renderersToRender[i]->GetMaterials()[meshData.materialId];
+
+			glActiveTexture(GL_TEXTURE0);
+			testShader->SetInt("material.diffuse[0]", 0);
+
+			glBindTexture(GL_TEXTURE_2D, material.GetTexture().textureID);
+
 			glBindVertexArray(meshData.VAO);
 			glDrawElements(GL_TRIANGLES, static_cast<unsigned int>(meshData.indices.size()), GL_UNSIGNED_INT, 0);
+
+			glBindVertexArray(0);
+			glActiveTexture(GL_TEXTURE0);
 		}
 	}
-	glBindVertexArray(0);
 
 	window.SwapBuffers();
 }
@@ -72,11 +83,6 @@ void OpenGLRenderProvider::Render(WindowProvider& window, SceneViewport& viewpor
 std::unique_ptr<MeshRenderer> OpenGLRenderProvider::CreateRenderer(Transform& linkedTransform)
 {
 	return std::make_unique<OpenGLMeshRenderer>(linkedTransform);
-}
-
-MeshModel* OpenGLRenderProvider::CreateMeshModel()
-{
-	return assetManager.GetOrLoad("Ressources/Assets/backpack.obj");
 }
 
 void OpenGLRenderProvider::AddApiRendererToRender(OpenGLMeshRenderer& rendererToAdd)
