@@ -20,7 +20,7 @@ public :
 	virtual bool Initialize() = 0;
 	virtual void Clean() = 0;
 
-	virtual void Render(WindowProvider& window, SceneViewport& viewportToRender) = 0;
+	virtual void Render(const WindowProvider& window, const SceneViewport& viewportToRender) = 0;
 
 	/// <summary>
 	/// Create a MeshRenderer depending of the API used by the Provider.
@@ -43,7 +43,7 @@ class IRenderProviderImplementation : public IRenderProvider
 {
 public :
 	IRenderProviderImplementation() = default;
-	virtual ~IRenderProviderImplementation() = default;
+	virtual ~IRenderProviderImplementation() override = default;
 
 	void AddRendererToRender(MeshRenderer& rendererToAdd) override;
 	void RemoveRendererToRender(MeshRenderer& rendererToRemove) override;

@@ -21,13 +21,13 @@ class MeshModel;
 class OpenGLRenderProvider : public IRenderProviderImplementation<OpenGLMeshRenderer>
 {
 public :
-	OpenGLRenderProvider();
+	OpenGLRenderProvider() = default;
 	~OpenGLRenderProvider() override = default;
 
 	bool Initialize() override;
 	void Clean() override;
 
-	void Render(WindowProvider& window, SceneViewport& viewportToRender) override;
+	void Render(const WindowProvider& window, const SceneViewport& viewportToRender) override;
 
 	// Returns an OpenGLMeshRenderer as a MeshRenderer.
 	std::unique_ptr<MeshRenderer> CreateRenderer(Transform& linkedTransform) override; // CODE REVIEW : Voir pour le Mettre dans l'Asset Manager

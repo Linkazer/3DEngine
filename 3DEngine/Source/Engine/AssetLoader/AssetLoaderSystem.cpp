@@ -26,6 +26,3 @@ TextureLoadedData AssetLoaderSystem::LoadTexture(const std::string path) const
 {
 	return assetLoaderProvider->LoadTexture(path);
 }
-
-// Load Material
-// Load Texture

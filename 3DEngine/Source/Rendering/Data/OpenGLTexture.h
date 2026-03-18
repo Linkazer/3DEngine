@@ -5,7 +5,7 @@
 struct OpenGLTexture : public Texture
 {
 public :
-	unsigned int textureID;
+	unsigned int glId;
 
 	void LoadTexture(const TextureLoadedData& loadedData) override;
 };

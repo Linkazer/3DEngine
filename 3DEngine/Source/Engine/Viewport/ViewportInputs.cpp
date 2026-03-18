@@ -16,6 +16,8 @@ ViewportInputs::ViewportInputs(Transform& nTransform)
 	, moveLeftCallback()
 	, lastMousePos(glm::vec2(0.0f, 0.0f))
 	, currentMousePos(glm::vec2(0.0f, 0.0f))
+	, movementDirection(glm::vec2(0.0f, 0.0f))
+	, displayMouse(true)
 {
 }
 
@@ -25,8 +27,6 @@ void ViewportInputs::Initialize()
 	moveBackwardCallback = GetInputSystem().AddKeyInputCallback({ Key::S, Modifier::None }, InputEvent::Performed, [this]() {MoveForward(-1.0f); });
 	moveRightCallback = GetInputSystem().AddKeyInputCallback({ Key::D, Modifier::None }, InputEvent::Performed, [this]() {MoveSideway(1.0f); });
 	moveLeftCallback = GetInputSystem().AddKeyInputCallback({ Key::A, Modifier::None }, InputEvent::Performed, [this]() {MoveSideway(-1.0f); });
-
-	//GetInputSystem().ShowMouse(false);
 }
 
 void ViewportInputs::Clean()
@@ -49,8 +49,6 @@ void ViewportInputs::Update()
 		if (currentMousePos != lastMousePos)
 		{
 			glm::vec2 mouseDirection = (currentMousePos - lastMousePos) * cameraRotationSpeed;
-
-			//mouseDirection = glm::normalize(mouseDirection) * cameraRotationSpeed * Engine::DeltaTime();
 
 			pitch -= mouseDirection.y;
 			yaw -= mouseDirection.x;

@@ -35,7 +35,7 @@ public :
 	/// Initialize the Engine.
 	/// </summary>
 	/// <returns>If the Engine has not been correctly initialized, return FALSE.</returns>
-	[[nodiscard]] bool Initialize();
+	bool Initialize();
 	/// <summary>
 	/// Clean what needs to be clean in the Engine before exiting the engine.
 	/// </summary>
@@ -76,27 +76,17 @@ public :
 
 private :
 	bool isRunning = true;
-	/// <summary>
-	/// The current Window used by the engine.
-	/// </summary>
 	std::unique_ptr<WindowProvider> window;
-	std::unique_ptr<WindowProvider> windowTest;
 
 	float deltaTime = 0.0f; //CODE REVIEW : Mettre dans une classe Time
 
-	/// <summary>
-	/// Pointer to the Rendering Manager.
-	/// </summary>
-	std::unique_ptr<RenderSystem> renderSystem;
-	std::unique_ptr<InputSystem> inputSystem;
-	std::unique_ptr<AssetLoaderSystem> assetLoaderSystem;
+	RenderSystem renderSystem;
+	InputSystem inputSystem;
+	AssetLoaderSystem assetLoaderSystem;
 
-	/// <summary>
-	/// Pointer to the current loaded scene.
-	/// </summary>
-	std::unique_ptr<SceneHolder> currentScene;
+	SceneHolder currentScene;
 
-	std::unique_ptr<SceneViewport> currentViewport; //CODE REVIEW : Voir où on pourrait gérer les fenêtres du moteur, et récupérer les viewports de là.
+	SceneViewport currentViewport; //CODE REVIEW : Voir où on pourrait gérer les fenêtres du moteur, et récupérer les viewports de là.
 
 	//CODE REVIEW : Tests
 	SceneObject* sceneObjectTest;

@@ -32,10 +32,7 @@ public :
 	/// Remove a SceneObject from the scene.
 	/// </summary>
 	/// <param name="objectToRemove">The SceneObhect to remove.</param>
-	void RemoveObjectFromScene(SceneObject& objectToRemove);
-	void RemoveObjectFromScene(SceneObject* objectToRemove);
-
-	void TEST_RemoveAllObjects();
+	void RemoveObjectFromScene(const SceneObject* objectToRemove);
 
 	/// <summary>
 	/// Get all the SceneObjects currently in the scene.
@@ -44,5 +41,5 @@ public :
 	inline const std::vector<std::unique_ptr<SceneObject>>& GetAllObjectsInScene() const { return objectsInScene; }
 
 private :
-	std::vector<std::unique_ptr<SceneObject>>  objectsInScene; //CODE REVIEW : Remove uniquePtr ?
+	std::vector<std::unique_ptr<SceneObject>>  objectsInScene;
 };

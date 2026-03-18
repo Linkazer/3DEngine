@@ -17,7 +17,7 @@ class WindowProvider;
 
 namespace Inputs
 {
-	struct InputEvents
+	struct InputDelegates
 	{
 		Delegate<> startedDelegate;
 		Delegate<> performedDelegate;
@@ -47,17 +47,17 @@ namespace Inputs
 		const glm::vec2& GetMousePosition();
 		void ShowMouse(bool show);
 
-		DelegateHandle AddKeyInputCallback(const KeyInput& input, InputEvent event, std::function<void()> callback);
-		void RemoveKeyInputCallback(const KeyInput& input, InputEvent event, const DelegateHandle& handle);
+		DelegateHandle AddKeyInputCallback(const KeyInput& input, const InputEvent& event, std::function<void()> callback);
+		void RemoveKeyInputCallback(const KeyInput& input, const InputEvent& event, const DelegateHandle& handle);
 
-		DelegateHandle AddMouseButtonCallback(int button, InputEvent event, std::function<void()> callback);
-		void RemoveMouseButtonCallback(int button, InputEvent event, const DelegateHandle& handle);
+		DelegateHandle AddMouseButtonCallback(int button, const InputEvent& event, std::function<void()> callback);
+		void RemoveMouseButtonCallback(int button, const InputEvent& event, const DelegateHandle& handle);
 
 	private:
-		std::map<KeyInput, InputEvents> keyInputEvents;
+		std::map<KeyInput, InputDelegates> keyInputEvents;
 		std::vector<KeyInput> pressedKeys;
 
-		std::map<int, InputEvents> mouseButtonEvents;
+		std::map<int, InputDelegates> mouseButtonEvents;
 		std::vector<int> pressedMouseButtons;
 
 		std::unique_ptr<IInputProvider> inputProvider;

@@ -19,7 +19,7 @@ public :
 
 	bool ShouldWindowClose() override;
 
-	void SwapBuffers() override;
+	void SwapBuffers() const override;
 
 	void SetResolution(const glm::ivec2& nResolution) override;
 	glm::ivec2 GetResolution() override;

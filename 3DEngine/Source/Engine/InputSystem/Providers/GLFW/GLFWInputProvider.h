@@ -45,6 +45,9 @@ namespace Inputs
 		DelegateHandle pressMouseButtonDelegateHandle;
 		DelegateHandle releaseMouseButtonDelegateHandle;
 
+		glm::vec2 mousePosition{ 0.0f, 0.0f };
+
+		GLFWWindowProvider* window; //CODE REVIEW : A revoir (Pointeur direct vers Window)
 
 		void ProcessKeyInput(int key, int scancode, int action, int mods);
 		void ProcessMouseButton(int button, int action, int mods);
@@ -55,9 +58,6 @@ namespace Inputs
 		Key GlfwKeyToInputKey(int glfwKey);
 		Modifier GlfwModsToInputModifier(int mods);
 
-		glm::vec2 mousePosition{ 0.0f, 0.0f };
-
-		GLFWWindowProvider* window; //CODE REVIEW : A revoir (Pointeur direct vers Window)
 		static void KeyCallback(GLFWwindow* window, int key, int scancode, int action, int mods);
 		static void MouseButtonCallback(GLFWwindow* window, int button, int action, int mods);
 		static void CursorPosCallback(GLFWwindow* window, double newMousePosX, double newMousePosY);

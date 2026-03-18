@@ -5,7 +5,7 @@
 #include "Engine\SceneObjects\Transform.h"
 
 
-Camera::Camera(Transform& nTransform)
+Camera::Camera(const Transform& nTransform)
 	: transform(nTransform)
 	, resolution(1280.0f , 720.0f)
 {
@@ -36,5 +36,9 @@ glm::mat4 Camera::GetProjectionMatrix() const
 
 void Camera::SetResolution(glm::vec2 nResolution)
 {
-	resolution = nResolution;
+	if (nResolution.x > 0 && nResolution.y > 0)
+	{
+		resolution = nResolution;
+	}
+	// CODE REVIEW : Add Error message
 }

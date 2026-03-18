@@ -4,7 +4,7 @@
 
 struct TextureLoadedData
 {
-	std::string id;
+	std::string path;
 	std::vector<unsigned char> data;
 
 	int width;

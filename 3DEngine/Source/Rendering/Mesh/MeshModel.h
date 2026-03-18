@@ -13,7 +13,7 @@
 class MeshModel
 {
 public :
-	MeshModel();
+	MeshModel() = default;
 	virtual ~MeshModel() = default;
 
 	virtual void LoadMesh(const MeshModelLoadedData& meshesData);

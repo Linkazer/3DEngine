@@ -29,10 +29,9 @@ bool GLFWInputProvider::Initialize(WindowProvider& nWindow
     releaseMouseButtonDelegateHandle = releaseMouseButtonDelegate.AddCallback(callbackReleaseMouseButton);
 
     glfwSetWindowUserPointer(window->GetWindow(), this);
+
     glfwSetKeyCallback(window->GetWindow(), KeyCallback);
     glfwSetMouseButtonCallback(window->GetWindow(), MouseButtonCallback);
-
-    //Mouse Input
     glfwSetCursorPosCallback(window->GetWindow(), CursorPosCallback);
 
     return true;

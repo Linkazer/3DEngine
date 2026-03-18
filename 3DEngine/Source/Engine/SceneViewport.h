@@ -25,16 +25,16 @@ public :
 
 	void Update();
 
-	void ChangeSize(glm::ivec2 nResolution);
+	void ChangeSize(const glm::ivec2& nResolution);
 
-	const Camera& GetCamera() { return viewportCamera; }
+	const Camera& GetCamera() const { return camera; }
 
 private :
-	glm::ivec2 resolution{ 720, 1280 };
+	glm::ivec2 resolution{ 1280, 720 };
 
 	WindowProvider* windowUsed = nullptr;
-	Camera viewportCamera;
-	Transform viewportTransform;
+	Camera camera;
+	Transform transform;
 	ViewportInputs inputHandler;
 
 	DelegateHandle changeWindowSizeCallback;

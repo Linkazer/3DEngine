@@ -68,7 +68,7 @@ void InputSystem::ShowMouse(bool show)
 	inputProvider->ShowMouse(show);
 }
 
-DelegateHandle InputSystem::AddKeyInputCallback(const KeyInput& input, InputEvent event, std::function<void()> callback)
+DelegateHandle InputSystem::AddKeyInputCallback(const KeyInput& input, const InputEvent& event, std::function<void()> callback)
 {
 	switch (event)
 	{
@@ -82,7 +82,7 @@ DelegateHandle InputSystem::AddKeyInputCallback(const KeyInput& input, InputEven
 	return DelegateHandle();
 }
 
-void InputSystem::RemoveKeyInputCallback(const KeyInput& input, InputEvent event, const DelegateHandle& handle)
+void InputSystem::RemoveKeyInputCallback(const KeyInput& input, const InputEvent& event, const DelegateHandle& handle)
 {
 	switch (event)
 	{
@@ -98,7 +98,7 @@ void InputSystem::RemoveKeyInputCallback(const KeyInput& input, InputEvent event
 	}
 }
 
-DelegateHandle InputSystem::AddMouseButtonCallback(int button, InputEvent event, std::function<void()> callback)
+DelegateHandle InputSystem::AddMouseButtonCallback(int button, const InputEvent& event, std::function<void()> callback)
 {
 	switch (event)
 	{
@@ -112,7 +112,7 @@ DelegateHandle InputSystem::AddMouseButtonCallback(int button, InputEvent event,
 	return DelegateHandle();
 }
 
-void InputSystem::RemoveMouseButtonCallback(int button, InputEvent event, const DelegateHandle& handle)
+void InputSystem::RemoveMouseButtonCallback(int button, const InputEvent& event, const DelegateHandle& handle)
 {
 	switch (event)
 	{

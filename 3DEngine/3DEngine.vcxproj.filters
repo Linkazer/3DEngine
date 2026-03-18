@@ -350,9 +350,6 @@
     <ClInclude Include="Source\Rendering\Data\Material.h">
       <Filter>Fichiers d%27en-tête\Rendering\Data</Filter>
     </ClInclude>
-    <ClInclude Include="Source\Rendering\Data\OpenGLMaterial.h">
-      <Filter>Fichiers d%27en-tête</Filter>
-    </ClInclude>
     <ClInclude Include="Source\Engine\AssetLoader\MeshLoadedData.h">
       <Filter>Fichiers d%27en-tête\Engine\AssetLoader</Filter>
     </ClInclude>
@@ -364,6 +361,9 @@
     </ClInclude>
     <ClInclude Include="Source\Engine\AssetLoader\TextureLoadedData.h">
       <Filter>Fichiers d%27en-tête\Engine\AssetLoader</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Rendering\Data\OpenGLMaterial.h">
+      <Filter>Fichiers d%27en-tête\Rendering\Data</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

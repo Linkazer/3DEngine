@@ -31,12 +31,7 @@ SceneObject& SceneHolder::CreateObjectInScene()
 	return ref;
 }
 
-void SceneHolder::RemoveObjectFromScene(SceneObject& objectToRemove)
-{
-	RemoveObjectFromScene(&objectToRemove);
-}
-
-void SceneHolder::RemoveObjectFromScene(SceneObject* objectToRemove)
+void SceneHolder::RemoveObjectFromScene(const SceneObject* objectToRemove)
 {
 	auto it = std::remove_if(objectsInScene.begin(), objectsInScene.end(),
 		[objectToRemove](const std::unique_ptr<SceneObject>& ptr)
@@ -48,13 +43,5 @@ void SceneHolder::RemoveObjectFromScene(SceneObject* objectToRemove)
 	{
 		it->get()->Destroy();
 		objectsInScene.erase(it);
-	}
-}
-
-void SceneHolder::TEST_RemoveAllObjects()
-{
-	while (objectsInScene.size() > 0)
-	{
-		RemoveObjectFromScene(*(objectsInScene[0]));
 	}
 }

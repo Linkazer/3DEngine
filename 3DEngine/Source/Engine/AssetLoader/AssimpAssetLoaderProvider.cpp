@@ -7,7 +7,7 @@
 MeshModelLoadedData AssimpAssetLoaderProvider::LoadMesh(const std::string path) const
 {
     MeshModelLoadedData loadedModel;
-    loadedModel.id = path;
+    loadedModel.path = path;
 
     Assimp::Importer importer;
 
@@ -27,7 +27,7 @@ MeshModelLoadedData AssimpAssetLoaderProvider::LoadMesh(const std::string path) 
     }
 
     // process ASSIMP's root node recursively
-    ProcessNode(&loadedModel, scene->mRootNode, scene);
+    ProcessNode(loadedModel, *scene->mRootNode, *scene);
 
     return loadedModel;
 }
@@ -35,7 +35,7 @@ MeshModelLoadedData AssimpAssetLoaderProvider::LoadMesh(const std::string path) 
 TextureLoadedData AssimpAssetLoaderProvider::LoadTexture(const std::string path) const
 {
     TextureLoadedData loadedTexture;
-    loadedTexture.id = path;
+    loadedTexture.path = path;
 
     int width, height, nrComponents;
     unsigned char* data = stbi_load(path.c_str(), &width, &height, &nrComponents, 0);
@@ -61,54 +61,54 @@ TextureLoadedData AssimpAssetLoaderProvider::LoadTexture(const std::string path)
     return loadedTexture;
 }
 
-void AssimpAssetLoaderProvider::ProcessNode(MeshModelLoadedData* model, const aiNode* node, const aiScene* scene) const
+void AssimpAssetLoaderProvider::ProcessNode(MeshModelLoadedData& model, const aiNode& node, const aiScene& scene) const
 {
     // process each mesh located at the current node
-    for (unsigned int i = 0; i < node->mNumMeshes; i++)
+    for (unsigned int i = 0; i < node.mNumMeshes; i++)
     {
         // the node object only contains indices to index the actual objects in the scene. 
         // the scene contains all the data, node is just to keep stuff organized (like relations between nodes).
-        aiMesh* mesh = scene->mMeshes[node->mMeshes[i]];
-        model->meshes.push_back(ProcessMesh(model, mesh, scene));
+        aiMesh* mesh = scene.mMeshes[node.mMeshes[i]];
+        model.meshes.push_back(ProcessMesh(model, *mesh, scene));
     }
     // after we've processed all of the meshes (if any) we then recursively process each of the children nodes
-    for (unsigned int i = 0; i < node->mNumChildren; i++)
+    for (unsigned int i = 0; i < node.mNumChildren; i++)
     {
-        ProcessNode(model, node->mChildren[i], scene);
+        ProcessNode(model, *node.mChildren[i], scene);
     }
 }
 
-MeshLoadedData AssimpAssetLoaderProvider::ProcessMesh(MeshModelLoadedData* model, const aiMesh* mesh, const aiScene* scene) const
+MeshLoadedData AssimpAssetLoaderProvider::ProcessMesh(MeshModelLoadedData& model, const aiMesh& mesh, const aiScene& scene) const
 {   
     MeshLoadedData loadedMesh;
 
     std::vector<VertexData> vertices;
     std::vector<unsigned int> indices;
 
-    for (unsigned int i = 0; i < mesh->mNumVertices; i++)
+    for (unsigned int i = 0; i < mesh.mNumVertices; i++)
     {
         VertexData vertex;
         glm::vec3 vector; // we declare a placeholder vector since assimp uses its own vector class that doesn't directly convert to glm's vec3 class so we transfer the data to this placeholder glm::vec3 first.
         // positions
-        vector.x = mesh->mVertices[i].x;
-        vector.y = mesh->mVertices[i].y;
-        vector.z = mesh->mVertices[i].z;
+        vector.x = mesh.mVertices[i].x;
+        vector.y = mesh.mVertices[i].y;
+        vector.z = mesh.mVertices[i].z;
         vertex.position = vector;
 
         // normals
-        if (mesh->HasNormals())
+        if (mesh.HasNormals())
         {
-            vector.x = mesh->mNormals[i].x;
-            vector.y = mesh->mNormals[i].y;
-            vector.z = mesh->mNormals[i].z;
+            vector.x = mesh.mNormals[i].x;
+            vector.y = mesh.mNormals[i].y;
+            vector.z = mesh.mNormals[i].z;
             vertex.normal = vector;
         }
 
         // texture coordinates
-        if (mesh->mTextureCoords[0]) // does the mesh contain texture coordinates?
+        if (mesh.mTextureCoords[0]) // does the mesh contain texture coordinates?
         {
-            vector.x = mesh->mTextureCoords[0][i].x;
-            vector.y = mesh->mTextureCoords[0][i].y;
+            vector.x = mesh.mTextureCoords[0][i].x;
+            vector.y = mesh.mTextureCoords[0][i].y;
             vertex.uv = glm::vec2{ vector.x, vector.y };
         }
         else
@@ -119,27 +119,18 @@ MeshLoadedData AssimpAssetLoaderProvider::ProcessMesh(MeshModelLoadedData* model
         vertices.push_back(vertex);
     }
 
-    for (unsigned int i = 0; i < mesh->mNumFaces; i++)
+    for (unsigned int i = 0; i < mesh.mNumFaces; i++)
     {
-        aiFace face = mesh->mFaces[i];
+        aiFace face = mesh.mFaces[i];
 		for (unsigned int j = 0; j < face.mNumIndices; j++)
 		{
 			indices.push_back(face.mIndices[j]);
 		}
     }
 
-    // Load le Material du Mesh (Avec Asset Manager ?)
-    // - Note : Voir les données récupérées avec Assimp, et voir si on a moyen de faire un truc commun à tous les API
-    // - Note bis : Ou alors, stocker uniquement ce qui permet de récupérer / load un Material, et le récupérer / load au moment où on récupère / load le Mesh dans l'Asset Manager
-
-    // Load les Textures du Material (Avec Asset Manager ?)
-    // - Note : Voir les données récupérées avec Assimp, et voir si on a moyen de faire un truc commun à tous les API
-    // - Note bis : Ou alors, stocker uniquement ce qui permet de récupérer / load une Texture, et le récupérer / load au moment où on récupère / load le Mesh dans l'Asset Manager
-
-
     loadedMesh.vertices = vertices;
     loadedMesh.indices = indices;
-    loadedMesh.materialId = mesh->mMaterialIndex;
+    loadedMesh.materialId = mesh.mMaterialIndex;
 
     return loadedMesh;
 }
@@ -154,12 +145,10 @@ MaterialLoadedData AssimpAssetLoaderProvider::ProcessMaterial(const aiMaterial& 
     ProcessMaterialTextures(materialLoaded, material, aiTextureType_SPECULAR, directoryPath);
     ProcessMaterialTextures(materialLoaded, material, aiTextureType_HEIGHT, directoryPath);
 
-    std::cout << "Loaded Material with name : " << materialLoaded.id << std::endl;
-
     return materialLoaded;
 }
 
-void AssimpAssetLoaderProvider::ProcessMaterialTextures(MaterialLoadedData& loadedMaterial, const aiMaterial& material, aiTextureType textureType, std::string directoryPath) const
+void AssimpAssetLoaderProvider::ProcessMaterialTextures(MaterialLoadedData& loadedMaterial, const aiMaterial& material, const aiTextureType& textureType, std::string directoryPath) const
 {
     for (unsigned int i = 0; i < material.GetTextureCount(textureType); i++)
     {

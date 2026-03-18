@@ -20,13 +20,11 @@ public :
 	MeshModelLoadedData LoadMesh(const std::string path) const override;
 	TextureLoadedData LoadTexture(const std::string path) const override;
 
-	// Load Texture
-
 private :
-	void ProcessNode(MeshModelLoadedData* model, const aiNode* node, const aiScene* scene) const;
-	MeshLoadedData ProcessMesh(MeshModelLoadedData* model, const aiMesh* mesh, const aiScene* scene) const;
+	void ProcessNode(MeshModelLoadedData& model, const aiNode& node, const aiScene& scene) const;
+	MeshLoadedData ProcessMesh(MeshModelLoadedData& model, const aiMesh& mesh, const aiScene& scene) const;
 
 	MaterialLoadedData ProcessMaterial(const aiMaterial& material, std::string directoryPath) const;
-	void ProcessMaterialTextures(MaterialLoadedData& loadedMaterial, const aiMaterial& material, aiTextureType textureType, std::string directoryPath) const;
+	void ProcessMaterialTextures(MaterialLoadedData& loadedMaterial, const aiMaterial& material, const aiTextureType& textureType, std::string directoryPath) const;
 };
 

@@ -20,8 +20,8 @@ public:
 	const std::vector<OpenGLMaterial*> GetMaterials() const;
 
 private:
-	std::vector<OpenGLMeshData> meshes;
-	std::vector<OpenGLMaterial*> materials;
+	std::vector<OpenGLMeshData> meshes; // Contains its own meshes
+	std::vector<OpenGLMaterial*> materials; // Contains Materials that are stored in AssetManager
 
 	OpenGLMeshData ProcessMesh(const MeshLoadedData& meshData) const;
 };

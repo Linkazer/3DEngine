@@ -1,7 +1,7 @@
 #include "GLFWWindowProvider.h"
 
-const int START_HEIGHT = 720;
 const int START_WIDTH = 1280;
+const int START_HEIGHT = 720;
 
 GLFWWindowProvider::GLFWWindowProvider()
     : WindowProvider()
@@ -17,9 +17,9 @@ bool GLFWWindowProvider::Initialize()
         return false;
     }
 
-    glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 4); //Définit la version majeure d’OpenGL à utiliser (4.2)
-    glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 2);  //Définit la version mineure d’OpenGL à utiliser (4.2)
-    glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);  //Définit le type de profil à utiliser
+    glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 4);
+    glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 2);
+    glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
 
 #ifdef __APPLE__
     glfwWindowHint(GLFW_OPENGL_FORWARD_COMPAT, GL_TRUE);
@@ -48,7 +48,7 @@ bool GLFWWindowProvider::ShouldWindowClose()
     return !glfwWindowShouldClose(window);
 }
 
-void GLFWWindowProvider::SwapBuffers()
+void GLFWWindowProvider::SwapBuffers() const
 {
     glfwSwapBuffers(window);
 }

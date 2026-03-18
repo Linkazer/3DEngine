@@ -21,11 +21,11 @@ const Engine& GetEngine()
 }
 
 Engine::Engine()
-    : renderSystem(std::make_unique<RenderSystem>())
-    , inputSystem(std::make_unique<InputSystem>())
-    , assetLoaderSystem(std::make_unique<AssetLoaderSystem>())
-    , currentScene(std::make_unique<SceneHolder>())
-    , currentViewport(std::make_unique<SceneViewport>())
+    : renderSystem(RenderSystem())
+    , inputSystem(InputSystem())
+    , assetLoaderSystem(AssetLoaderSystem())
+    , currentScene(SceneHolder())
+    , currentViewport(SceneViewport())
     , window(std::make_unique<GLFWWindowProvider>())
     , isRunning(true)
 {
@@ -39,26 +39,27 @@ bool Engine::Initialize()
         return false;
     }
 
-    if (!renderSystem->Initialize())
+    if (!renderSystem.Initialize())
     {
         return false;
     }
 
-    if (!inputSystem->Initialize(*window))
+    if (!inputSystem.Initialize(*window))
     {
         return false;
     }
 
-    currentViewport->Initialize(*window);
+    currentViewport.Initialize(*window);
 
-    //CODE REVIEW : TESTS
-    sceneObjectTest = &currentScene->CreateObjectInScene();
+    // --- TESTS
+    sceneObjectTest = &currentScene.CreateObjectInScene();
     
-    auto rnd = renderSystem->CreateRenderer(sceneObjectTest->GetTransform());
+    auto rnd = renderSystem.CreateRenderer(sceneObjectTest->GetTransform());
     renderer = &sceneObjectTest->AddComponentOfType<SOC_Renderer>(*sceneObjectTest, std::move(rnd));
     renderer->SetModel("Ressources/Assets/backpack.obj");
 
     sceneObjectTest->GetTransform().SetPosition(glm::vec3(0.0f, 0.0f, -10.0f));
+    // --- TESTS End
 
     isRunning = true;
     return true;
@@ -67,10 +68,10 @@ bool Engine::Initialize()
 
 void Engine::Clean()
 {
-    if (renderSystem != nullptr)
-    {
-        renderSystem->Clean();
-    }
+    renderSystem.Clean();
+    inputSystem.Clean();
+    //assetLoaderSystem.Clean();
+    //currentScene.Unload();
 }
 
 void Engine::Quit()
@@ -81,8 +82,8 @@ void Engine::Quit()
 void Engine::Update(float dt)
 {
     deltaTime = dt;
-    //Update Loop
-    currentViewport->Update();
+
+    currentViewport.Update();
 }
 
 void Engine::LateUpdate(float dt)
@@ -92,16 +93,15 @@ void Engine::LateUpdate(float dt)
 
 void Engine::Render()
 {
-    renderSystem->Render(*window, *currentViewport);
+    renderSystem.Render(*window, currentViewport);
 }
 
 void Engine::ProcessInputs()
 {
-    //Input handling
-    inputSystem->ProcessInputs();
+    inputSystem.ProcessInputs();
 
-    //REVIEW : See where we could put the Quit input
-    if (inputSystem->GetKeyPressed({ Key::Escape, Modifier::None }))
+    //CODE REVIEW : See where we could put the Quit input
+    if (inputSystem.GetKeyPressed({ Key::Escape, Modifier::None }))
     {
         window->Close();
         isRunning = false;

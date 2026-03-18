@@ -6,9 +6,10 @@
 #include "Engine\Window\WindowProvider.h"
 
 SceneViewport::SceneViewport()
-	: viewportTransform()
-	, viewportCamera(viewportTransform)
-	, inputHandler(viewportTransform)
+	: transform()
+	, camera(transform)
+	, inputHandler(transform)
+	, changeWindowSizeCallback(DelegateHandle())
 {
 }
 
@@ -35,10 +36,10 @@ void SceneViewport::Update()
 	inputHandler.Update();
 }
 
-void SceneViewport::ChangeSize(glm::ivec2 nResolution)
+void SceneViewport::ChangeSize(const glm::ivec2& nResolution)
 {
 	resolution = nResolution;
-	viewportCamera.SetResolution(resolution);
+	camera.SetResolution(resolution);
 
 	glViewport(0, 0, resolution.x, resolution.y); //CODE REVIEW : Voir pour bouger cette fonction, elle est spécifique à OpenGL
 }

@@ -18,8 +18,6 @@ public :
 
 	MeshModelLoadedData LoadMesh(const std::string path) const;
 	TextureLoadedData LoadTexture(const std::string path) const;
-	// Load Material
-	// Load Texture
 
 private :
 	std::unique_ptr<IAssetLoaderProvider> assetLoaderProvider;

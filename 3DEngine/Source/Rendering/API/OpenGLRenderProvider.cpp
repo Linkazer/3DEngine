@@ -15,10 +15,6 @@
 #include "Engine\SceneViewport.h"
 #include "Engine\SceneObjects\Transform.h"
 
-OpenGLRenderProvider::OpenGLRenderProvider()
-{
-}
-
 bool OpenGLRenderProvider::Initialize()
 {
 	if (!gladLoadGLLoader((GLADloadproc)WindowProvider::GetProcAdress))
@@ -36,7 +32,7 @@ void OpenGLRenderProvider::Clean()
 {
 }
 
-void OpenGLRenderProvider::Render(WindowProvider& window, SceneViewport& viewportToRender)
+void OpenGLRenderProvider::Render(const WindowProvider& window, const SceneViewport& viewportToRender)
 {
 	glEnable(GL_DEPTH_TEST);
 
@@ -60,14 +56,16 @@ void OpenGLRenderProvider::Render(WindowProvider& window, SceneViewport& viewpor
 		glm::mat4 modelMatrix = renderersToRender[i]->GetTransform().GetModelMatrix();
 		testShader->SetMat4("model", modelMatrix);
 
+		//Mesh render
 		for (OpenGLMeshData meshData : renderersToRender[i]->GetMeshes())
 		{
 			OpenGLMaterial& material = *renderersToRender[i]->GetMaterials()[meshData.materialId];
 
+			//Material setup
 			glActiveTexture(GL_TEXTURE0);
 			testShader->SetInt("material.diffuse[0]", 0);
 
-			glBindTexture(GL_TEXTURE_2D, material.GetTexture().textureID);
+			glBindTexture(GL_TEXTURE_2D, material.GetTexture().glId);
 
 			glBindVertexArray(meshData.VAO);
 			glDrawElements(GL_TRIANGLES, static_cast<unsigned int>(meshData.indices.size()), GL_UNSIGNED_INT, 0);

@@ -10,7 +10,7 @@ class Transform;
 class Camera
 {
 public :
-	Camera(Transform& nTransform);
+	Camera(const Transform& nTransform);
 	~Camera() = default;
 
 	glm::mat4 GetViewMatrix() const;
@@ -21,7 +21,7 @@ public :
 
 private :
 	bool isPerspective = true;
-	Transform& transform;
+	const Transform& transform;
 
 	glm::vec2 resolution;
 };

@@ -8,7 +8,7 @@
 /// </summary>
 struct DelegateHandle
 {
-	std::size_t id;
+	std::size_t id = -1;
 };
 
 /// <summary>

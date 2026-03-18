@@ -4,13 +4,13 @@
 
 void OpenGLTexture::LoadTexture(const TextureLoadedData& loadedData)
 {
-	path = loadedData.id;
+	path = loadedData.path;
 
 	width = loadedData.width;
 	height = loadedData.height;
 	nrComponents = loadedData.nrComponents;
 
-	glGenTextures(1, &textureID);
+	glGenTextures(1, &glId);
 
 	if (loadedData.data.size() > 0)
 	{
@@ -32,7 +32,7 @@ void OpenGLTexture::LoadTexture(const TextureLoadedData& loadedData)
 			dataFormat = GL_RGBA;
 		}
 
-		glBindTexture(GL_TEXTURE_2D, textureID);
+		glBindTexture(GL_TEXTURE_2D, glId);
 		glTexImage2D(GL_TEXTURE_2D, 0, internalFormat, width, height, 0, dataFormat, GL_UNSIGNED_BYTE, loadedData.data.data());
 		glGenerateMipmap(GL_TEXTURE_2D);
 

@@ -6,7 +6,7 @@
 
 struct MeshModelLoadedData
 {
-	std::string id;
+	std::string path;
 	std::vector<MeshLoadedData> meshes;
-	std::vector< MaterialLoadedData> materials;
+	std::vector<MaterialLoadedData> materials;
 };

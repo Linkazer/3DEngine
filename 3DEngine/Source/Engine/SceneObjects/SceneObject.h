@@ -52,17 +52,11 @@ public :
 		requires std::derived_from<ComponentType, SceneObjectComponent>
 	ComponentType& AddComponentOfType(Args&&... args);
 
-	template<typename ComponentType>
-		requires std::derived_from<ComponentType, SceneObjectComponent>
-	ComponentType& AddComponentOfType(std::unique_ptr<ComponentType> componentToMove);
-
-	//CODE REVIEW - Amélioration : Probablement ajouter une fonction pour copier un composant (simple move ?) pour si on veut déplacer un composant d'un objet à l'autre.
-
 	/// <summary>
 	/// Remove a SceneObjectComponent from the SceneObject.
 	/// </summary>
 	/// <param name="componentToAdd">The ScneObjectComponent to remove.</param>
-	void RemoveComponent(SceneObjectComponent* componentToRemove);
+	void RemoveComponent(const SceneObjectComponent* componentToRemove);
 
 private :
 	/// <summary>
@@ -86,15 +80,3 @@ ComponentType& SceneObject::AddComponentOfType(Args&&... args)
 	ref.Initialize(*this);
 	return ref;
 }
-
-//CODE REVIEW : Quand on passera par les Manager de mesh, il faudra modifier la fonction (c'est le Manager qui aura l'ownership)
-/*template<typename ComponentType>
-	requires std::derived_from<ComponentType, SceneObjectComponent>
-ComponentType& SceneObject::AddComponentOfType(std::unique_ptr<ComponentType> componentToMove)
-{
-	ComponentType& ref = *componentToMove;
-	components.emplace_back(std::move(componentToMove));
-
-	ref.Initialize(*this);
-	return ref;
-}*/

@@ -20,8 +20,11 @@ public :
 
 	virtual bool ShouldWindowClose() = 0;
 
+	/// <summary>
+	/// Get the Proc Adress for API method like glad loader.
+	/// </summary>
 	static void* GetProcAdress(const char* name);
-	virtual void SwapBuffers() = 0;
+	virtual void SwapBuffers() const = 0;
 
 	virtual void SetResolution(const glm::ivec2& nResolution) = 0;
 
