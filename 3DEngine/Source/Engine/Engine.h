@@ -2,14 +2,14 @@
 
 #include <memory>
 
-#include "Rendering\RenderSystem.h"
-#include "Engine\InputSystem\InputSystem.h"
-#include <Engine\AssetLoader\AssetLoaderSystem.h>
+#include <Rendering\Common\RenderSystem.h>
+#include <InputSystem\Common\InputSystem.h>
+#include <Engine\AssetManagement\AssetLoader\Common\AssetLoaderSystem.h>
 
-#include "Engine\SceneHolder.h"
-#include "Engine\SceneViewport.h"
+#include <Engine\Scene\SceneHolder.h>
+#include <UserInterface\Viewport\SceneViewport.h>
 
-#include "Engine\Window\WindowProvider.h"
+#include <Engine\Window\Common\WindowProvider.h>
 
 //Tests
 class SceneObject;

@@ -4,11 +4,12 @@
 #include <cassert>
 
 //TESTS
-#include "Engine\SceneObjects\SceneObject.h"
-#include "Engine\SceneObjects\Components\SOC_Renderer.h"
-#include "Rendering\Mesh\MeshModel.h"
-#include "Engine\SceneObjects\Transform.h"
-#include "Engine\Window\GLFW\GLFWWindowProvider.h"
+#include <Engine\Scene\SceneObjects\SceneObject.h>
+#include <Engine\Scene\SceneObjects\Components\SceneObjectComponent.h>
+#include <Engine\Scene\SceneObjects\Components\SOC_Renderer.h>
+#include <Engine\Scene\SceneObjects\Transform.h>
+
+#include <Engine\Window\GLFW\GLFWWindowProvider.h>
 
 using namespace Inputs;
 

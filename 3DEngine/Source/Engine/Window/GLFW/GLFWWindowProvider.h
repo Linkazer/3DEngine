@@ -2,7 +2,7 @@
 
 #include <GLFW\glfw3.h>
 
-#include "Engine\Window\WindowProvider.h"
+#include <Engine\Window\Common\WindowProvider.h>
 
 /// <summary>
 /// WindowProvider using the GLFW API. Manage all operations specifics to GLFW.

@@ -14,364 +14,331 @@
       <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
     </Filter>
     <Filter Include="Fichiers d%27en-tête\Engine">
-      <UniqueIdentifier>{cb569777-1221-467c-aaa5-a5343a7bfc48}</UniqueIdentifier>
+      <UniqueIdentifier>{44b7d7b8-8a9e-4937-afe6-86bcc677e192}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Fichiers d%27en-tête\InputSystem">
+      <UniqueIdentifier>{b07869f9-9b87-4271-9d9a-71188cf9a1d1}</UniqueIdentifier>
     </Filter>
     <Filter Include="Fichiers d%27en-tête\Rendering">
-      <UniqueIdentifier>{a3e9f9a5-3b4f-48b8-b2ff-d94b08c2b6e4}</UniqueIdentifier>
+      <UniqueIdentifier>{df28e795-ebdc-4d72-83c1-091d41161d81}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Fichiers d%27en-tête\Engine\InputSystem">
-      <UniqueIdentifier>{8f9497b9-060d-419a-bb31-05f5c651bffd}</UniqueIdentifier>
+    <Filter Include="Fichiers d%27en-tête\UserInterface">
+      <UniqueIdentifier>{24247ef6-3b89-4564-9472-b41e0f0a0984}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Fichiers d%27en-tête\Engine\AssetManagement">
+      <UniqueIdentifier>{55df587b-1694-4649-9864-4b02829475a2}</UniqueIdentifier>
     </Filter>
     <Filter Include="Fichiers d%27en-tête\Engine\Scene">
-      <UniqueIdentifier>{ecd4ff5e-15f3-4ffb-9feb-42659d04dc8d}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Fichiers d%27en-tête\Engine\InputSystem\InputProviders">
-      <UniqueIdentifier>{a0ffb1a3-04a8-447b-a9af-e6f0e709a247}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Fichiers d%27en-tête\Engine\InputSystem\InputProviders\GLFW">
-      <UniqueIdentifier>{71ad0cbe-b6da-49be-aff9-1cf17e795d5e}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Fichiers d%27en-tête\Engine\Scene\SceneObject">
-      <UniqueIdentifier>{3c60afdd-93c8-45bb-82c3-ae000a7e9dfe}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Fichiers d%27en-tête\Engine\Scene\SceneObject\Components">
-      <UniqueIdentifier>{48973039-c367-449b-a62e-980fb52cefab}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Fichiers d%27en-tête\Rendering\API">
-      <UniqueIdentifier>{c150553c-f157-46c0-a36c-c28afab101a9}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Fichiers d%27en-tête\Rendering\Data">
-      <UniqueIdentifier>{42e9cdad-f12f-4ffd-a0c4-06c277b741ac}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Fichiers d%27en-tête\Rendering\Mesh">
-      <UniqueIdentifier>{15ace093-8893-4ccf-82e4-3db349ff947a}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Fichiers d%27en-tête\Rendering\Shaders">
-      <UniqueIdentifier>{49e02ffc-468b-4e6a-a28c-4950ad9042b4}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Fichiers d%27en-tête\Rendering\API\OpenGL">
-      <UniqueIdentifier>{a2be6846-683a-4d6b-8b8a-160b7c2be92d}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Fichiers sources\Engine">
-      <UniqueIdentifier>{6f07091a-9988-4585-a65c-fc09661e3555}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Fichiers sources\Engine\InputSystem">
-      <UniqueIdentifier>{487c43fe-2c34-46aa-b387-b4d2f08b4806}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Fichiers sources\Engine\Scene">
-      <UniqueIdentifier>{973c6441-9022-460e-9e99-8fad96512f04}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Fichiers sources\Engine\Scene\SceneObject">
-      <UniqueIdentifier>{d147cb4d-25d2-425f-818d-382318e9baa7}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Fichiers sources\Engine\InputSystem\InputProviders">
-      <UniqueIdentifier>{47e78e40-3558-45e6-8d1d-1d20f0fb5961}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Fichiers sources\Engine\InputSystem\InputProviders\GLFW">
-      <UniqueIdentifier>{9bb74c64-7549-49c4-b643-dac951daded1}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Fichiers sources\Engine\Scene\SceneObject\Components">
-      <UniqueIdentifier>{21de5505-29b9-4715-a255-8379bdd65a2f}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Fichiers sources\Rendering">
-      <UniqueIdentifier>{968869cb-ae6b-4dcd-803b-62f82d7bf112}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Fichiers sources\Rendering\API">
-      <UniqueIdentifier>{8099612d-4577-45b9-ac5a-14f02ade3389}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Fichiers sources\Rendering\API\OpenGL">
-      <UniqueIdentifier>{9a1e8bf9-741b-4e91-95e7-3d709028a3cd}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Fichiers sources\Rendering\Data">
-      <UniqueIdentifier>{1d21dc33-32ff-49b7-b427-88b66e9c6b45}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Fichiers sources\Rendering\Shader">
-      <UniqueIdentifier>{0f5fe980-6f65-4f64-a0bb-edaa2e7ceb23}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Fichiers sources\Rendering\Mesh">
-      <UniqueIdentifier>{3a33db2d-54de-4d1d-a6f3-cd94cfdbc8c6}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Fichiers d%27en-tête\Engine\Camera">
-      <UniqueIdentifier>{a5e4b2f1-846b-498b-af23-8563fc08cc9d}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Fichiers sources\Engine\Camera">
-      <UniqueIdentifier>{637b8b25-baa7-46e5-8508-8c8bdec012fe}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Fichiers d%27en-tête\Rendering\API\OpenGL\Mesh">
-      <UniqueIdentifier>{cb51bbe2-6a3a-418e-815f-a0dc1f25e961}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Fichiers sources\Rendering\API\OpenGL\Mesh">
-      <UniqueIdentifier>{94cdfc4d-a5eb-4f3e-8aa6-3b778ff097d8}</UniqueIdentifier>
+      <UniqueIdentifier>{7d6fd059-7b0e-4a6e-9c96-99f8e6a2dd3d}</UniqueIdentifier>
     </Filter>
     <Filter Include="Fichiers d%27en-tête\Engine\Window">
-      <UniqueIdentifier>{bbc8fd4c-8b95-4c44-aaae-891d9f7369b0}</UniqueIdentifier>
+      <UniqueIdentifier>{3139f617-56c7-435e-90b6-74f4397b1680}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Fichiers sources\Engine\Window">
-      <UniqueIdentifier>{ba29b8ac-d6ad-4d37-a2fc-04bfa400ee0e}</UniqueIdentifier>
+    <Filter Include="Fichiers d%27en-tête\Engine\AssetManagement\AssetLoader">
+      <UniqueIdentifier>{5c7bbee0-2c63-4a02-b4db-d160230993e8}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Fichiers d%27en-tête\Engine\AssetManagement\AssetManager">
+      <UniqueIdentifier>{37695a6a-c23b-4761-8c40-b73ce4234311}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Fichiers d%27en-tête\Engine\AssetManagement\AssetLoader\Common">
+      <UniqueIdentifier>{8d229c10-805f-4dde-868a-6eb07f1991ac}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Fichiers d%27en-tête\Engine\AssetManagement\AssetLoader\Assimp">
+      <UniqueIdentifier>{f591b70d-b515-4fc3-9e3c-73c88a83946a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Fichiers d%27en-tête\Engine\AssetManagement\AssetLoader\Common\Data">
+      <UniqueIdentifier>{414978f0-41d6-467e-961b-0aeb5280ab92}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Fichiers d%27en-tête\Engine\AssetManagement\AssetManager\OpenGL">
+      <UniqueIdentifier>{6bfc52b9-9ec0-4104-bd2a-336f44f9b1f5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Fichiers d%27en-tête\Engine\Scene\SceneObjects">
+      <UniqueIdentifier>{c16fe9fb-efe7-43fe-a8c7-7fd76498f864}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Fichiers d%27en-tête\Engine\Scene\SceneObjects\Components">
+      <UniqueIdentifier>{b4cc942f-59ea-4cc0-91d3-6a195671446c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Fichiers d%27en-tête\Engine\Window\Common">
+      <UniqueIdentifier>{0fe83cbf-57ef-471d-821f-e0f81e8de657}</UniqueIdentifier>
     </Filter>
     <Filter Include="Fichiers d%27en-tête\Engine\Window\GLFW">
-      <UniqueIdentifier>{6038fd6c-caca-4a75-b13d-62ebfb8f76e5}</UniqueIdentifier>
+      <UniqueIdentifier>{e9618996-359c-41ef-b736-fe8c0ba0b4c3}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Fichiers sources\Engine\Window\GLFW">
-      <UniqueIdentifier>{751b218c-d1cd-4ee6-8e00-a4f0d9809b8a}</UniqueIdentifier>
+    <Filter Include="Fichiers d%27en-tête\InputSystem\Common">
+      <UniqueIdentifier>{32aade8f-31ae-4a54-aa16-a9f87c9dd077}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Fichiers d%27en-tête\Engine\Viewport">
-      <UniqueIdentifier>{a37e312f-cad5-4d17-b77c-853536a1136a}</UniqueIdentifier>
+    <Filter Include="Fichiers d%27en-tête\InputSystem\GLFW">
+      <UniqueIdentifier>{3128cd54-b24c-4462-b2cd-31234313f02c}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Fichiers sources\Engine\Viewport">
-      <UniqueIdentifier>{2b79c655-f3ff-4529-a746-1572c574c0dc}</UniqueIdentifier>
+    <Filter Include="Fichiers d%27en-tête\InputSystem\Common\Data">
+      <UniqueIdentifier>{69eef600-8b2d-4a91-afdb-93491cc8fc7d}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Fichiers d%27en-tête\Engine\AssetLoader">
-      <UniqueIdentifier>{3a78fdbf-27ef-4637-a040-808bee9cafef}</UniqueIdentifier>
+    <Filter Include="Fichiers d%27en-tête\UserInterface\Viewport">
+      <UniqueIdentifier>{53c020e4-5054-4749-adc3-a44f931d33ed}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Fichiers d%27en-tête\Rendering\Common">
+      <UniqueIdentifier>{e6413ce9-6f4b-4ed9-b9eb-d6a507b94498}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Fichiers d%27en-tête\Rendering\OpenGL">
+      <UniqueIdentifier>{a3c77253-7b70-4a9f-9001-d53bcc2146e8}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Fichiers d%27en-tête\Rendering\Common\Camera">
+      <UniqueIdentifier>{0158b510-ab86-4898-a593-0ec26139ac6d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Fichiers d%27en-tête\Rendering\Common\Data">
+      <UniqueIdentifier>{ab910faa-ea4c-4c5c-afa7-2827bf9c12e1}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Fichiers d%27en-tête\Rendering\Common\Renderer">
+      <UniqueIdentifier>{269201d1-6908-40df-b5ed-b3ae6ce3f994}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Fichiers d%27en-tête\Rendering\Common\Shader">
+      <UniqueIdentifier>{5d9f0212-69bb-4250-9c73-5e6be5821e12}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Fichiers d%27en-tête\Rendering\OpenGL\Data">
+      <UniqueIdentifier>{c64bb0fa-fe24-47a8-b656-86bdcc2c6a80}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Fichiers d%27en-tête\Rendering\OpenGL\Renderer">
+      <UniqueIdentifier>{8e8ed179-0eb2-415c-9534-0fdae4c4bcd6}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="glad.c">
       <Filter>Fichiers sources</Filter>
     </ClCompile>
-    <ClCompile Include="stb_image.cpp">
+    <ClCompile Include="Source\Engine\AssetManagement\AssetLoader\Assimp\AssimpAssetLoaderProvider.cpp">
+      <Filter>Fichiers sources</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Engine\AssetManagement\AssetLoader\Common\AssetLoaderSystem.cpp">
+      <Filter>Fichiers sources</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Engine\AssetManagement\AssetManager\OpenGL\OpenGLAssetManager.cpp">
+      <Filter>Fichiers sources</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Engine\Scene\SceneObjects\Components\SceneObjectComponent.cpp">
+      <Filter>Fichiers sources</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Engine\Scene\SceneObjects\Components\SOC_Camera.cpp">
+      <Filter>Fichiers sources</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Engine\Scene\SceneObjects\Components\SOC_Renderer.cpp">
+      <Filter>Fichiers sources</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Engine\Scene\SceneObjects\SceneObject.cpp">
+      <Filter>Fichiers sources</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Engine\Scene\SceneObjects\Transform.cpp">
+      <Filter>Fichiers sources</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Engine\Scene\SceneHolder.cpp">
+      <Filter>Fichiers sources</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Engine\Window\Common\WindowProvider.cpp">
+      <Filter>Fichiers sources</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Engine\Window\GLFW\GLFWWindowProvider.cpp">
+      <Filter>Fichiers sources</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Engine\Engine.cpp">
+      <Filter>Fichiers sources</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\InputSystem\Common\InputSystem.cpp">
+      <Filter>Fichiers sources</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\InputSystem\GLFW\GLFWInputProvider.cpp">
+      <Filter>Fichiers sources</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Rendering\Common\Camera\Camera.cpp">
+      <Filter>Fichiers sources</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Rendering\Common\Data\MeshData.cpp">
+      <Filter>Fichiers sources</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Rendering\Common\Data\MeshModel.cpp">
+      <Filter>Fichiers sources</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Rendering\Common\Renderer\MeshRenderer.cpp">
+      <Filter>Fichiers sources</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Rendering\Common\Shaders\Shader.cpp">
+      <Filter>Fichiers sources</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Rendering\Common\RenderSystem.cpp">
+      <Filter>Fichiers sources</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Rendering\OpenGL\Data\OpenGLMaterial.cpp">
+      <Filter>Fichiers sources</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Rendering\OpenGL\Data\OpenGLMeshData.cpp">
+      <Filter>Fichiers sources</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Rendering\OpenGL\Data\OpenGLMeshModel.cpp">
+      <Filter>Fichiers sources</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Rendering\OpenGL\Data\OpenGLTexture.cpp">
+      <Filter>Fichiers sources</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Rendering\OpenGL\Renderer\OpenGLMeshRenderer.cpp">
+      <Filter>Fichiers sources</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Rendering\OpenGL\OpenGLRenderProvider.cpp">
+      <Filter>Fichiers sources</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\UserInterface\Viewport\SceneViewport.cpp">
+      <Filter>Fichiers sources</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\UserInterface\Viewport\ViewportInputs.cpp">
       <Filter>Fichiers sources</Filter>
     </ClCompile>
     <ClCompile Include="Source\Singleton.cpp">
       <Filter>Fichiers sources</Filter>
     </ClCompile>
-    <ClCompile Include="Source\Engine\Delegate.cpp">
-      <Filter>Fichiers sources\Engine</Filter>
+    <ClCompile Include="Source\stb_image.cpp">
+      <Filter>Fichiers sources</Filter>
     </ClCompile>
     <ClCompile Include="3DEngine.cpp">
       <Filter>Fichiers sources</Filter>
     </ClCompile>
-    <ClCompile Include="Source\Engine\Engine.cpp">
-      <Filter>Fichiers sources\Engine</Filter>
-    </ClCompile>
-    <ClCompile Include="Source\Engine\InputSystem\Providers\GLFW\GLFWInputProvider.cpp">
-      <Filter>Fichiers sources\Engine\InputSystem\InputProviders\GLFW</Filter>
-    </ClCompile>
-    <ClCompile Include="Source\Engine\InputSystem\IInputProvider.cpp">
-      <Filter>Fichiers sources\Engine\InputSystem</Filter>
-    </ClCompile>
-    <ClCompile Include="Source\Engine\InputSystem\InputSystem.cpp">
-      <Filter>Fichiers sources\Engine\InputSystem</Filter>
-    </ClCompile>
-    <ClCompile Include="Source\Rendering\Mesh\MeshModel.cpp">
-      <Filter>Fichiers sources\Rendering\Mesh</Filter>
-    </ClCompile>
-    <ClCompile Include="Source\Rendering\API\OpenGLRenderProvider.cpp">
-      <Filter>Fichiers sources\Rendering\API\OpenGL</Filter>
-    </ClCompile>
-    <ClCompile Include="Source\Rendering\RenderSystem.cpp">
-      <Filter>Fichiers sources\Rendering</Filter>
-    </ClCompile>
-    <ClCompile Include="Source\Engine\SceneHolder.cpp">
-      <Filter>Fichiers sources\Engine\Scene</Filter>
-    </ClCompile>
-    <ClCompile Include="Source\Engine\SceneObjects\SceneObject.cpp">
-      <Filter>Fichiers sources\Engine\Scene\SceneObject</Filter>
-    </ClCompile>
-    <ClCompile Include="Source\Engine\SceneObjects\Components\SceneObjectComponent.cpp">
-      <Filter>Fichiers sources\Engine\Scene\SceneObject</Filter>
-    </ClCompile>
-    <ClCompile Include="Source\Rendering\Shaders\Shader.cpp">
-      <Filter>Fichiers sources\Rendering\Shader</Filter>
-    </ClCompile>
-    <ClCompile Include="Source\Engine\SceneObjects\Components\SOC_Camera.cpp">
-      <Filter>Fichiers sources\Engine\Scene\SceneObject\Components</Filter>
-    </ClCompile>
-    <ClCompile Include="Source\Engine\SceneObjects\Components\SOC_Renderer.cpp">
-      <Filter>Fichiers sources\Engine\Scene\SceneObject\Components</Filter>
-    </ClCompile>
-    <ClCompile Include="Source\Engine\SceneObjects\Transform.cpp">
-      <Filter>Fichiers sources\Engine\Scene</Filter>
-    </ClCompile>
-    <ClCompile Include="Source\Engine\Camera\Camera.cpp">
-      <Filter>Fichiers sources\Engine\Camera</Filter>
-    </ClCompile>
-    <ClCompile Include="Source\Rendering\Mesh\MeshRenderer.cpp">
-      <Filter>Fichiers sources\Rendering\Mesh</Filter>
-    </ClCompile>
-    <ClCompile Include="Source\Rendering\API\OpenGL\Mesh\OpenGLMeshRenderer.cpp">
-      <Filter>Fichiers sources\Rendering\API\OpenGL\Mesh</Filter>
-    </ClCompile>
-    <ClCompile Include="Source\Engine\Window\WindowProvider.cpp">
-      <Filter>Fichiers sources\Engine\Window</Filter>
-    </ClCompile>
-    <ClCompile Include="Source\Engine\Window\GLFW\GLFWWindowProvider.cpp">
-      <Filter>Fichiers sources\Engine\Window\GLFW</Filter>
-    </ClCompile>
-    <ClCompile Include="Source\Engine\SceneViewport.cpp">
-      <Filter>Fichiers sources\Engine\Viewport</Filter>
-    </ClCompile>
-    <ClCompile Include="Source\Engine\Viewport\ViewportInputs.cpp">
-      <Filter>Fichiers sources\Engine\Viewport</Filter>
-    </ClCompile>
-    <ClCompile Include="Source\Rendering\API\OpenGL\OpenGLMeshModel.cpp">
-      <Filter>Fichiers sources\Rendering\API\OpenGL\Mesh</Filter>
-    </ClCompile>
-    <ClCompile Include="Source\Engine\AssetLoader\OpenGLAssetManager.cpp">
-      <Filter>Fichiers sources</Filter>
-    </ClCompile>
-    <ClCompile Include="Source\Engine\AssetLoader\AssetLoaderSystem.cpp">
-      <Filter>Fichiers sources</Filter>
-    </ClCompile>
-    <ClCompile Include="Source\Engine\AssetLoader\IAssetLoaderProvider.cpp">
-      <Filter>Fichiers sources</Filter>
-    </ClCompile>
-    <ClCompile Include="Source\Engine\AssetLoader\AssimpAssetLoaderProvider.cpp">
-      <Filter>Fichiers sources</Filter>
-    </ClCompile>
-    <ClCompile Include="Source\Rendering\Mesh\MeshData.cpp">
-      <Filter>Fichiers sources</Filter>
-    </ClCompile>
-    <ClCompile Include="Source\Rendering\API\OpenGL\Mesh\OpenGLMeshData.cpp">
-      <Filter>Fichiers sources</Filter>
-    </ClCompile>
-    <ClCompile Include="Source\Rendering\Data\OpenGLMaterial.cpp">
-      <Filter>Fichiers sources</Filter>
-    </ClCompile>
-    <ClCompile Include="Source\Rendering\Data\OpenGLTexture.cpp">
-      <Filter>Fichiers sources</Filter>
-    </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="stb_image.h">
-      <Filter>Fichiers d%27en-tête</Filter>
-    </ClInclude>
     <ClInclude Include="Source\Singleton.h">
       <Filter>Fichiers d%27en-tête</Filter>
     </ClInclude>
-    <ClInclude Include="Source\Engine\Engine.h">
-      <Filter>Fichiers d%27en-tête\Engine</Filter>
+    <ClInclude Include="Source\stb_image.h">
+      <Filter>Fichiers d%27en-tête</Filter>
     </ClInclude>
-    <ClInclude Include="Source\Engine\Delegate.h">
-      <Filter>Fichiers d%27en-tête\Engine</Filter>
+    <ClInclude Include="Source\Engine\AssetManagement\AssetLoader\Assimp\AssimpAssetLoaderProvider.h">
+      <Filter>Fichiers d%27en-tête\Engine\AssetManagement\AssetLoader\Assimp</Filter>
     </ClInclude>
-    <ClInclude Include="Source\Engine\SceneHolder.h">
+    <ClInclude Include="Source\Engine\AssetManagement\AssetLoader\Common\AssetLoaderSystem.h">
+      <Filter>Fichiers d%27en-tête\Engine\AssetManagement\AssetLoader\Common</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\AssetManagement\AssetLoader\Common\IAssetLoaderProvider.h">
+      <Filter>Fichiers d%27en-tête\Engine\AssetManagement\AssetLoader\Common</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\AssetManagement\AssetLoader\Common\Data\MaterialLoadedData.h">
+      <Filter>Fichiers d%27en-tête\Engine\AssetManagement\AssetLoader\Common\Data</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\AssetManagement\AssetLoader\Common\Data\MeshModelLoadedData.h">
+      <Filter>Fichiers d%27en-tête\Engine\AssetManagement\AssetLoader\Common\Data</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\AssetManagement\AssetLoader\Common\Data\MeshLoadedData.h">
+      <Filter>Fichiers d%27en-tête\Engine\AssetManagement\AssetLoader\Common\Data</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\AssetManagement\AssetLoader\Common\Data\TextureLoadedData.h">
+      <Filter>Fichiers d%27en-tête\Engine\AssetManagement\AssetLoader\Common\Data</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\AssetManagement\AssetManager\OpenGL\OpenGLAssetManager.h">
+      <Filter>Fichiers d%27en-tête\Engine\AssetManagement\AssetManager\OpenGL</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\Scene\SceneHolder.h">
       <Filter>Fichiers d%27en-tête\Engine\Scene</Filter>
     </ClInclude>
-    <ClInclude Include="Source\Engine\SceneObjects\SceneObject.h">
-      <Filter>Fichiers d%27en-tête\Engine\Scene\SceneObject</Filter>
+    <ClInclude Include="Source\Engine\Scene\SceneObjects\SceneObject.h">
+      <Filter>Fichiers d%27en-tête\Engine\Scene\SceneObjects</Filter>
     </ClInclude>
-    <ClInclude Include="Source\Engine\SceneObjects\Components\SceneObjectComponent.h">
-      <Filter>Fichiers d%27en-tête\Engine\Scene\SceneObject</Filter>
+    <ClInclude Include="Source\Engine\Scene\SceneObjects\Transform.h">
+      <Filter>Fichiers d%27en-tête\Engine\Scene\SceneObjects</Filter>
     </ClInclude>
-    <ClInclude Include="Source\Engine\SceneObjects\Components\SOC_Renderer.h">
-      <Filter>Fichiers d%27en-tête\Engine\Scene\SceneObject\Components</Filter>
+    <ClInclude Include="Source\Engine\Scene\SceneObjects\Components\SceneObjectComponent.h">
+      <Filter>Fichiers d%27en-tête\Engine\Scene\SceneObjects\Components</Filter>
     </ClInclude>
-    <ClInclude Include="Source\Engine\SceneObjects\Components\SOC_Camera.h">
-      <Filter>Fichiers d%27en-tête\Engine\Scene\SceneObject\Components</Filter>
+    <ClInclude Include="Source\Engine\Scene\SceneObjects\Components\SOC_Camera.h">
+      <Filter>Fichiers d%27en-tête\Engine\Scene\SceneObjects\Components</Filter>
     </ClInclude>
-    <ClInclude Include="Source\Engine\InputSystem\Providers\GLFW\GLFWInputProvider.h">
-      <Filter>Fichiers d%27en-tête\Engine\InputSystem\InputProviders\GLFW</Filter>
+    <ClInclude Include="Source\Engine\Scene\SceneObjects\Components\SOC_Renderer.h">
+      <Filter>Fichiers d%27en-tête\Engine\Scene\SceneObjects\Components</Filter>
     </ClInclude>
-    <ClInclude Include="Source\Engine\InputSystem\IInputProvider.h">
-      <Filter>Fichiers d%27en-tête\Engine\InputSystem</Filter>
-    </ClInclude>
-    <ClInclude Include="Source\Engine\InputSystem\Key.h">
-      <Filter>Fichiers d%27en-tête\Engine\InputSystem</Filter>
-    </ClInclude>
-    <ClInclude Include="Source\Engine\InputSystem\InputSystem.h">
-      <Filter>Fichiers d%27en-tête\Engine\InputSystem</Filter>
-    </ClInclude>
-    <ClInclude Include="Source\Engine\InputSystem\KeyInput.h">
-      <Filter>Fichiers d%27en-tête\Engine\InputSystem</Filter>
-    </ClInclude>
-    <ClInclude Include="Source\Rendering\Mesh\MeshModel.h">
-      <Filter>Fichiers d%27en-tête\Rendering\Mesh</Filter>
-    </ClInclude>
-    <ClInclude Include="Source\Rendering\IRenderProvider.h">
-      <Filter>Fichiers d%27en-tête\Rendering</Filter>
-    </ClInclude>
-    <ClInclude Include="Source\Rendering\API\OpenGLRenderProvider.h">
-      <Filter>Fichiers d%27en-tête\Rendering\API\OpenGL</Filter>
-    </ClInclude>
-    <ClInclude Include="Source\Rendering\RenderSystem.h">
-      <Filter>Fichiers d%27en-tête\Rendering</Filter>
-    </ClInclude>
-    <ClInclude Include="Source\Rendering\Shaders\Shader.h">
-      <Filter>Fichiers d%27en-tête\Rendering\Shaders</Filter>
-    </ClInclude>
-    <ClInclude Include="Source\Engine\SceneObjects\Transform.h">
-      <Filter>Fichiers d%27en-tête\Engine\Scene</Filter>
-    </ClInclude>
-    <ClInclude Include="Source\Engine\Camera\Camera.h">
-      <Filter>Fichiers d%27en-tête\Engine\Camera</Filter>
-    </ClInclude>
-    <ClInclude Include="Source\Rendering\Mesh\MeshRenderer.h">
-      <Filter>Fichiers d%27en-tête\Rendering\Mesh</Filter>
-    </ClInclude>
-    <ClInclude Include="Source\Rendering\API\OpenGL\Mesh\OpenGLMeshRenderer.h">
-      <Filter>Fichiers d%27en-tête\Rendering\API\OpenGL\Mesh</Filter>
-    </ClInclude>
-    <ClInclude Include="Source\Engine\Window\WindowProvider.h">
-      <Filter>Fichiers d%27en-tête\Engine\Window</Filter>
+    <ClInclude Include="Source\Engine\Window\Common\WindowProvider.h">
+      <Filter>Fichiers d%27en-tête\Engine\Window\Common</Filter>
     </ClInclude>
     <ClInclude Include="Source\Engine\Window\GLFW\GLFWWindowProvider.h">
       <Filter>Fichiers d%27en-tête\Engine\Window\GLFW</Filter>
     </ClInclude>
-    <ClInclude Include="Source\Engine\SceneViewport.h">
-      <Filter>Fichiers d%27en-tête\Engine\Viewport</Filter>
+    <ClInclude Include="Source\Engine\Delegate.h">
+      <Filter>Fichiers d%27en-tête\Engine</Filter>
     </ClInclude>
-    <ClInclude Include="Source\Engine\Viewport\ViewportInputs.h">
-      <Filter>Fichiers d%27en-tête\Engine\Viewport</Filter>
+    <ClInclude Include="Source\Engine\Engine.h">
+      <Filter>Fichiers d%27en-tête\Engine</Filter>
     </ClInclude>
-    <ClInclude Include="Source\Rendering\Data\VertexData.h">
-      <Filter>Fichiers d%27en-tête\Rendering\Data</Filter>
+    <ClInclude Include="Source\InputSystem\Common\InputSystem.h">
+      <Filter>Fichiers d%27en-tête\InputSystem\Common</Filter>
     </ClInclude>
-    <ClInclude Include="Source\Engine\InputSystem\InputEvent.h">
-      <Filter>Fichiers d%27en-tête\Engine\InputSystem</Filter>
+    <ClInclude Include="Source\InputSystem\Common\IInputProvider.h">
+      <Filter>Fichiers d%27en-tête\InputSystem\Common</Filter>
     </ClInclude>
-    <ClInclude Include="Source\Rendering\API\OpenGL\OpenGLMeshModel.h">
-      <Filter>Fichiers d%27en-tête\Rendering\API\OpenGL\Mesh</Filter>
+    <ClInclude Include="Source\InputSystem\Common\Data\InputEvent.h">
+      <Filter>Fichiers d%27en-tête\InputSystem\Common\Data</Filter>
     </ClInclude>
-    <ClInclude Include="Source\Engine\AssetLoader\OpenGLAssetManager.h">
-      <Filter>Fichiers d%27en-tête\Engine\AssetLoader</Filter>
+    <ClInclude Include="Source\InputSystem\Common\Data\Key.h">
+      <Filter>Fichiers d%27en-tête\InputSystem\Common\Data</Filter>
     </ClInclude>
-    <ClInclude Include="Source\Engine\AssetLoader\AssetLoaderSystem.h">
-      <Filter>Fichiers d%27en-tête\Engine\AssetLoader</Filter>
+    <ClInclude Include="Source\InputSystem\Common\Data\KeyInput.h">
+      <Filter>Fichiers d%27en-tête\InputSystem\Common\Data</Filter>
     </ClInclude>
-    <ClInclude Include="Source\Engine\AssetLoader\AssimpAssetLoaderProvider.h">
-      <Filter>Fichiers d%27en-tête\Engine\AssetLoader</Filter>
+    <ClInclude Include="Source\InputSystem\GLFW\GLFWInputProvider.h">
+      <Filter>Fichiers d%27en-tête\InputSystem\GLFW</Filter>
     </ClInclude>
-    <ClInclude Include="Source\Engine\AssetLoader\IAssetLoaderProvider.h">
-      <Filter>Fichiers d%27en-tête\Engine\AssetLoader</Filter>
+    <ClInclude Include="Source\UserInterface\Viewport\SceneViewport.h">
+      <Filter>Fichiers d%27en-tête\UserInterface\Viewport</Filter>
     </ClInclude>
-    <ClInclude Include="Source\Rendering\Mesh\MeshData.h">
-      <Filter>Fichiers d%27en-tête\Rendering\Mesh</Filter>
+    <ClInclude Include="Source\UserInterface\Viewport\ViewportInputs.h">
+      <Filter>Fichiers d%27en-tête\UserInterface\Viewport</Filter>
     </ClInclude>
-    <ClInclude Include="Source\Rendering\API\OpenGL\Mesh\OpenGLMeshData.h">
-      <Filter>Fichiers d%27en-tête\Rendering\API\OpenGL\Mesh</Filter>
+    <ClInclude Include="Source\Rendering\Common\Camera\Camera.h">
+      <Filter>Fichiers d%27en-tête\Rendering\Common\Camera</Filter>
     </ClInclude>
-    <ClInclude Include="Source\Rendering\Data\OpenGLTexture.h">
-      <Filter>Fichiers d%27en-tête\Rendering\Data</Filter>
+    <ClInclude Include="Source\Rendering\Common\Data\Material.h">
+      <Filter>Fichiers d%27en-tête\Rendering\Common\Data</Filter>
     </ClInclude>
-    <ClInclude Include="Source\Rendering\Data\Texture.h">
-      <Filter>Fichiers d%27en-tête\Rendering\Data</Filter>
+    <ClInclude Include="Source\Rendering\Common\Data\MeshData.h">
+      <Filter>Fichiers d%27en-tête\Rendering\Common\Data</Filter>
     </ClInclude>
-    <ClInclude Include="Source\Rendering\Data\Material.h">
-      <Filter>Fichiers d%27en-tête\Rendering\Data</Filter>
+    <ClInclude Include="Source\Rendering\Common\Data\MeshModel.h">
+      <Filter>Fichiers d%27en-tête\Rendering\Common\Data</Filter>
     </ClInclude>
-    <ClInclude Include="Source\Engine\AssetLoader\MeshLoadedData.h">
-      <Filter>Fichiers d%27en-tête\Engine\AssetLoader</Filter>
+    <ClInclude Include="Source\Rendering\Common\Data\Texture.h">
+      <Filter>Fichiers d%27en-tête\Rendering\Common\Data</Filter>
     </ClInclude>
-    <ClInclude Include="Source\Engine\AssetLoader\MeshModelLoadedData.h">
-      <Filter>Fichiers d%27en-tête\Engine\AssetLoader</Filter>
+    <ClInclude Include="Source\Rendering\Common\Data\VertexData.h">
+      <Filter>Fichiers d%27en-tête\Rendering\Common\Data</Filter>
     </ClInclude>
-    <ClInclude Include="Source\Engine\AssetLoader\MaterialLoadedData.h">
-      <Filter>Fichiers d%27en-tête\Engine\AssetLoader</Filter>
+    <ClInclude Include="Source\Rendering\Common\Shaders\Shader.h">
+      <Filter>Fichiers d%27en-tête\Rendering\Common\Shader</Filter>
     </ClInclude>
-    <ClInclude Include="Source\Engine\AssetLoader\TextureLoadedData.h">
-      <Filter>Fichiers d%27en-tête\Engine\AssetLoader</Filter>
+    <ClInclude Include="Source\Rendering\Common\Renderer\MeshRenderer.h">
+      <Filter>Fichiers d%27en-tête\Rendering\Common\Renderer</Filter>
     </ClInclude>
-    <ClInclude Include="Source\Rendering\Data\OpenGLMaterial.h">
-      <Filter>Fichiers d%27en-tête\Rendering\Data</Filter>
+    <ClInclude Include="Source\Rendering\Common\IRenderProvider.h">
+      <Filter>Fichiers d%27en-tête\Rendering\Common</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Rendering\Common\RenderSystem.h">
+      <Filter>Fichiers d%27en-tête\Rendering\Common</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Rendering\OpenGL\Data\OpenGLMaterial.h">
+      <Filter>Fichiers d%27en-tête\Rendering\OpenGL\Data</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Rendering\OpenGL\Data\OpenGLMeshData.h">
+      <Filter>Fichiers d%27en-tête\Rendering\OpenGL\Data</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Rendering\OpenGL\Data\OpenGLMeshModel.h">
+      <Filter>Fichiers d%27en-tête\Rendering\OpenGL\Data</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Rendering\OpenGL\Data\OpenGLTexture.h">
+      <Filter>Fichiers d%27en-tête\Rendering\OpenGL\Data</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Rendering\OpenGL\Renderer\OpenGLMeshRenderer.h">
+      <Filter>Fichiers d%27en-tête\Rendering\OpenGL\Renderer</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Rendering\OpenGL\OpenGLRenderProvider.h">
+      <Filter>Fichiers d%27en-tête\Rendering\OpenGL</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
-    <None Include="Source\Rendering\Shaders\BasicShader.fs">
-      <Filter>Fichiers d%27en-tête\Rendering\Shaders</Filter>
+    <None Include="Source\Rendering\Common\Shaders\BasicShader.vs">
+      <Filter>Fichiers d%27en-tête\Rendering\Common\Shader</Filter>
     </None>
-    <None Include="Source\Rendering\Shaders\BasicShader.vs">
-      <Filter>Fichiers d%27en-tête\Rendering\Shaders</Filter>
+    <None Include="Source\Rendering\Common\Shaders\BasicShader.fs">
+      <Filter>Fichiers d%27en-tête\Rendering\Common\Shader</Filter>
     </None>
   </ItemGroup>
 </Project>
