@@ -7,6 +7,7 @@
 #include <Engine\Scene\SceneObjects\SceneObject.h>
 #include <Engine\Scene\SceneObjects\Components\SceneObjectComponent.h>
 #include <Engine\Scene\SceneObjects\Components\SOC_Renderer.h>
+#include <Engine\Scene\SceneObjects\Components\SOC_LightEmitter.h>
 #include <Engine\Scene\SceneObjects\Transform.h>
 
 #include <Engine\Window\GLFW\GLFWWindowProvider.h>
@@ -53,6 +54,7 @@ bool Engine::Initialize()
     currentViewport.Initialize(*window);
 
     // --- TESTS
+    //Renderer
     sceneObjectTest = &currentScene.CreateObjectInScene();
     
     auto rnd = renderSystem.CreateRenderer(sceneObjectTest->GetTransform());
@@ -60,6 +62,14 @@ bool Engine::Initialize()
     renderer->SetModel("Ressources/Assets/backpack.obj");
 
     sceneObjectTest->GetTransform().SetPosition(glm::vec3(0.0f, 0.0f, -10.0f));
+
+    //Light
+    sceneObjectLightTest = &currentScene.CreateObjectInScene();
+
+    lightEmitter = &sceneObjectLightTest->AddComponentOfType<SOC_LightEmitter>(*sceneObjectLightTest);
+
+    sceneObjectLightTest->GetTransform().SetEulerAngles(glm::vec3(30.0f, 180.0f, 0.0f));
+
     // --- TESTS End
 
     isRunning = true;

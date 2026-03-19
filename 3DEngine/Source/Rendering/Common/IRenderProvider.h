@@ -6,6 +6,7 @@ class WindowProvider;
 class SceneViewport;
 class MeshRenderer;
 class MeshModel;
+class LightEmitter;
 class Transform;
 
 /// <summary>
@@ -31,6 +32,9 @@ public :
 
 	virtual void AddRendererToRender(MeshRenderer& rendererToAdd) = 0;
 	virtual void RemoveRendererToRender(MeshRenderer& rendererToRemove) = 0;
+
+	virtual void AddLightEmitterToRender(LightEmitter& emitterToAdd) = 0;
+	virtual void RemoveLightEmitterToRender(LightEmitter& emitterToRemove) = 0;
 };
 
 /// <summary>

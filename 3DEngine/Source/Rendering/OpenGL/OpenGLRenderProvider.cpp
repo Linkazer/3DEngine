@@ -10,6 +10,9 @@
 #include <Rendering\OpenGL\Data\OpenGLMeshData.h>
 #include <Rendering\OpenGL\Renderer\OpenGLMeshRenderer.h>
 
+#include <Rendering\Common\Light\LightEmitter.h>
+#include <Rendering\Common\Data\LightData.h>
+
 #include <Rendering\Common\Shaders\Shader.h>
 
 #include <Engine\Window\Common\WindowProvider.h>
@@ -53,6 +56,43 @@ void OpenGLRenderProvider::Render(const WindowProvider& window, const SceneViewp
 	glm::mat4 projectionMatrix = viewportToRender.GetCamera().GetProjectionMatrix();
 	testShader->SetMat4("projection", projectionMatrix);
 
+	// Lights
+	int directionalCount = 0;
+	int pointCount = 0;
+	int spotCount = 0;
+
+	for (int i = 0; i < lightEmitterToRender.size(); i++)
+	{
+		LightData lightData = lightEmitterToRender[i]->GetLightData();
+
+		std::string lightName;
+
+		switch (lightData.type)
+		{
+		case LightType::Directional:
+			lightName = "directionalLights[" + std::to_string(directionalCount) + "].";
+			directionalCount++;
+			break;
+		case LightType::Point:
+			lightName = "pointLights[" + std::to_string(pointCount) + "].";
+			pointCount++;
+			break;
+		case LightType::Spot:
+			lightName = "spotLights[" + std::to_string(spotCount) + "].";
+			spotCount++;
+			break;
+		}
+
+		testShader->SetVec3(lightName + "position", lightData.position);
+		testShader->SetVec3(lightName + "direction", lightData.direction);
+		testShader->SetVec3(lightName + "color", lightData.color);
+		testShader->SetFloat(lightName + "linear", lightData.linear);
+		testShader->SetFloat(lightName + "quadratic", lightData.quadratic);
+		testShader->SetFloat(lightName + "cutoffAngle", lightData.cutoffAngle);
+		testShader->SetFloat(lightName + "outerCutoffAngle", lightData.outerCutoffAngle);
+	}
+
+	// Renderers
 	for (int i = 0; i < renderersToRender.size(); i++)
 	{
 		//Model Matrix (Transform)
@@ -65,10 +105,29 @@ void OpenGLRenderProvider::Render(const WindowProvider& window, const SceneViewp
 			OpenGLMaterial& material = *renderersToRender[i]->GetMaterials()[meshData.materialId];
 
 			//Material setup
-			glActiveTexture(GL_TEXTURE0);
-			testShader->SetInt("material.diffuse[0]", 0);
+			int textureIndex = 0;
 
-			glBindTexture(GL_TEXTURE_2D, material.GetTexture().glId);
+			if (material.GetAlbedoTexture())
+			{
+				SetUpRendererMaterial(material.GetAlbedoTexture()->glId, textureIndex, "material.diffuse[0]");
+				textureIndex++;
+			}
+
+			if (material.GetSpecularMap())
+			{
+				SetUpRendererMaterial(material.GetSpecularMap()->glId, textureIndex, "material.specular[0]");
+				textureIndex++;
+			}
+
+			if (material.GetNormalMap())
+			{
+				SetUpRendererMaterial(material.GetNormalMap()->glId, textureIndex, "material.normal[0]");
+				textureIndex++;
+			}
+
+			testShader->SetFloat("material.shininess", material.GetShininess());
+
+			testShader->SetVec3("viewPosition", viewportToRender.GetTransform().GetPosition());
 
 			glBindVertexArray(meshData.VAO);
 			glDrawElements(GL_TRIANGLES, static_cast<unsigned int>(meshData.indices.size()), GL_UNSIGNED_INT, 0);
@@ -79,6 +138,14 @@ void OpenGLRenderProvider::Render(const WindowProvider& window, const SceneViewp
 	}
 
 	window.SwapBuffers();
+}
+
+void OpenGLRenderProvider::SetUpRendererMaterial(unsigned int glId, int textureIndex, std::string shaderParameter)
+{
+	glActiveTexture(GL_TEXTURE0 + textureIndex);
+	testShader->SetInt(shaderParameter, textureIndex);
+
+	glBindTexture(GL_TEXTURE_2D, glId);
 }
 
 std::unique_ptr<MeshRenderer> OpenGLRenderProvider::CreateRenderer(Transform& linkedTransform)
@@ -101,3 +168,20 @@ void OpenGLRenderProvider::RemoveApiRendererToRender(OpenGLMeshRenderer& rendere
 		renderersToRender.end()
 	);
 }
+
+void OpenGLRenderProvider::AddLightEmitterToRender(LightEmitter& emitterToAdd)
+{
+	if (std::find(begin(lightEmitterToRender), end(lightEmitterToRender), &emitterToAdd) == end(lightEmitterToRender))
+	{
+		lightEmitterToRender.push_back(&emitterToAdd);
+	}
+}
+
+void OpenGLRenderProvider::RemoveLightEmitterToRender(LightEmitter& emitterToRemove)
+{
+	lightEmitterToRender.erase(
+		std::remove(lightEmitterToRender.begin(), lightEmitterToRender.end(), &emitterToRemove),
+		lightEmitterToRender.end()
+	);
+}
+

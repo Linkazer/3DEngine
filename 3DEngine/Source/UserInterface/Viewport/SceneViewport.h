@@ -30,6 +30,8 @@ public :
 
 	const Camera& GetCamera() const { return camera; }
 
+	inline const Transform& GetTransform() const { return transform; }
+
 private :
 	glm::ivec2 resolution{ 1280, 720 };
 

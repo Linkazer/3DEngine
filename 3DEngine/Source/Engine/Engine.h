@@ -14,6 +14,7 @@
 //Tests
 class SceneObject;
 class SOC_Renderer;
+class SOC_LightEmitter;
 class MeshRenderer;
 class MeshModel;
 
@@ -90,7 +91,9 @@ private :
 
 	//CODE REVIEW : Tests
 	SceneObject* sceneObjectTest;
+	SceneObject* sceneObjectLightTest;
 	SOC_Renderer* renderer;
+	SOC_LightEmitter* lightEmitter;
 	MeshRenderer* meshRenderer;
 };
 

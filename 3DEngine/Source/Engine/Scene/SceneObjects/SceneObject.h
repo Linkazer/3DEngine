@@ -73,7 +73,7 @@ template<typename ComponentType, typename ...Args>
 	requires std::derived_from<ComponentType, SceneObjectComponent>
 ComponentType& SceneObject::AddComponentOfType(Args&&... args)
 {
-	auto component = std::make_unique<ComponentType>(std::forward<Args>(args)...); //NOTE LENDEMAIN : Dans le cas où on a un unique_ptr dans ComponentType, on est niqué
+	auto component = std::make_unique<ComponentType>(std::forward<Args>(args)...);
 	ComponentType& ref = *component;
 	components.emplace_back(std::move(component));
 

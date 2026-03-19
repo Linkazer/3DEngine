@@ -143,16 +143,31 @@ MaterialLoadedData AssimpAssetLoaderProvider::ProcessMaterial(const aiMaterial& 
     ProcessMaterialTextures(materialLoaded, material, aiTextureType_SPECULAR, directoryPath);
     ProcessMaterialTextures(materialLoaded, material, aiTextureType_HEIGHT, directoryPath);
 
+    material.Get(AI_MATKEY_SHININESS, materialLoaded.shininess);
+
     return materialLoaded;
 }
 
 void AssimpAssetLoaderProvider::ProcessMaterialTextures(MaterialLoadedData& loadedMaterial, const aiMaterial& material, const aiTextureType& textureType, std::string directoryPath) const
 {
-    for (unsigned int i = 0; i < material.GetTextureCount(textureType); i++)
+    if (material.GetTextureCount(textureType) > 0)
     {
         aiString str;
-        material.GetTexture(textureType, i, &str);
+        material.GetTexture(textureType, 0, &str);
 
-        loadedMaterial.texturePaths.push_back(directoryPath + '/' + str.C_Str());
+        switch (textureType)
+        {
+        case aiTextureType_DIFFUSE:
+            loadedMaterial.albedoTexturePath = directoryPath + '/' + str.C_Str();
+            break;
+        case aiTextureType_SPECULAR:
+            loadedMaterial.specularMapPath = directoryPath + '/' + str.C_Str();
+            break;
+        case aiTextureType_HEIGHT:
+            loadedMaterial.normalMapPath = directoryPath + '/' + str.C_Str();
+            break;
+        default:
+            break;
+        }
     }
 }

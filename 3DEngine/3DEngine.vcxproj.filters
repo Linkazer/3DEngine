@@ -100,6 +100,15 @@
     <Filter Include="Fichiers d%27en-tête\Rendering\OpenGL\Renderer">
       <UniqueIdentifier>{8e8ed179-0eb2-415c-9534-0fdae4c4bcd6}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Fichiers d%27en-tête\Rendering\Common\Light">
+      <UniqueIdentifier>{0d258632-4095-4ad4-838b-7d2556424862}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Fichiers d%27en-tête\Ressources">
+      <UniqueIdentifier>{bfb0d4bb-644d-4d71-93ca-2a7edde44cf6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Fichiers d%27en-tête\Ressources\Shaders">
+      <UniqueIdentifier>{ed969912-397e-4889-ac05-e0bd8ce03807}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="glad.c">
@@ -196,6 +205,12 @@
       <Filter>Fichiers sources</Filter>
     </ClCompile>
     <ClCompile Include="3DEngine.cpp">
+      <Filter>Fichiers sources</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Engine\Scene\SceneObjects\Components\SOC_LightEmitter.cpp">
+      <Filter>Fichiers sources</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Rendering\Common\Light\LightEmitter.cpp">
       <Filter>Fichiers sources</Filter>
     </ClCompile>
   </ItemGroup>
@@ -332,13 +347,22 @@
     <ClInclude Include="Source\Rendering\OpenGL\OpenGLRenderProvider.h">
       <Filter>Fichiers d%27en-tête\Rendering\OpenGL</Filter>
     </ClInclude>
+    <ClInclude Include="Source\Rendering\Common\Data\LightData.h">
+      <Filter>Fichiers d%27en-tête\Rendering\Common\Data</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Rendering\Common\Light\LightEmitter.h">
+      <Filter>Fichiers d%27en-tête\Rendering\Common\Light</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\Scene\SceneObjects\Components\SOC_LightEmitter.h">
+      <Filter>Fichiers d%27en-tête\Engine\Scene\SceneObjects\Components</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
-    <None Include="Source\Rendering\Common\Shaders\BasicShader.vs">
-      <Filter>Fichiers d%27en-tête\Rendering\Common\Shader</Filter>
+    <None Include="Ressources\Shaders\BasicShader.vs">
+      <Filter>Fichiers d%27en-tête\Ressources\Shaders</Filter>
     </None>
-    <None Include="Source\Rendering\Common\Shaders\BasicShader.fs">
-      <Filter>Fichiers d%27en-tête\Rendering\Common\Shader</Filter>
+    <None Include="Ressources\Shaders\BasicShader.fs">
+      <Filter>Fichiers d%27en-tête\Ressources\Shaders</Filter>
     </None>
   </ItemGroup>
 </Project>

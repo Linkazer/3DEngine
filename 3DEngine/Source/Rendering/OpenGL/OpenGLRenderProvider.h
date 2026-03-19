@@ -13,6 +13,7 @@
 class WindowProvider;
 class SceneViewport;
 class MeshRenderer;
+class LightEmitter;
 class MeshModel;
 
 /// <summary>
@@ -35,9 +36,15 @@ public :
 	void AddApiRendererToRender(OpenGLMeshRenderer& rendererToAdd) override;
 	void RemoveApiRendererToRender(OpenGLMeshRenderer& rendererToRemove) override;
 
+	void AddLightEmitterToRender(LightEmitter& emitterToAdd) override;
+	void RemoveLightEmitterToRender(LightEmitter& emitterToRemove) override;
+
 private :
 	std::vector<OpenGLMeshRenderer*> renderersToRender;
+	std::vector<LightEmitter*> lightEmitterToRender;
 
 	//Test
 	std::unique_ptr<Shader> testShader;
+
+	void SetUpRendererMaterial(unsigned int glId, int textureIndex, std::string shaderParameter);
 };

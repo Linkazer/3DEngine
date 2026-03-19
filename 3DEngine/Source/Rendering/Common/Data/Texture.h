@@ -6,7 +6,6 @@
 struct Texture
 {
 public :
-	std::string type; // CODE REVIEW : On pourrait utiliser un Enum avec les différents types de textures qu'on prend en compte
 	std::string path;
 	int width;
 	int height;

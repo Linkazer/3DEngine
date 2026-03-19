@@ -7,5 +7,8 @@
 struct MaterialLoadedData
 {
 	std::string id;
-	std::vector<std::string> texturePaths;
+	std::string albedoTexturePath;
+	std::string specularMapPath;
+	std::string normalMapPath;
+	float shininess;
 };
