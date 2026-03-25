@@ -14,6 +14,11 @@ public :
 	void AddToRenderLoop();
 	void RemoveFromRenderLoop();
 
+	void SetLightType(LightType typeToSet);
+	void SetColor(glm::vec3 colorToSet);
+	void SetDistance(float nLinear, float nQuadratic);
+	void SetSpotAngle(float nCutoffAngle, float nOuterCutoffAngle);
+
 private:
 	Transform& transform;
 

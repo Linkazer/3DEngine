@@ -61,6 +61,9 @@ void OpenGLRenderProvider::Render(const WindowProvider& window, const SceneViewp
 	int pointCount = 0;
 	int spotCount = 0;
 
+	//  Ambient
+	testShader->SetVec3("ambientColor", glm::vec3(1.0f, 1.0f, 1.0f) * 0.1f); // CODE REVIEW : Voir où stocker la couleur de l'Ambient
+
 	for (int i = 0; i < lightEmitterToRender.size(); i++)
 	{
 		LightData lightData = lightEmitterToRender[i]->GetLightData();

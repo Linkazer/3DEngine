@@ -19,6 +19,26 @@ void SOC_LightEmitter::OnDestroy()
 	emitter.RemoveFromRenderLoop();
 }
 
+void SOC_LightEmitter::SetLightType(LightType typeToSet)
+{
+	emitter.SetLightType(typeToSet);
+}
+
+void SOC_LightEmitter::SetColor(glm::vec3 colorToSet)
+{
+	emitter.SetColor(colorToSet);
+}
+
+void SOC_LightEmitter::SetDistance(float nLinear, float nQuadratic)
+{
+	emitter.SetDistance(nLinear, nQuadratic);
+}
+
+void SOC_LightEmitter::SetSpotAngle(float nCutoffAngle, float nOuterCutoffAngle)
+{
+	emitter.SetSpotAngle(nCutoffAngle, nOuterCutoffAngle);
+}
+
 LightData SOC_LightEmitter::GetLightData() const
 {
 	return emitter.GetLightData();

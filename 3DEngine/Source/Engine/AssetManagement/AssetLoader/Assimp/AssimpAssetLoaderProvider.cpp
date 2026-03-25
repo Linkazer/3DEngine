@@ -11,7 +11,7 @@ MeshModelLoadedData AssimpAssetLoaderProvider::LoadMesh(const std::string path) 
 
     Assimp::Importer importer;
 
-    const aiScene* scene = importer.ReadFile(path, aiProcess_Triangulate | aiProcess_GenSmoothNormals | aiProcess_CalcTangentSpace);
+    const aiScene* scene = importer.ReadFile(path, aiProcess_Triangulate | aiProcess_GenSmoothNormals | aiProcess_FlipUVs | aiProcess_CalcTangentSpace);
 
     if (!scene || scene->mFlags & AI_SCENE_FLAGS_INCOMPLETE || !scene->mRootNode) // if is Not Zero
     {
@@ -28,6 +28,8 @@ MeshModelLoadedData AssimpAssetLoaderProvider::LoadMesh(const std::string path) 
 
     // process ASSIMP's root node recursively
     ProcessNode(loadedModel, *scene->mRootNode, *scene);
+
+    std::cout << "Loaded Model " << path << std::endl;
 
     return loadedModel;
 }
@@ -55,6 +57,8 @@ TextureLoadedData AssimpAssetLoaderProvider::LoadTexture(const std::string path)
     loadedTexture.nrComponents = nrComponents;
 
     stbi_image_free(data);
+
+    std::cout << "Loaded Texture " << loadedTexture.path << std::endl;
 
     return loadedTexture;
 }
@@ -114,6 +118,14 @@ MeshLoadedData AssimpAssetLoaderProvider::ProcessMesh(MeshModelLoadedData& model
             vertex.uv = glm::vec2(0.0f, 0.0f);
         }
 
+        vertex.tangent.x = mesh.mTangents[i].x;
+        vertex.tangent.y = mesh.mTangents[i].y;
+        vertex.tangent.z = mesh.mTangents[i].z;
+
+        vertex.bitangent.x = mesh.mBitangents[i].x;
+        vertex.bitangent.y = mesh.mBitangents[i].y;
+        vertex.bitangent.z = mesh.mBitangents[i].z;
+
         vertices.push_back(vertex);
     }
 
@@ -129,6 +141,8 @@ MeshLoadedData AssimpAssetLoaderProvider::ProcessMesh(MeshModelLoadedData& model
     loadedMesh.vertices = vertices;
     loadedMesh.indices = indices;
     loadedMesh.materialId = mesh.mMaterialIndex;
+
+    std::cout << "Loaded Mesh " << std::endl;
 
     return loadedMesh;
 }

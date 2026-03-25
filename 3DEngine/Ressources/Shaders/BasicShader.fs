@@ -31,37 +31,60 @@ struct LightData
 in vec3 FragPos;
 in vec2 TexCoords;
 in vec3 Normal;
+in mat3 TBN;
 
 uniform Material material;
 uniform LightData directionalLights[MAX_LIGHT_DIRECTIONAL];
 uniform LightData pointLights[MAX_LIGHT_POINT];
 uniform LightData spotLights[MAX_LIGHT_SPOT];
+uniform vec3 ambientColor;
 uniform vec3 color;
 uniform vec3 viewPosition;
 
+vec4 CalculateAmbientLight();
 vec4 CalculateDirectionLight(LightData light, vec3 normal, vec3 viewDir);
+vec4 CalculatePointLight(LightData light, vec3 normal, vec3 fragPos, vec3 viewDir);
+vec4 CalculateSpotLight(LightData light, vec3 normal, vec3 fragPos, vec3 viewDir);
 
 void main()
 {
 	vec4 result;
 
-    vec3 norm = normalize(Normal);
+    vec3 norm = texture(material.normal[0], TexCoords).rgb;
+    norm = norm * 2.0 - 1.0;
+    norm = normalize(TBN * norm);
 
     vec3 viewDir = normalize(viewPosition - FragPos);
+
+    result += CalculateAmbientLight();
 
 	for(int i = 0; i < MAX_LIGHT_DIRECTIONAL; i++)
     {
         result += CalculateDirectionLight(directionalLights[i], norm, viewDir);
     }
+    
+	for(int i = 0; i < MAX_LIGHT_POINT; i++)
+    {
+        result += CalculatePointLight(pointLights[i], norm, FragPos, viewDir);
+    }
+
+	for(int i = 0; i < MAX_LIGHT_SPOT; i++)
+    {
+        result += CalculateSpotLight(spotLights[i], norm, FragPos, viewDir);
+    }
 
     FragColor = vec4(result.rgb, 1.0f);
 }
 
+vec4 CalculateAmbientLight()
+{
+     vec4 ambient = vec4(ambientColor, 1.0) * texture(material.diffuse[0], TexCoords);
+
+     return ambient;
+}
+
 vec4 CalculateDirectionLight(LightData light, vec3 normal, vec3 viewDir)
 {
-    //Ambient
-    vec4 ambient = vec4(light.color, 1.0) * 0.1f * texture(material.diffuse[0], TexCoords);
-
     //Diffuse
     vec3 lightDir = normalize(light.direction);
     float diff = max(dot(normal, lightDir), 0.0);
@@ -72,5 +95,54 @@ vec4 CalculateDirectionLight(LightData light, vec3 normal, vec3 viewDir)
     float spec = pow(max(dot(normal, halfwayDir), 0.0), material.shininess);
     vec4 specular = vec4(light.color * spec, 1.0) * texture(material.specular[0], TexCoords);
 
-    return (ambient + diffuse + specular);
+    return (diffuse + specular);
+}
+
+vec4 CalculatePointLight(LightData light, vec3 normal, vec3 fragPos, vec3 viewDir)
+{
+    //Diffuse
+    vec3 lightDir = normalize(light.position - fragPos);
+    float diff = max(dot(normal, lightDir), 0.0);
+    vec4 diffuse = vec4(light.color * diff, 1.0) * texture(material.diffuse[0], TexCoords);
+
+    //Specular
+    vec3 halfwayDir = normalize(lightDir + viewDir);
+    float spec = pow(max(dot(normal, halfwayDir), 0.0), material.shininess);
+    vec4 specular = vec4(light.color * spec, 1.0) * texture(material.specular[0], TexCoords);
+
+    //Attenuation
+    float distance = length(light.position - fragPos);
+    float attenuation = 1.0 / (1.0 + light.linear * distance + light.quadratic * (distance * distance));    
+    diffuse *= attenuation;
+    specular *= attenuation;
+
+    return (diffuse + specular);
+}
+
+vec4 CalculateSpotLight(LightData light, vec3 normal, vec3 fragPos, vec3 viewDir)
+{
+    //Diffuse
+    vec3 lightDir = normalize(light.position - fragPos);
+    float diff = max(dot(normal, lightDir), 0.0);
+    vec4 diffuse = vec4(light.color * diff, 1.0) * texture(material.diffuse[0], TexCoords);
+
+    //Specular
+    vec3 halfwayDir = normalize(lightDir + viewDir);
+    float spec = pow(max(dot(normal, halfwayDir), 0.0), material.shininess);
+    vec4 specular = vec4(light.color * spec, 1.0) * texture(material.specular[0], TexCoords);
+
+    //Attenuation
+    float distance = length(light.position - fragPos);
+    float attenuation = 1.0 / (1.0 + light.linear * distance + light.quadratic * (distance * distance));
+    diffuse *= attenuation;
+    specular *= attenuation;
+
+    //Spot edges
+    float theta = dot(lightDir, normalize(-light.direction)); 
+    float epsilon = light.cutoffAngle - light.outerCutoffAngle;
+    float intensity = clamp((theta - light.outerCutoffAngle) / epsilon, 0.0, 1.0);
+    diffuse *= intensity;
+    specular *= intensity;
+
+    return (diffuse + specular);
 }

@@ -37,3 +37,26 @@ void LightEmitter::RemoveFromRenderLoop()
 {
 	GetRenderSystem().GetAPI().RemoveLightEmitterToRender(*this);
 }
+
+
+void LightEmitter::SetLightType(LightType typeToSet)
+{
+	type = typeToSet;
+}
+
+void LightEmitter::SetColor(glm::vec3 colorToSet)
+{
+	color = colorToSet;
+}
+
+void LightEmitter::SetDistance(float nLinear, float nQuadratic)
+{
+	linear = nLinear;
+	quadratic = nQuadratic;
+}
+
+void LightEmitter::SetSpotAngle(float nCutoffAngle, float nOuterCutoffAngle)
+{
+	cutoffAngle = glm::cos(glm::radians(nCutoffAngle));
+	outerCutoffAngle = glm::cos(glm::radians(nOuterCutoffAngle));
+}

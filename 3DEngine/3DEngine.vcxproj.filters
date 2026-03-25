@@ -109,6 +109,12 @@
     <Filter Include="Fichiers d%27en-tête\Ressources\Shaders">
       <UniqueIdentifier>{ed969912-397e-4889-ac05-e0bd8ce03807}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Fichiers d%27en-tête\UserInterface\ImGui">
+      <UniqueIdentifier>{9c6660d0-8ea1-443e-b4b5-182d2ef6b32c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Fichiers d%27en-tête\UserInterface\Common">
+      <UniqueIdentifier>{a742d437-401d-4a92-9e47-f6a62ace375b}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="glad.c">
@@ -211,6 +217,30 @@
       <Filter>Fichiers sources</Filter>
     </ClCompile>
     <ClCompile Include="Source\Rendering\Common\Light\LightEmitter.cpp">
+      <Filter>Fichiers sources</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\UserInterface\ImGui\imgui_tables.cpp">
+      <Filter>Fichiers d%27en-tête\UserInterface\ImGui</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\UserInterface\ImGui\imgui_widgets.cpp">
+      <Filter>Fichiers d%27en-tête\UserInterface\ImGui</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\UserInterface\ImGui\imgui_impl_opengl3.cpp">
+      <Filter>Fichiers d%27en-tête\UserInterface\ImGui</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\UserInterface\ImGui\imgui_impl_glfw.cpp">
+      <Filter>Fichiers d%27en-tête\UserInterface\ImGui</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\UserInterface\ImGui\imgui.cpp">
+      <Filter>Fichiers d%27en-tête\UserInterface\ImGui</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\UserInterface\ImGui\imgui_demo.cpp">
+      <Filter>Fichiers d%27en-tête\UserInterface\ImGui</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\UserInterface\ImGui\imgui_draw.cpp">
+      <Filter>Fichiers d%27en-tête\UserInterface\ImGui</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\UserInterface\Common\UserInterfaceSystem.cpp">
       <Filter>Fichiers sources</Filter>
     </ClCompile>
   </ItemGroup>
@@ -355,6 +385,36 @@
     </ClInclude>
     <ClInclude Include="Source\Engine\Scene\SceneObjects\Components\SOC_LightEmitter.h">
       <Filter>Fichiers d%27en-tête\Engine\Scene\SceneObjects\Components</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\UserInterface\ImGui\imgui_internal.h">
+      <Filter>Fichiers d%27en-tête\UserInterface\ImGui</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\UserInterface\ImGui\imstb_rectpack.h">
+      <Filter>Fichiers d%27en-tête\UserInterface\ImGui</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\UserInterface\ImGui\imstb_textedit.h">
+      <Filter>Fichiers d%27en-tête\UserInterface\ImGui</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\UserInterface\ImGui\imstb_truetype.h">
+      <Filter>Fichiers d%27en-tête\UserInterface\ImGui</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\UserInterface\ImGui\imgui_impl_opengl3.h">
+      <Filter>Fichiers d%27en-tête\UserInterface\ImGui</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\UserInterface\ImGui\imgui_impl_glfw.h">
+      <Filter>Fichiers d%27en-tête\UserInterface\ImGui</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\UserInterface\ImGui\imconfig.h">
+      <Filter>Fichiers d%27en-tête\UserInterface\ImGui</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\UserInterface\ImGui\imgui.h">
+      <Filter>Fichiers d%27en-tête\UserInterface\ImGui</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\UserInterface\ImGui\imgui_impl_opengl3_loader.h">
+      <Filter>Fichiers d%27en-tête\UserInterface\ImGui</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\UserInterface\Common\UserInterfaceSystem.h">
+      <Filter>Fichiers d%27en-tête\UserInterface\Common</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

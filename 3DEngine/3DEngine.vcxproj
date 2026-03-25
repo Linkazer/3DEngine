@@ -161,6 +161,14 @@
     <ClCompile Include="Source\Rendering\OpenGL\Renderer\OpenGLMeshRenderer.cpp" />
     <ClCompile Include="Source\Singleton.cpp" />
     <ClCompile Include="Source\stb_image.cpp" />
+    <ClCompile Include="Source\UserInterface\Common\UserInterfaceSystem.cpp" />
+    <ClCompile Include="Source\UserInterface\ImGui\imgui.cpp" />
+    <ClCompile Include="Source\UserInterface\ImGui\imgui_demo.cpp" />
+    <ClCompile Include="Source\UserInterface\ImGui\imgui_draw.cpp" />
+    <ClCompile Include="Source\UserInterface\ImGui\imgui_impl_glfw.cpp" />
+    <ClCompile Include="Source\UserInterface\ImGui\imgui_impl_opengl3.cpp" />
+    <ClCompile Include="Source\UserInterface\ImGui\imgui_tables.cpp" />
+    <ClCompile Include="Source\UserInterface\ImGui\imgui_widgets.cpp" />
     <ClCompile Include="Source\UserInterface\Viewport\SceneViewport.cpp" />
     <ClCompile Include="Source\UserInterface\Viewport\ViewportInputs.cpp" />
   </ItemGroup>
@@ -210,6 +218,16 @@
     <ClInclude Include="Source\Rendering\OpenGL\Renderer\OpenGLMeshRenderer.h" />
     <ClInclude Include="Source\Singleton.h" />
     <ClInclude Include="Source\stb_image.h" />
+    <ClInclude Include="Source\UserInterface\Common\UserInterfaceSystem.h" />
+    <ClInclude Include="Source\UserInterface\ImGui\imconfig.h" />
+    <ClInclude Include="Source\UserInterface\ImGui\imgui.h" />
+    <ClInclude Include="Source\UserInterface\ImGui\imgui_impl_glfw.h" />
+    <ClInclude Include="Source\UserInterface\ImGui\imgui_impl_opengl3.h" />
+    <ClInclude Include="Source\UserInterface\ImGui\imgui_impl_opengl3_loader.h" />
+    <ClInclude Include="Source\UserInterface\ImGui\imgui_internal.h" />
+    <ClInclude Include="Source\UserInterface\ImGui\imstb_rectpack.h" />
+    <ClInclude Include="Source\UserInterface\ImGui\imstb_textedit.h" />
+    <ClInclude Include="Source\UserInterface\ImGui\imstb_truetype.h" />
     <ClInclude Include="Source\UserInterface\Viewport\SceneViewport.h" />
     <ClInclude Include="Source\UserInterface\Viewport\ViewportInputs.h" />
   </ItemGroup>

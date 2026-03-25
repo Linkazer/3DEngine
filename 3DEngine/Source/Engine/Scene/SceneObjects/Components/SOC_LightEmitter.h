@@ -11,11 +11,16 @@ public:
 	SOC_LightEmitter(SceneObject& nParentObject);
 	virtual ~SOC_LightEmitter() override = default;
 
+	LightData GetLightData() const;
+
 	using SceneObjectComponent::Initialize; //Note : Nécessaire pour éviter de cacher les surcharges de la classe mère.
 	virtual void Initialize() override;
 	virtual void OnDestroy() override;
 
-	LightData GetLightData() const;
+	void SetLightType(LightType typeToSet);
+	void SetColor(glm::vec3 colorToSet);
+	void SetDistance(float nLinear, float nQuadratic);
+	void SetSpotAngle(float nCutoffAngle, float nOuterCutoffAngle);
 
 protected:
 	LightEmitter emitter;
