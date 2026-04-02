@@ -19,6 +19,7 @@ public:
 
 	void SetLightType(LightType typeToSet);
 	void SetColor(glm::vec3 colorToSet);
+	glm::vec3 GetColor();
 	void SetDistance(float nLinear, float nQuadratic);
 	void SetSpotAngle(float nCutoffAngle, float nOuterCutoffAngle);
 

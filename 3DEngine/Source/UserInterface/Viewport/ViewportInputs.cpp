@@ -50,12 +50,14 @@ void ViewportInputs::Update()
 
 		if (currentMousePos != lastMousePos)
 		{
+			//CODE REVIEW : Revoir quand on aura revu le Transform pour les multiples modes
+			//				Voir pour passer par des Quaternions quand on fait des calculs par scripts comme ici ?
 			glm::vec2 mouseDirection = (currentMousePos - lastMousePos) * cameraRotationSpeed;
 
 			pitch -= mouseDirection.y;
 			yaw -= mouseDirection.x;
 
-			transform.Rotate(pitch, yaw, 0.0f);
+			transform.Rotate(-mouseDirection.y, -mouseDirection.x, 0.0f);
 
 			//pitch = std::clamp(pitch, -89.0f, 89.0f); //Lock l'angle de caméra pour éviter de la retourner
 		}

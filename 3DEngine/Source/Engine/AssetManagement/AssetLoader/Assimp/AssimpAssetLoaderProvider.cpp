@@ -29,8 +29,6 @@ MeshModelLoadedData AssimpAssetLoaderProvider::LoadMesh(const std::string path) 
     // process ASSIMP's root node recursively
     ProcessNode(loadedModel, *scene->mRootNode, *scene);
 
-    std::cout << "Loaded Model " << path << std::endl;
-
     return loadedModel;
 }
 
@@ -57,8 +55,6 @@ TextureLoadedData AssimpAssetLoaderProvider::LoadTexture(const std::string path)
     loadedTexture.nrComponents = nrComponents;
 
     stbi_image_free(data);
-
-    std::cout << "Loaded Texture " << loadedTexture.path << std::endl;
 
     return loadedTexture;
 }
@@ -141,8 +137,6 @@ MeshLoadedData AssimpAssetLoaderProvider::ProcessMesh(MeshModelLoadedData& model
     loadedMesh.vertices = vertices;
     loadedMesh.indices = indices;
     loadedMesh.materialId = mesh.mMaterialIndex;
-
-    std::cout << "Loaded Mesh " << std::endl;
 
     return loadedMesh;
 }

@@ -12,7 +12,7 @@ public :
 	AssetLoaderSystem();
 	~AssetLoaderSystem() = default;
 
-	static const AssetLoaderSystem& GetInstance();
+	static AssetLoaderSystem& GetInstance();
 	AssetLoaderSystem(const AssetLoaderSystem&) = delete;
 	AssetLoaderSystem& operator=(const AssetLoaderSystem&) = delete;
 

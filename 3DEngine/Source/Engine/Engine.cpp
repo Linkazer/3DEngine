@@ -9,6 +9,7 @@
 #include <Engine\Scene\SceneObjects\Components\SOC_Renderer.h>
 #include <Engine\Scene\SceneObjects\Components\SOC_LightEmitter.h>
 #include <Engine\Scene\SceneObjects\Transform.h>
+#include <UserInterface\Common\UIW_SceneHierarchy.h>
 
 #include <Engine\Window\GLFW\GLFWWindowProvider.h>
 
@@ -16,7 +17,7 @@ using namespace Inputs;
 
 static Engine* engine;
 
-const Engine& GetEngine()
+Engine& Engine::GetInstance()
 {
     assert(engine && "Engine not initialized!");
     return *engine;
@@ -26,9 +27,10 @@ Engine::Engine()
     : renderSystem(RenderSystem())
     , inputSystem(InputSystem())
     , assetLoaderSystem(AssetLoaderSystem())
+    , window(std::make_unique<GLFWWindowProvider>())
+    , userInterfaceSystem(UserInterfaceSystem())
     , currentScene(SceneHolder())
     , currentViewport(SceneViewport())
-    , window(std::make_unique<GLFWWindowProvider>())
     , isRunning(true)
 {
     engine = this;
@@ -51,31 +53,36 @@ bool Engine::Initialize()
         return false;
     }
 
+    userInterfaceSystem.Initialize(*window);
+
     currentViewport.Initialize(*window);
 
     // --- TESTS
     //Renderer
-    sceneObjectTest = &currentScene.CreateObjectInScene();
+    SceneObject& sceneObjectTest = currentScene.CreateObjectInScene();
+    sceneObjectTest.SetName("Renderer");
     
-    auto rnd = renderSystem.CreateRenderer(sceneObjectTest->GetTransform());
-    renderer = &sceneObjectTest->AddComponentOfType<SOC_Renderer>(*sceneObjectTest, std::move(rnd));
-    renderer->SetModel("Ressources/Assets/Tower/SkyTower.obj");
+    auto rnd = renderSystem.CreateRenderer(sceneObjectTest.GetTransform());
+    SOC_Renderer& renderer = sceneObjectTest.AddComponentOfType<SOC_Renderer>(std::move(rnd));
+    renderer.SetModel("Ressources/Assets/Tower/SkyTower.obj");
 
-    sceneObjectTest->GetTransform().SetPosition(glm::vec3(0.0f, 0.0f, -10.0f));
+    sceneObjectTest.GetTransform().SetPosition(glm::vec3(0.0f, 0.0f, -10.0f));
 
     //Lights
     // Directional
-    sceneObjectLightTest = &currentScene.CreateObjectInScene();
+    SceneObject& sceneObjectLightTest = currentScene.CreateObjectInScene();
+    sceneObjectLightTest.SetName("Directional Light");
 
-    lightEmitter = &sceneObjectLightTest->AddComponentOfType<SOC_LightEmitter>(*sceneObjectLightTest);
-    lightEmitter->SetColor(glm::vec3(0.2f, 0.2f, 0.2f));
+    SOC_LightEmitter& lightEmitter = sceneObjectLightTest.AddComponentOfType<SOC_LightEmitter>();
+    lightEmitter.SetColor(glm::vec3(0.2f, 0.2f, 0.2f));
 
-    sceneObjectLightTest->GetTransform().SetEulerAngles(glm::vec3(30.0f, 180.0f, 0.0f));
+    sceneObjectLightTest.GetTransform().SetEulerAngles(glm::vec3(30.0f, 180.0f, 0.0f));
 
     // Point
     SceneObject& pointLightObject = currentScene.CreateObjectInScene();
+    pointLightObject.SetName("Point Light");
 
-    SOC_LightEmitter& pointLightEmitter = pointLightObject.AddComponentOfType<SOC_LightEmitter>(pointLightObject);
+    SOC_LightEmitter& pointLightEmitter = pointLightObject.AddComponentOfType<SOC_LightEmitter>();
     pointLightEmitter.SetLightType(LightType::Point);
     pointLightEmitter.SetColor(glm::vec3(0.1f, 0.0f, 0.7f));
     pointLightEmitter.SetDistance(0.09f, 0.032f);
@@ -84,8 +91,9 @@ bool Engine::Initialize()
 
     // Spot
     SceneObject& spotLightObject = currentScene.CreateObjectInScene();
+    spotLightObject.SetName("Spot Light");
 
-    SOC_LightEmitter& spotLightEmitter = spotLightObject.AddComponentOfType<SOC_LightEmitter>(spotLightObject);
+    SOC_LightEmitter& spotLightEmitter = spotLightObject.AddComponentOfType<SOC_LightEmitter>();
     spotLightEmitter.SetLightType(LightType::Spot);
     spotLightEmitter.SetColor(glm::vec3(1.0f, 0.1f, 0.1f));
     spotLightEmitter.SetDistance(0.35f, 0.44f);
@@ -107,6 +115,8 @@ void Engine::Clean()
     inputSystem.Clean();
     //assetLoaderSystem.Clean();
     //currentScene.Unload();
+
+    userInterfaceSystem.Clean();
 }
 
 void Engine::Quit()
@@ -128,7 +138,10 @@ void Engine::LateUpdate(float dt)
 
 void Engine::Render()
 {
+    userInterfaceSystem.PreRender();
     renderSystem.Render(*window, currentViewport);
+    userInterfaceSystem.Render();
+    window->SwapBuffers();
 }
 
 void Engine::ProcessInputs()
@@ -146,7 +159,7 @@ void Engine::ProcessInputs()
 
 float Engine::DeltaTime()
 {
-    return GetEngine().deltaTime;
+    return Engine::GetInstance().deltaTime;
 }
 
 bool Engine::IsRunning() const

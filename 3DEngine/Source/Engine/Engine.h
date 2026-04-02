@@ -5,6 +5,7 @@
 #include <Rendering\Common\RenderSystem.h>
 #include <InputSystem\Common\InputSystem.h>
 #include <Engine\AssetManagement\AssetLoader\Common\AssetLoaderSystem.h>
+#include <UserInterface\Common\UserInterfaceSystem.h>
 
 #include <Engine\Scene\SceneHolder.h>
 #include <UserInterface\Viewport\SceneViewport.h>
@@ -29,6 +30,7 @@ public :
 	Engine();
 	~Engine() = default;
 
+	static Engine& GetInstance();
 	Engine(const Engine&) = delete;
 	Engine& operator=(const Engine&) = delete;
 
@@ -75,6 +77,8 @@ public :
 	/// <returns>TRUE if the Engine is running. Otherwise, FALSE.</returns>
 	bool IsRunning() const;
 
+	inline SceneHolder& GetSceneHolder() { return currentScene; }
+
 private :
 	bool isRunning = true;
 	std::unique_ptr<WindowProvider> window;
@@ -84,17 +88,9 @@ private :
 	RenderSystem renderSystem;
 	InputSystem inputSystem;
 	AssetLoaderSystem assetLoaderSystem;
+	UserInterfaceSystem userInterfaceSystem;
 
 	SceneHolder currentScene;
 
 	SceneViewport currentViewport; //CODE REVIEW : Voir où on pourrait gérer les fenêtres du moteur, et récupérer les viewports de là.
-
-	//CODE REVIEW : Tests
-	SceneObject* sceneObjectTest;
-	SceneObject* sceneObjectLightTest;
-	SOC_Renderer* renderer;
-	SOC_LightEmitter* lightEmitter;
-	MeshRenderer* meshRenderer;
 };
-
-const Engine& GetEngine();

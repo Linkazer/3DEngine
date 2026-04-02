@@ -12,6 +12,7 @@ public :
 	WindowProvider();
 	virtual ~WindowProvider() = default;
 
+	static WindowProvider& GetInstance();
 	WindowProvider(const WindowProvider&) = delete;
 	WindowProvider& operator=(const WindowProvider&) = delete;
 
@@ -34,5 +35,3 @@ public :
 protected :
 	Delegate<glm::ivec2> onChangeWindowSize;
 };
-
-WindowProvider& GetWindowInstance();

@@ -1,9 +1,15 @@
 #include "SceneObject.h"
 
-SceneObject::SceneObject()
+SceneObject::SceneObject(std::string nName)
 	: transform(std::make_unique<Transform>())
+	, name(nName)
 	, components(std::vector<std::unique_ptr<SceneObjectComponent>>())
 {
+}
+
+void SceneObject::SetName(std::string nName)
+{
+	name = nName;
 }
 
 void SceneObject::Initialize()

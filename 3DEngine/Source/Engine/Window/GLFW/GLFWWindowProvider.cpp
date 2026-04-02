@@ -66,5 +66,5 @@ glm::ivec2 GLFWWindowProvider::GetResolution()
 
 void GLFWWindowProvider::UpdateWindowSize(GLFWwindow* nWindow, int nWidth, int nHeight)
 {
-    GetWindowInstance().SetResolution(glm::ivec2(nWidth, nHeight));
+    WindowProvider::GetInstance().SetResolution(glm::ivec2(nWidth, nHeight));
 }

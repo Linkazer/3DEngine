@@ -4,6 +4,11 @@
 
 static WindowProvider* windowInstance;
 
+WindowProvider& WindowProvider::GetInstance()
+{
+    assert(windowInstance && "Window not initialized!");
+    return *windowInstance;
+}
 
 WindowProvider::WindowProvider()
 {
@@ -31,8 +36,3 @@ void* WindowProvider::GetProcAdress(const char* name)
 #endif
 }
 
-WindowProvider& GetWindowInstance()
-{
-    assert(windowInstance && "Window not initialized!");
-    return *windowInstance;
-}

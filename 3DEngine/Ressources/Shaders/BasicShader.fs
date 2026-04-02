@@ -34,9 +34,14 @@ in vec3 Normal;
 in mat3 TBN;
 
 uniform Material material;
+
+uniform int directionalLightsAmount;
 uniform LightData directionalLights[MAX_LIGHT_DIRECTIONAL];
+uniform int pointLightsAmount;
 uniform LightData pointLights[MAX_LIGHT_POINT];
+uniform int spotLightsAmount;
 uniform LightData spotLights[MAX_LIGHT_SPOT];
+
 uniform vec3 ambientColor;
 uniform vec3 color;
 uniform vec3 viewPosition;
@@ -58,17 +63,17 @@ void main()
 
     result += CalculateAmbientLight();
 
-	for(int i = 0; i < MAX_LIGHT_DIRECTIONAL; i++)
+	for(int i = 0; i < directionalLightsAmount; i++)
     {
         result += CalculateDirectionLight(directionalLights[i], norm, viewDir);
     }
     
-	for(int i = 0; i < MAX_LIGHT_POINT; i++)
+	for(int i = 0; i < pointLightsAmount; i++)
     {
         result += CalculatePointLight(pointLights[i], norm, FragPos, viewDir);
     }
 
-	for(int i = 0; i < MAX_LIGHT_SPOT; i++)
+	for(int i = 0; i < spotLightsAmount; i++)
     {
         result += CalculateSpotLight(spotLights[i], norm, FragPos, viewDir);
     }

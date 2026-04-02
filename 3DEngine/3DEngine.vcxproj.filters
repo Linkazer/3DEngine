@@ -115,6 +115,15 @@
     <Filter Include="Fichiers d%27en-tête\UserInterface\Common">
       <UniqueIdentifier>{a742d437-401d-4a92-9e47-f6a62ace375b}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Fichiers d%27en-tête\UserInterface\Common\InterfaceWindows">
+      <UniqueIdentifier>{99b34275-1bdc-4ff2-a9cc-f09e871329b6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Fichiers d%27en-tête\UserInterface\Common\Inspector">
+      <UniqueIdentifier>{67cc54f0-3ac4-42c7-b7dc-df966a14b453}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Fichiers d%27en-tête\UserInterface\Common\InterfaceWindows\ComponentElement">
+      <UniqueIdentifier>{97415dd1-5d5b-4262-8594-11235d93bdc1}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="glad.c">
@@ -241,6 +250,21 @@
       <Filter>Fichiers d%27en-tête\UserInterface\ImGui</Filter>
     </ClCompile>
     <ClCompile Include="Source\UserInterface\Common\UserInterfaceSystem.cpp">
+      <Filter>Fichiers sources</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\UserInterface\Common\InterfaceWindow.cpp">
+      <Filter>Fichiers sources</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\UserInterface\Common\UIW_SceneHierarchy.cpp">
+      <Filter>Fichiers sources</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\UserInterface\Common\InterfaceWindow\UIW_Inspector.cpp">
+      <Filter>Fichiers sources</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\UserInterface\Common\InterfaceWindow\ComponentInspectorElement\SOCIE_LightEmitter.cpp">
+      <Filter>Fichiers sources</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\UserInterface\Common\InterfaceWindow\ComponentInspectorElement\SOCIE_Renderer.cpp">
       <Filter>Fichiers sources</Filter>
     </ClCompile>
   </ItemGroup>
@@ -415,6 +439,27 @@
     </ClInclude>
     <ClInclude Include="Source\UserInterface\Common\UserInterfaceSystem.h">
       <Filter>Fichiers d%27en-tête\UserInterface\Common</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\UserInterface\Common\InterfaceWindow.h">
+      <Filter>Fichiers d%27en-tête\UserInterface\Common</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\UserInterface\Common\InterfaceContext.h">
+      <Filter>Fichiers d%27en-tête\UserInterface\Common</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\UserInterface\Common\InterfaceWindow\UIW_Inspector.h">
+      <Filter>Fichiers d%27en-tête\UserInterface\Common\InterfaceWindows</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\UserInterface\Common\UIW_SceneHierarchy.h">
+      <Filter>Fichiers d%27en-tête\UserInterface\Common\InterfaceWindows</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\UserInterface\Common\Inspector\InspectorComponentElement.h">
+      <Filter>Fichiers d%27en-tête\UserInterface\Common\Inspector</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\UserInterface\Common\InterfaceWindow\ComponentInspectorElement\SOCIE_LightEmitter.h">
+      <Filter>Fichiers d%27en-tête\UserInterface\Common\InterfaceWindows\ComponentElement</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\UserInterface\Common\InterfaceWindow\ComponentInspectorElement\SOCIE_Renderer.h">
+      <Filter>Fichiers d%27en-tête</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

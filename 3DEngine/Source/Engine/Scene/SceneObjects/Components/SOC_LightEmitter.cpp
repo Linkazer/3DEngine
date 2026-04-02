@@ -29,6 +29,11 @@ void SOC_LightEmitter::SetColor(glm::vec3 colorToSet)
 	emitter.SetColor(colorToSet);
 }
 
+glm::vec3 SOC_LightEmitter::GetColor()
+{
+	return emitter.GetLightData().color;
+}
+
 void SOC_LightEmitter::SetDistance(float nLinear, float nQuadratic)
 {
 	emitter.SetDistance(nLinear, nQuadratic);

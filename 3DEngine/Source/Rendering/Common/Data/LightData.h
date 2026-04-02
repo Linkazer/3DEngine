@@ -3,9 +3,10 @@
 
 enum class LightType
 {
-	Directional,
-	Point,
-	Spot
+	Directional = 0,
+	Point = 1,
+	Spot = 2,
+	Count = 3
 };
 
 struct LightData

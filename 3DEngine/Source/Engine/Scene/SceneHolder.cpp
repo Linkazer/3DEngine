@@ -25,7 +25,7 @@ void SceneHolder::LateUpdate()
 
 SceneObject& SceneHolder::CreateObjectInScene()
 {
-	auto createdObject = std::make_unique<SceneObject>();
+	auto createdObject = std::make_unique<SceneObject>("New Empty Object");
 	SceneObject& ref = *createdObject;
 	objectsInScene.push_back(std::move(createdObject));
 	return ref;
@@ -33,7 +33,7 @@ SceneObject& SceneHolder::CreateObjectInScene()
 
 void SceneHolder::RemoveObjectFromScene(const SceneObject* objectToRemove)
 {
-	auto it = std::remove_if(objectsInScene.begin(), objectsInScene.end(),
+	auto it = std::find_if(objectsInScene.begin(), objectsInScene.end(),
 		[objectToRemove](const std::unique_ptr<SceneObject>& ptr)
 		{
 			return ptr.get() == objectToRemove;

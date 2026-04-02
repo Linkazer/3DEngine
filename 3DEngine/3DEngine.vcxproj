@@ -161,6 +161,11 @@
     <ClCompile Include="Source\Rendering\OpenGL\Renderer\OpenGLMeshRenderer.cpp" />
     <ClCompile Include="Source\Singleton.cpp" />
     <ClCompile Include="Source\stb_image.cpp" />
+    <ClCompile Include="Source\UserInterface\Common\InterfaceWindow.cpp" />
+    <ClCompile Include="Source\UserInterface\Common\InterfaceWindow\ComponentInspectorElement\SOCIE_LightEmitter.cpp" />
+    <ClCompile Include="Source\UserInterface\Common\InterfaceWindow\ComponentInspectorElement\SOCIE_Renderer.cpp" />
+    <ClCompile Include="Source\UserInterface\Common\InterfaceWindow\UIW_Inspector.cpp" />
+    <ClCompile Include="Source\UserInterface\Common\UIW_SceneHierarchy.cpp" />
     <ClCompile Include="Source\UserInterface\Common\UserInterfaceSystem.cpp" />
     <ClCompile Include="Source\UserInterface\ImGui\imgui.cpp" />
     <ClCompile Include="Source\UserInterface\ImGui\imgui_demo.cpp" />
@@ -218,6 +223,13 @@
     <ClInclude Include="Source\Rendering\OpenGL\Renderer\OpenGLMeshRenderer.h" />
     <ClInclude Include="Source\Singleton.h" />
     <ClInclude Include="Source\stb_image.h" />
+    <ClInclude Include="Source\UserInterface\Common\Inspector\InspectorComponentElement.h" />
+    <ClInclude Include="Source\UserInterface\Common\InterfaceContext.h" />
+    <ClInclude Include="Source\UserInterface\Common\InterfaceWindow.h" />
+    <ClInclude Include="Source\UserInterface\Common\InterfaceWindow\ComponentInspectorElement\SOCIE_LightEmitter.h" />
+    <ClInclude Include="Source\UserInterface\Common\InterfaceWindow\ComponentInspectorElement\SOCIE_Renderer.h" />
+    <ClInclude Include="Source\UserInterface\Common\InterfaceWindow\UIW_Inspector.h" />
+    <ClInclude Include="Source\UserInterface\Common\UIW_SceneHierarchy.h" />
     <ClInclude Include="Source\UserInterface\Common\UserInterfaceSystem.h" />
     <ClInclude Include="Source\UserInterface\ImGui\imconfig.h" />
     <ClInclude Include="Source\UserInterface\ImGui\imgui.h" />

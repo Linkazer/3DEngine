@@ -3,7 +3,8 @@
 Transform::Transform()
 	: position(glm::vec3(0.0f, 0.0f, 0.0f))
 	, scale(glm::vec3(1.0f, 1.0f, 1.0f))
-	, rotation(glm::quat(0.0f, 0.0f, 0.0f, 0.0f))
+	, eulerRotation(glm::vec3(0.0f, 0.0f, 0.0f))
+	, quaternionRotation(glm::quat(0.0f, 0.0f, 0.0f, 0.0f))
 {
 	modelMatrix = glm::mat4(1.0f);
 	modelMatrix = glm::translate(modelMatrix, position);
@@ -31,42 +32,48 @@ const glm::vec3& Transform::GetScale() const
 
 void Transform::SetEulerAngles(const glm::vec3& newEulerAngles)
 {
-	rotation = EulerToQuat(newEulerAngles);
+	eulerRotation = newEulerAngles;
+	quaternionRotation = EulerToQuat(eulerRotation);
 }
 
 glm::vec3 Transform::GetEulerAngles() const
 {
-	return glm::degrees(glm::eulerAngles(rotation));
+	return eulerRotation;
 }
 
 void Transform::Rotate(const glm::vec3& rotationToApply, bool rotateLocal)
 {
-	if (rotateLocal)
+	eulerRotation += rotationToApply;
+	quaternionRotation = EulerToQuat(eulerRotation);
+
+	/*if (rotateLocal)
 	{
-		rotation = glm::normalize(rotation * EulerToQuat(rotationToApply));
+		quaternionRotation = glm::normalize(quaternionRotation * EulerToQuat(rotationToApply));
 	}
 	else
 	{
-		rotation = glm::normalize(EulerToQuat(rotationToApply) * rotation);
-	}
+		quaternionRotation = glm::normalize(EulerToQuat(rotationToApply) * quaternionRotation);
+	}*/
 }
 
 void Transform::Rotate(float pitch, float yaw, float roll)
 {
-	glm::qua qPitch = glm::angleAxis(glm::radians(pitch), glm::vec3(1, 0, 0));
+	eulerRotation += glm::vec3(pitch, yaw, roll);
+	quaternionRotation = EulerToQuat(eulerRotation);
+
+	/*glm::qua qPitch = glm::angleAxis(glm::radians(pitch), glm::vec3(1, 0, 0));
 	glm::qua qYaw = glm::angleAxis(glm::radians(yaw), glm::vec3(0, 1, 0));
 	glm::qua qRoll = glm::angleAxis(glm::radians(roll), glm::vec3(0, 0, 1));
 
-	rotation = qRoll * qYaw * qPitch;
+	quaternionRotation = qRoll * qYaw * qPitch;*/
 }
-
 
 const glm::mat4& Transform::GetModelMatrix() const
 {
 	glm::mat4 matrixToReturn = glm::mat4(1.0f);
 
 	glm::mat4 translationMatrix = glm::translate(glm::mat4(1.0f), position);
-	glm::mat4 rotationMatrix = glm::mat4_cast(rotation);
+	glm::mat4 rotationMatrix = glm::mat4_cast(quaternionRotation);
 	glm::mat4 scalationMatrix = glm::scale(glm::mat4(1.0f), scale);
 
 	matrixToReturn = translationMatrix * rotationMatrix * scalationMatrix;
@@ -76,17 +83,17 @@ const glm::mat4& Transform::GetModelMatrix() const
 
 glm::vec3 Transform::GetForwardVector() const
 {
-	return rotation * glm::vec3(0.0f, 0.0f, -1.0f);
+	return quaternionRotation * glm::vec3(0.0f, 0.0f, -1.0f);
 }
 
 glm::vec3 Transform::GetRightVector() const
 {
-	return rotation * glm::vec3(1.0f, 0.0f, 0.0f);
+	return quaternionRotation * glm::vec3(1.0f, 0.0f, 0.0f);
 }
 
 glm::vec3 Transform::GetUpVector() const
 {
-	return rotation * glm::vec3(0.0f, 1.0f, 0.0f);
+	return quaternionRotation * glm::vec3(0.0f, 1.0f, 0.0f);
 }
 
 glm::quat Transform::EulerToQuat(const glm::vec3& euler)

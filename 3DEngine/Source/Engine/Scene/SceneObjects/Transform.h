@@ -60,7 +60,8 @@ public :
 
 private :
 	glm::vec3 position;
-	glm::quat rotation;
+	glm::vec3 eulerRotation;
+	glm::quat quaternionRotation; //CODE REVIEW : Mit de côté. Ajouter les modes de rotations plus tard
 	glm::vec3 scale;
 
 	glm::mat4 modelMatrix;

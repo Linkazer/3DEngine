@@ -95,6 +95,10 @@ void OpenGLRenderProvider::Render(const WindowProvider& window, const SceneViewp
 		testShader->SetFloat(lightName + "outerCutoffAngle", lightData.outerCutoffAngle);
 	}
 
+	testShader->SetInt("directionalLightsAmount", directionalCount);
+	testShader->SetInt("pointLightsAmount", pointCount);
+	testShader->SetInt("spotLightsAmount", spotCount);
+
 	// Renderers
 	for (int i = 0; i < renderersToRender.size(); i++)
 	{
@@ -139,8 +143,6 @@ void OpenGLRenderProvider::Render(const WindowProvider& window, const SceneViewp
 			glActiveTexture(GL_TEXTURE0);
 		}
 	}
-
-	window.SwapBuffers();
 }
 
 void OpenGLRenderProvider::SetUpRendererMaterial(unsigned int glId, int textureIndex, std::string shaderParameter)

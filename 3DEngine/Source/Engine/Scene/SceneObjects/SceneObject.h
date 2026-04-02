@@ -4,6 +4,7 @@
 
 #include <memory>
 #include <vector>
+#include <string>
 
 #include <Engine\Scene\SceneObjects\Transform.h>
 #include <Engine\Scene\SceneObjects\Components\SceneObjectComponent.h>
@@ -14,8 +15,11 @@
 class SceneObject
 {
 public :
-	SceneObject();
+	SceneObject(std::string nName);
 	~SceneObject() = default;
+
+	inline std::string GetName() const { return name; }
+	void SetName(std::string nName);
 
 	/// <summary>
 	/// Get the Transform of the SceneObject.
@@ -58,7 +62,10 @@ public :
 	/// <param name="componentToAdd">The ScneObjectComponent to remove.</param>
 	void RemoveComponent(const SceneObjectComponent* componentToRemove);
 
+	inline const std::vector<std::unique_ptr<SceneObjectComponent>>& GetAllComponents() { return components; }
+
 private :
+	std::string name;
 	/// <summary>
 	/// Pointer to the Transform of the SceneObject.
 	/// </summary>
@@ -73,7 +80,7 @@ template<typename ComponentType, typename ...Args>
 	requires std::derived_from<ComponentType, SceneObjectComponent>
 ComponentType& SceneObject::AddComponentOfType(Args&&... args)
 {
-	auto component = std::make_unique<ComponentType>(std::forward<Args>(args)...);
+	auto component = std::make_unique<ComponentType>(*this, std::forward<Args>(args)...);
 	ComponentType& ref = *component;
 	components.emplace_back(std::move(component));
 

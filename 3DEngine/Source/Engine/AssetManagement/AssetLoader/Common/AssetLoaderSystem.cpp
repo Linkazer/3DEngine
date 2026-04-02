@@ -4,7 +4,7 @@
 
 static AssetLoaderSystem* assetLoaderSystem;
 
-const AssetLoaderSystem& AssetLoaderSystem::GetInstance()
+AssetLoaderSystem& AssetLoaderSystem::GetInstance()
 {
 	assert(assetLoaderSystem && "AssetLoaderSystem not initialized!");
 	return *assetLoaderSystem;
