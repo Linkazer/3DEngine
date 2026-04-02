@@ -21,6 +21,9 @@ void SceneViewport::Initialize(WindowProvider& nWindow)
 
 	changeWindowSizeCallback = windowUsed->OnChangeWindowSize().AddCallback([this](glm::ivec2 nRes) {ChangeSize(nRes); });
 
+	transform.SetPosition(glm::vec3(-2.0f, 7.5f, 10.0f));
+	transform.SetEulerAngles(glm::vec3(-30.0f, 0.0f, 0.0f));
+
 	inputHandler.Initialize();
 }
 

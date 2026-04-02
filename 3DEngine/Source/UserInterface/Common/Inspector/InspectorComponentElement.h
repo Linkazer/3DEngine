@@ -29,7 +29,7 @@ public :
 		ImGui::Text(GetComponentName().c_str());
 		ImGui::SameLine();
 
-		if (ImGui::Button("Remove Component"))
+		if (ImGui::Button(("Remove Component##" + GetComponentName()).c_str()))
 		{
 			context.selectedObject->RemoveComponent(&component);
 			return;

@@ -85,11 +85,17 @@ void UIW_Inspector::OnRender(InterfaceContext& context)
         selectedTransform->SetScale(glm::vec3(xScl, yScl, zScl));
 
         // Components
+        int componentCount = 0;
         for (auto& component : context.selectedObject->GetAllComponents())
         {
-            if (interfaceWindows.contains(typeid(*component.get())))
+            if (component != nullptr && component.get() != nullptr && interfaceWindows.contains(typeid(*component.get())))
             {
+                componentCount++;
+                ImGui::PushID(componentCount);
+
                 interfaceWindows[typeid(*component.get())]->Render(context, *component.get());
+
+                ImGui::PopID();
             }
         }
 
@@ -116,7 +122,15 @@ void UIW_Inspector::OnRender(InterfaceContext& context)
 
                 if (current == type)
                 {
-                    context.selectedObject->AddComponentOfType<SOC_LightEmitter>();
+                    // CODE REVIEW : Temporaire. Voir pour un système qui permettrait de faire le lien entre le type_index et le composant
+                    if (current == typeid(SOC_LightEmitter))
+                    {
+                        context.selectedObject->AddComponentOfType<SOC_LightEmitter>();
+                    }
+                    else if (current == typeid(SOC_Renderer))
+                    {
+                        context.selectedObject->AddComponentOfType<SOC_Renderer>();
+                    }
                 }
             }
 

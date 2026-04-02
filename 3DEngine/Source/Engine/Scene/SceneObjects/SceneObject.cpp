@@ -49,12 +49,16 @@ void SceneObject::RemoveComponent(const SceneObjectComponent* componentToRemove)
 	auto it = std::remove_if(components.begin(), components.end(),
 		[componentToRemove](const std::unique_ptr<SceneObjectComponent>& ptr)
 		{
-			return ptr.get() == componentToRemove;
+			if (ptr.get() == componentToRemove)
+			{
+				ptr.get()->OnDestroy();
+				return true;
+			}
+			return false;
 		});
 
 	if (it != components.end())
 	{
-		it->get()->OnDestroy();
 		components.erase(it);
 	}
 }

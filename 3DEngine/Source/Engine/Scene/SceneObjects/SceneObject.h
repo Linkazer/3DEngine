@@ -5,6 +5,7 @@
 #include <memory>
 #include <vector>
 #include <string>
+#include <typeindex>
 
 #include <Engine\Scene\SceneObjects\Transform.h>
 #include <Engine\Scene\SceneObjects\Components\SceneObjectComponent.h>

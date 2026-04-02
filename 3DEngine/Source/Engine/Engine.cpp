@@ -66,7 +66,7 @@ bool Engine::Initialize()
     SOC_Renderer& renderer = sceneObjectTest.AddComponentOfType<SOC_Renderer>(std::move(rnd));
     renderer.SetModel("Ressources/Assets/Tower/SkyTower.obj");
 
-    sceneObjectTest.GetTransform().SetPosition(glm::vec3(0.0f, 0.0f, -10.0f));
+    sceneObjectTest.GetTransform().SetPosition(glm::vec3(0.0f, 0.0f, 0.0f));
 
     //Lights
     // Directional
@@ -74,34 +74,9 @@ bool Engine::Initialize()
     sceneObjectLightTest.SetName("Directional Light");
 
     SOC_LightEmitter& lightEmitter = sceneObjectLightTest.AddComponentOfType<SOC_LightEmitter>();
-    lightEmitter.SetColor(glm::vec3(0.2f, 0.2f, 0.2f));
+    lightEmitter.SetColor(glm::vec3(1.0f, 1.0f, 1.0f));
 
-    sceneObjectLightTest.GetTransform().SetEulerAngles(glm::vec3(30.0f, 180.0f, 0.0f));
-
-    // Point
-    SceneObject& pointLightObject = currentScene.CreateObjectInScene();
-    pointLightObject.SetName("Point Light");
-
-    SOC_LightEmitter& pointLightEmitter = pointLightObject.AddComponentOfType<SOC_LightEmitter>();
-    pointLightEmitter.SetLightType(LightType::Point);
-    pointLightEmitter.SetColor(glm::vec3(0.1f, 0.0f, 0.7f));
-    pointLightEmitter.SetDistance(0.09f, 0.032f);
-
-    pointLightObject.GetTransform().SetPosition(glm::vec3(0.0f, -2.0f, -13.0f));
-
-    // Spot
-    SceneObject& spotLightObject = currentScene.CreateObjectInScene();
-    spotLightObject.SetName("Spot Light");
-
-    SOC_LightEmitter& spotLightEmitter = spotLightObject.AddComponentOfType<SOC_LightEmitter>();
-    spotLightEmitter.SetLightType(LightType::Spot);
-    spotLightEmitter.SetColor(glm::vec3(1.0f, 0.1f, 0.1f));
-    spotLightEmitter.SetDistance(0.35f, 0.44f);
-    spotLightEmitter.SetSpotAngle(35.0f, 45.0f);
-
-    spotLightObject.GetTransform().SetPosition(glm::vec3(1.0f, 2.0f, -8.0f));
-    spotLightObject.GetTransform().SetEulerAngles(glm::vec3(0.0f, 0.0f, 0.0f));
-
+    sceneObjectLightTest.GetTransform().SetEulerAngles(glm::vec3(-30.0f, -45.0f, 0.0f));
     // --- TESTS End
 
     isRunning = true;
