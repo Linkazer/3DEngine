@@ -30,12 +30,12 @@ LightData LightEmitter::GetLightData() const
 
 void LightEmitter::AddToRenderLoop()
 {
-	GetRenderSystem().GetAPI().AddLightEmitterToRender(*this);
+	RenderSystem::GetInstance().GetAPI().AddLightEmitterToRender(*this);
 }
 
 void LightEmitter::RemoveFromRenderLoop()
 {
-	GetRenderSystem().GetAPI().RemoveLightEmitterToRender(*this);
+	RenderSystem::GetInstance().GetAPI().RemoveLightEmitterToRender(*this);
 }
 
 

@@ -2,17 +2,8 @@
 
 #include <Engine\AssetManagement\AssetLoader\Assimp\AssimpAssetLoaderProvider.h>
 
-static AssetLoaderSystem* assetLoaderSystem;
-
-AssetLoaderSystem& AssetLoaderSystem::GetInstance()
-{
-	assert(assetLoaderSystem && "AssetLoaderSystem not initialized!");
-	return *assetLoaderSystem;
-}
-
 AssetLoaderSystem::AssetLoaderSystem()
 {
-	assetLoaderSystem = this;
 	//CODE REVIEW : Option to handle multiple asset loaders
 	assetLoaderProvider = std::make_unique<AssimpAssetLoaderProvider>();
 }

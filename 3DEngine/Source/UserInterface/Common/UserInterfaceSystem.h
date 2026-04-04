@@ -8,13 +8,15 @@
 
 #include <UserInterface\Common\InterfaceContext.h>
 
+class Engine;
+
 class UserInterfaceSystem
 {
 public :
 	UserInterfaceSystem() = default;
 	~UserInterfaceSystem() = default;
 
-	void Initialize(WindowProvider& window);
+	void Initialize(WindowProvider& window, Engine& engine);
 	void Clean();
 
 	void PreRender();

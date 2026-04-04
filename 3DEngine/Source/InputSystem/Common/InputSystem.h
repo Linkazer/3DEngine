@@ -8,6 +8,7 @@
 #include <glm\glm.hpp>
 
 #include <Engine\Delegate.h>
+#include <Singleton.h>
 
 #include <InputSystem\Common\IInputProvider.h>
 #include <InputSystem\Common\Data\KeyInput.h>
@@ -27,14 +28,11 @@ namespace Inputs
 	/// <summary>
 	/// Manage the Input part of the Engine.
 	/// </summary>
-	class InputSystem
+	class InputSystem : public Singleton<InputSystem>
 	{
 	public:
 		InputSystem();
 		~InputSystem() = default;
-
-		InputSystem(const InputSystem&) = delete;
-		InputSystem& operator=(const InputSystem&) = delete;
 
 		bool Initialize(WindowProvider& window);
 		void Clean();
@@ -68,6 +66,4 @@ namespace Inputs
 		void OnPressMouseButton(int mouseButton);
 		void OnReleaseMouseButton(int mouseButton);
 	};
-
-	InputSystem& GetInputSystem();
 }

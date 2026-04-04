@@ -4,14 +4,15 @@
 #include <UserInterface\ImGui\imgui_impl_glfw.h>
 #include <UserInterface\ImGui\imgui_impl_opengl3.h>
 
+#include <Engine\Engine.h>
+
 #include <UserInterface\Common\UIW_SceneHierarchy.h>
 #include <UserInterface\Common\InterfaceWindow\UIW_Inspector.h>
 
 #include <Engine\Window\Common\WindowProvider.h>
 #include <Engine\Window\GLFW\GLFWWindowProvider.h>
-#include <Engine\Engine.h>
 
-void UserInterfaceSystem::Initialize(WindowProvider& window)
+void UserInterfaceSystem::Initialize(WindowProvider& window, Engine& engine)
 {
 	IMGUI_CHECKVERSION();
 	ImGui::CreateContext();
@@ -27,7 +28,7 @@ void UserInterfaceSystem::Initialize(WindowProvider& window)
 	//CODE REVIEW : Voir pour le faire fonctionner plus tard
 	//ImGuiID dockspace_id = ImGui::DockSpaceOverViewport(ImGui::GetMainViewport());
 
-	context.sceneHolder = &Engine::GetInstance().GetSceneHolder(); //CODE REVIEW : Voir où on pourrait renseigner la scène en cas de changement et tout.
+	context.sceneHolder = &engine.GetSceneHolder(); //CODE REVIEW : Voir où on pourrait renseigner la scène en cas de changement et tout.
 
 	AddWindow<UIW_SceneHierarchy>();
 	AddWindow<UIW_Inspector>();

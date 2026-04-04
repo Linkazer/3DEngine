@@ -30,10 +30,6 @@ public :
 	Engine();
 	~Engine() = default;
 
-	static Engine& GetInstance();
-	Engine(const Engine&) = delete;
-	Engine& operator=(const Engine&) = delete;
-
 	/// <summary>
 	/// Initialize the Engine.
 	/// </summary>
@@ -83,7 +79,7 @@ private :
 	bool isRunning = true;
 	std::unique_ptr<WindowProvider> window;
 
-	float deltaTime = 0.0f; //CODE REVIEW : Mettre dans une classe Time
+	inline static float deltaTime = 0.0f; //CODE REVIEW : Mettre dans une classe Time
 
 	RenderSystem renderSystem;
 	InputSystem inputSystem;

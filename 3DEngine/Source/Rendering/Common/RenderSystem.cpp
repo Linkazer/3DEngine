@@ -5,20 +5,9 @@
 
 #include <Rendering\OpenGL\OpenGLRenderProvider.h>
 
-// This pointer keep the only existing RenderSystem.
-static RenderSystem* renderSystem;
-
-RenderSystem& GetRenderSystem()
-{
-	// We make sure only one RenderSystem exists.
-	assert(renderSystem && "Render System not initialized!");
-	return *renderSystem;
-}
-
 RenderSystem::RenderSystem()
 	: renderAPI(std::make_unique<OpenGLRenderProvider>())
 {
-	renderSystem = this;
 }
 
 bool RenderSystem::Initialize()

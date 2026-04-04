@@ -1,6 +1,3 @@
-#ifndef SINGLETON_H
-#define SINGLETON_H
-
 #pragma once
 template <class T>
 class Singleton
@@ -8,7 +5,7 @@ class Singleton
 public :
 	Singleton();
 
-	static T* GetInstance();
+	static T& GetInstance();
 
 protected:
 	virtual ~Singleton();
@@ -38,8 +35,7 @@ template<class T>
 T* Singleton<T>::instance = nullptr;
 
 template<class T>
-T* Singleton<T>::GetInstance()
+T& Singleton<T>::GetInstance()
 {
-	return instance;
+	return *instance;
 }
-#endif // !SINGLETON_H

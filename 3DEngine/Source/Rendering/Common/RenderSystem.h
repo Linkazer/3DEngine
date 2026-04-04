@@ -2,6 +2,8 @@
 
 #include <memory>
 
+#include <Singleton.h>
+
 #include <Rendering\Common\IRenderProvider.h>
 
 class WindowProvider;
@@ -13,15 +15,11 @@ class Transform;
 /// <summary>
 /// Manage the Render part of the Engine.
 /// </summary>
-class RenderSystem
+class RenderSystem : public Singleton<RenderSystem>
 {
 public :
 	RenderSystem();
 	~RenderSystem() = default;
-
-	// Delete Copy operations, as only one RenderSystem must exist.
-	RenderSystem(const RenderSystem&) = delete;
-	RenderSystem& operator=(const RenderSystem&) = delete;
 
 	bool Initialize();
 	void Clean();
@@ -35,8 +33,3 @@ public :
 private :
 	std::unique_ptr<IRenderProvider> renderAPI;
 };
-
-/// <summary>
-/// Get the active RenderSystem.
-/// </summary>
-RenderSystem& GetRenderSystem();

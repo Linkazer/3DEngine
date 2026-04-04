@@ -9,10 +9,10 @@ MeshRenderer::MeshRenderer(Transform& nTransform)
 
 void MeshRenderer::AddToRenderLoop()
 {
-	GetRenderSystem().GetAPI().AddRendererToRender(*this);
+	RenderSystem::GetInstance().GetAPI().AddRendererToRender(*this);
 }
 
 void MeshRenderer::RemoveFromRenderLoop()
 {
-	GetRenderSystem().GetAPI().RemoveRendererToRender(*this);
+	RenderSystem::GetInstance().GetAPI().RemoveRendererToRender(*this);
 }

@@ -15,14 +15,6 @@
 
 using namespace Inputs;
 
-static Engine* engine;
-
-Engine& Engine::GetInstance()
-{
-    assert(engine && "Engine not initialized!");
-    return *engine;
-}
-
 Engine::Engine()
     : renderSystem(RenderSystem())
     , inputSystem(InputSystem())
@@ -33,7 +25,6 @@ Engine::Engine()
     , currentViewport(SceneViewport())
     , isRunning(true)
 {
-    engine = this;
 }
 
 bool Engine::Initialize()
@@ -53,7 +44,7 @@ bool Engine::Initialize()
         return false;
     }
 
-    userInterfaceSystem.Initialize(*window);
+    userInterfaceSystem.Initialize(*window, *this);
 
     currentViewport.Initialize(*window);
 
@@ -103,6 +94,8 @@ void Engine::Update(float dt)
 {
     deltaTime = dt;
 
+    currentScene.Update();
+
     currentViewport.Update();
 }
 
@@ -134,7 +127,7 @@ void Engine::ProcessInputs()
 
 float Engine::DeltaTime()
 {
-    return Engine::GetInstance().deltaTime;
+    return deltaTime;
 }
 
 bool Engine::IsRunning() const

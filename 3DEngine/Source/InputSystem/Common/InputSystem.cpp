@@ -4,18 +4,9 @@
 
 using namespace Inputs;
 
-static InputSystem* inputSystem;
-
-InputSystem& Inputs::GetInputSystem()
-{
-	assert(inputSystem && "Input System not initialized!");
-	return *inputSystem;
-}
-
 InputSystem::InputSystem()
 	: inputProvider(std::make_unique<GLFWInputProvider>())
 {
-	inputSystem = this;
 }
 
 
