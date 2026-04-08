@@ -33,6 +33,9 @@ public :
 	/// </summary>
 	virtual void LateUpdate();
 
+	void DrawGizmo();
+	virtual void OnDrawGizmo();
+
 	SceneObject& GetParentObject() const;
 
 protected :

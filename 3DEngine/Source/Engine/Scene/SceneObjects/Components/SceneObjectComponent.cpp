@@ -29,6 +29,15 @@ void SceneObjectComponent::LateUpdate()
 {
 }
 
+void SceneObjectComponent::DrawGizmo()
+{
+	OnDrawGizmo();
+}
+
+void SceneObjectComponent::OnDrawGizmo()
+{
+}
+
 SceneObject& SceneObjectComponent::GetParentObject() const
 {
 	assert(parentObject != nullptr);

@@ -8,8 +8,8 @@ LightEmitter::LightEmitter(Transform& nTransform)
 	, color(glm::vec3(1.0f, 1.0f, 1.0f))
 	, linear(0.09f)
 	, quadratic(0.032f)
-	, cutoffAngle(0.0f)
-	, outerCutoffAngle(0.0f)
+	, cutoffAngle(10.0f)
+	, outerCutoffAngle(10.0f)
 {
 }
 
@@ -23,6 +23,7 @@ LightData LightEmitter::GetLightData() const
 		color,
 		linear,
 		quadratic,
+		0,
 		cutoffAngle,
 		outerCutoffAngle
 	};
@@ -57,6 +58,13 @@ void LightEmitter::SetDistance(float nLinear, float nQuadratic)
 
 void LightEmitter::SetSpotAngle(float nCutoffAngle, float nOuterCutoffAngle)
 {
-	cutoffAngle = glm::cos(glm::radians(nCutoffAngle));
-	outerCutoffAngle = glm::cos(glm::radians(nOuterCutoffAngle));
+	cutoffAngle = glm::radians(nCutoffAngle);
+	if (nOuterCutoffAngle > nCutoffAngle)
+	{
+		outerCutoffAngle = glm::radians(nOuterCutoffAngle);
+	}
+	else
+	{
+		outerCutoffAngle = cutoffAngle;
+	}
 }

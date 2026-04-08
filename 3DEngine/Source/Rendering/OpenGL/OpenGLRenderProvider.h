@@ -1,17 +1,19 @@
 #pragma once
 
 #include <Rendering\Common\IRenderProvider.h>
+#include <Rendering\Common\RenderContext.h>
 
 #include <Engine\AssetManagement\AssetManager\OpenGL\OpenGLAssetManager.h>
 
 #include <Rendering\Common\Shaders\Shader.h>
 #include <Rendering\OpenGL\Renderer\OpenGLMeshRenderer.h>
 
+#include <Rendering\OpenGL\Gizmo\Gizmos.h>
+#include <Rendering\OpenGL\Gizmo\OpenGLGizmo.h>
+
 #include <vector>
 #include <memory>
 
-class WindowProvider;
-class SceneViewport;
 class MeshRenderer;
 class LightEmitter;
 class MeshModel;
@@ -25,10 +27,10 @@ public :
 	OpenGLRenderProvider() = default;
 	~OpenGLRenderProvider() override = default;
 
-	bool Initialize() override;
+	bool Initialize(Gizmos::Context& gizmosContext) override;
 	void Clean() override;
 
-	void Render(const WindowProvider& window, const SceneViewport& viewportToRender) override;
+	void Render(RenderContext& renderContext) override;
 
 	// Returns an OpenGLMeshRenderer as a MeshRenderer.
 	std::unique_ptr<MeshRenderer> CreateRenderer(Transform& linkedTransform) override; // CODE REVIEW : Voir pour le Mettre dans l'Asset Manager
@@ -42,6 +44,8 @@ public :
 private :
 	std::vector<OpenGLMeshRenderer*> renderersToRender;
 	std::vector<LightEmitter*> lightEmitterToRender;
+
+	std::unique_ptr<OpenGLGizmo> gizmoRenderer;
 
 	//Test
 	std::unique_ptr<Shader> testShader;

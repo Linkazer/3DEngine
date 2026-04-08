@@ -4,6 +4,7 @@
 
 #include <Singleton.h>
 
+#include <Rendering\OpenGL\Gizmo\Gizmos.h>
 #include <Rendering\Common\IRenderProvider.h>
 
 class WindowProvider;
@@ -31,5 +32,6 @@ public :
 	inline IRenderProvider& GetAPI() { return *renderAPI; }
 
 private :
+	Gizmos gizmoSystem;
 	std::unique_ptr<IRenderProvider> renderAPI;
 };

@@ -20,6 +20,7 @@ void SceneHolder::LateUpdate()
 	for (const auto& sceneObj : objectsInScene)
 	{
 		sceneObj->LateUpdate();
+		sceneObj->DrawGizmos(); //CODE REVEIEW : Voir où on pourrait mettre ça, sachant que lors du rendu, on a pas la liste des objets ou des composants, uniquement des Renderer
 	}
 }
 

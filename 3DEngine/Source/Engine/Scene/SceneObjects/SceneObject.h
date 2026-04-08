@@ -46,6 +46,8 @@ public :
 	/// </summary>
 	void LateUpdate();
 
+	void DrawGizmos();
+
 	/// <summary>
 	/// Add a new component to the GameObject.
 	/// </summary>

@@ -17,6 +17,8 @@ public:
 	virtual void Initialize() override;
 	virtual void OnDestroy() override;
 
+	void OnDrawGizmo() override;
+
 	void SetLightType(LightType typeToSet);
 	void SetColor(glm::vec3 colorToSet);
 	glm::vec3 GetColor();

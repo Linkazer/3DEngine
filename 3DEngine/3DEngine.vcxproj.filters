@@ -121,8 +121,11 @@
     <Filter Include="Fichiers d%27en-tête\UserInterface\Common\Inspector">
       <UniqueIdentifier>{67cc54f0-3ac4-42c7-b7dc-df966a14b453}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Fichiers d%27en-tête\UserInterface\Common\InterfaceWindows\ComponentElement">
+    <Filter Include="Fichiers d%27en-tête\UserInterface\Common\Inspector\ComponentElement">
       <UniqueIdentifier>{97415dd1-5d5b-4262-8594-11235d93bdc1}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Fichiers d%27en-tête\Rendering\Common\Gizmo">
+      <UniqueIdentifier>{fc29019a-9fb3-49fa-afeb-5e96d23765a2}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -265,6 +268,12 @@
       <Filter>Fichiers sources</Filter>
     </ClCompile>
     <ClCompile Include="Source\UserInterface\Common\InterfaceWindow\ComponentInspectorElement\SOCIE_Renderer.cpp">
+      <Filter>Fichiers sources</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Rendering\OpenGL\Gizmo\OpenGLGizmo.cpp">
+      <Filter>Fichiers sources</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Rendering\OpenGL\Gizmo\Gizmos.cpp">
       <Filter>Fichiers sources</Filter>
     </ClCompile>
   </ItemGroup>
@@ -456,10 +465,22 @@
       <Filter>Fichiers d%27en-tête\UserInterface\Common\Inspector</Filter>
     </ClInclude>
     <ClInclude Include="Source\UserInterface\Common\InterfaceWindow\ComponentInspectorElement\SOCIE_LightEmitter.h">
-      <Filter>Fichiers d%27en-tête\UserInterface\Common\InterfaceWindows\ComponentElement</Filter>
+      <Filter>Fichiers d%27en-tête\UserInterface\Common\Inspector\ComponentElement</Filter>
     </ClInclude>
     <ClInclude Include="Source\UserInterface\Common\InterfaceWindow\ComponentInspectorElement\SOCIE_Renderer.h">
-      <Filter>Fichiers d%27en-tête</Filter>
+      <Filter>Fichiers d%27en-tête\UserInterface\Common\Inspector\ComponentElement</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Rendering\Common\Gizmo\GizmoVertexData.h">
+      <Filter>Fichiers d%27en-tête\Rendering\Common\Gizmo</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Rendering\OpenGL\Gizmo\Gizmos.h">
+      <Filter>Fichiers d%27en-tête\Rendering\Common\Gizmo</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Rendering\OpenGL\Gizmo\OpenGLGizmo.h">
+      <Filter>Fichiers d%27en-tête\Rendering\OpenGL</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Rendering\Common\RenderContext.h">
+      <Filter>Fichiers d%27en-tête\Rendering\Common</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -467,6 +488,12 @@
       <Filter>Fichiers d%27en-tête\Ressources\Shaders</Filter>
     </None>
     <None Include="Ressources\Shaders\BasicShader.fs">
+      <Filter>Fichiers d%27en-tête\Ressources\Shaders</Filter>
+    </None>
+    <None Include="Ressources\Shaders\GizmoShader.vs">
+      <Filter>Fichiers d%27en-tête\Ressources\Shaders</Filter>
+    </None>
+    <None Include="Ressources\Shaders\GizmoShader.fs">
       <Filter>Fichiers d%27en-tête\Ressources\Shaders</Filter>
     </None>
   </ItemGroup>

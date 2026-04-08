@@ -44,6 +44,14 @@ void SceneObject::LateUpdate()
 	}
 }
 
+void SceneObject::DrawGizmos()
+{
+	for (const auto& component : components)
+	{
+		component->DrawGizmo();
+	}
+}
+
 void SceneObject::RemoveComponent(const SceneObjectComponent* componentToRemove)
 {
 	auto it = std::remove_if(components.begin(), components.end(),

@@ -4,6 +4,7 @@
 #include <UserInterface\ImGui\imgui.h>
 
 #include <Rendering\Common\Data\LightData.h>
+#include <iostream>
 
 
 void SOCIE_LightEmitter::OnRender(InterfaceContext& context, SOC_LightEmitter& component)
@@ -65,8 +66,8 @@ void SOCIE_LightEmitter::OnRender(InterfaceContext& context, SOC_LightEmitter& c
     // Spot Angle
     if (lightTypeIndex > 1)
     {
-        float cutoff = glm::degrees(glm::acos(lightData.cutoffAngle));
-        float outerCutoff = glm::degrees(glm::acos(lightData.outerCutoffAngle));
+        float cutoff = glm::degrees(lightData.cutoffAngle);
+        float outerCutoff = glm::degrees(lightData.outerCutoffAngle);
 
         ImGui::Text("Spot Angle");
 

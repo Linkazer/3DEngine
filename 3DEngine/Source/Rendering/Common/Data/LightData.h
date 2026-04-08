@@ -21,6 +21,8 @@ struct LightData
 	//Attenuation
 	float linear;
 	float quadratic;
+	//Test
+	float radius;
 
 	//Spot
 	float cutoffAngle;

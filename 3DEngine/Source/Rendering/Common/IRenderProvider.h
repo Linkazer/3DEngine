@@ -2,6 +2,9 @@
 
 #include <memory>
 
+#include <Rendering\Common\RenderContext.h>
+#include <Rendering\OpenGL\Gizmo\Gizmos.h>
+
 class WindowProvider;
 class SceneViewport;
 class MeshRenderer;
@@ -18,10 +21,10 @@ public :
 	IRenderProvider() = default;
 	virtual ~IRenderProvider() = default;
 
-	virtual bool Initialize() = 0;
+	virtual bool Initialize(Gizmos::Context& gizmosContext) = 0;
 	virtual void Clean() = 0;
 
-	virtual void Render(const WindowProvider& window, const SceneViewport& viewportToRender) = 0;
+	virtual void Render(RenderContext& renderContext) = 0;
 
 	/// <summary>
 	/// Create a MeshRenderer depending of the API used by the Provider.

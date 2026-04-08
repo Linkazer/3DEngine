@@ -21,7 +21,7 @@
 
 #include <Engine\Scene\SceneObjects\Transform.h>
 
-bool OpenGLRenderProvider::Initialize()
+bool OpenGLRenderProvider::Initialize(Gizmos::Context& gizmosContext)
 {
 	if (!gladLoadGLLoader((GLADloadproc)WindowProvider::GetProcAdress))
 	{
@@ -31,6 +31,9 @@ bool OpenGLRenderProvider::Initialize()
 
 	testShader = std::make_unique<Shader>("Ressources/Shaders/BasicShader.vs", "Ressources/Shaders/BasicShader.fs");
 
+	gizmoRenderer = std::make_unique<OpenGLGizmo>();
+	gizmoRenderer->Initialize(gizmosContext);
+
 	return true;
 }
 
@@ -38,7 +41,7 @@ void OpenGLRenderProvider::Clean()
 {
 }
 
-void OpenGLRenderProvider::Render(const WindowProvider& window, const SceneViewport& viewportToRender)
+void OpenGLRenderProvider::Render(RenderContext& renderContext)
 {
 	glEnable(GL_DEPTH_TEST);
 
@@ -49,11 +52,11 @@ void OpenGLRenderProvider::Render(const WindowProvider& window, const SceneViewp
 	testShader->SetVec3("color", glm::vec3(1.0f, 1.0f, 1.0f));
 
 	//View matrix (Camera)
-	glm::mat4 viewMatrix = viewportToRender.GetCamera().GetViewMatrix();
+	glm::mat4 viewMatrix = renderContext.viewport.GetCamera().GetViewMatrix();
 	testShader->SetMat4("view", viewMatrix);
 
 	//Projection matrix (Camera)
-	glm::mat4 projectionMatrix = viewportToRender.GetCamera().GetProjectionMatrix();
+	glm::mat4 projectionMatrix = renderContext.viewport.GetCamera().GetProjectionMatrix();
 	testShader->SetMat4("projection", projectionMatrix);
 
 	// Lights
@@ -91,8 +94,8 @@ void OpenGLRenderProvider::Render(const WindowProvider& window, const SceneViewp
 		testShader->SetVec3(lightName + "color", lightData.color);
 		testShader->SetFloat(lightName + "linear", lightData.linear);
 		testShader->SetFloat(lightName + "quadratic", lightData.quadratic);
-		testShader->SetFloat(lightName + "cutoffAngle", lightData.cutoffAngle);
-		testShader->SetFloat(lightName + "outerCutoffAngle", lightData.outerCutoffAngle);
+		testShader->SetFloat(lightName + "cutoffAngle", glm::cos(lightData.cutoffAngle)); // CODE REVIEW : Voir pour faire les calculs de cos et radians autre part
+		testShader->SetFloat(lightName + "outerCutoffAngle", glm::cos(lightData.outerCutoffAngle));
 	}
 
 	testShader->SetInt("directionalLightsAmount", directionalCount);
@@ -134,7 +137,7 @@ void OpenGLRenderProvider::Render(const WindowProvider& window, const SceneViewp
 
 			testShader->SetFloat("material.shininess", material.GetShininess());
 
-			testShader->SetVec3("viewPosition", viewportToRender.GetTransform().GetPosition());
+			testShader->SetVec3("viewPosition", renderContext.viewport.GetTransform().GetPosition());
 
 			glBindVertexArray(meshData.VAO);
 			glDrawElements(GL_TRIANGLES, static_cast<unsigned int>(meshData.indices.size()), GL_UNSIGNED_INT, 0);
@@ -143,6 +146,8 @@ void OpenGLRenderProvider::Render(const WindowProvider& window, const SceneViewp
 			glActiveTexture(GL_TEXTURE0);
 		}
 	}
+
+	gizmoRenderer->DrawGizmos(renderContext);
 }
 
 void OpenGLRenderProvider::SetUpRendererMaterial(unsigned int glId, int textureIndex, std::string shaderParameter)
@@ -189,4 +194,3 @@ void OpenGLRenderProvider::RemoveLightEmitterToRender(LightEmitter& emitterToRem
 		lightEmitterToRender.end()
 	);
 }
-

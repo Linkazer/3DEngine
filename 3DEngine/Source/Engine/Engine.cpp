@@ -55,7 +55,8 @@ bool Engine::Initialize()
     
     auto rnd = renderSystem.CreateRenderer(sceneObjectTest.GetTransform());
     SOC_Renderer& renderer = sceneObjectTest.AddComponentOfType<SOC_Renderer>(std::move(rnd));
-    renderer.SetModel("Ressources/Assets/Tower/SkyTower.obj");
+    //renderer.SetModel("Ressources/Assets/Tower/SkyTower.obj");
+    renderer.SetModel("Ressources/Assets/backpack.obj");
 
     sceneObjectTest.GetTransform().SetPosition(glm::vec3(0.0f, 0.0f, 0.0f));
 
@@ -101,14 +102,18 @@ void Engine::Update(float dt)
 
 void Engine::LateUpdate(float dt)
 {
+    currentScene.LateUpdate();
     //Late Update Loop
 }
 
 void Engine::Render()
 {
     userInterfaceSystem.PreRender();
+
     renderSystem.Render(*window, currentViewport);
+
     userInterfaceSystem.Render();
+
     window->SwapBuffers();
 }
 

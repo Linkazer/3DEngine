@@ -157,6 +157,8 @@
     <ClCompile Include="Source\Rendering\OpenGL\Data\OpenGLMeshData.cpp" />
     <ClCompile Include="Source\Rendering\OpenGL\Data\OpenGLMeshModel.cpp" />
     <ClCompile Include="Source\Rendering\OpenGL\Data\OpenGLTexture.cpp" />
+    <ClCompile Include="Source\Rendering\OpenGL\Gizmo\Gizmos.cpp" />
+    <ClCompile Include="Source\Rendering\OpenGL\Gizmo\OpenGLGizmo.cpp" />
     <ClCompile Include="Source\Rendering\OpenGL\OpenGLRenderProvider.cpp" />
     <ClCompile Include="Source\Rendering\OpenGL\Renderer\OpenGLMeshRenderer.cpp" />
     <ClCompile Include="Source\Singleton.cpp" />
@@ -210,8 +212,10 @@
     <ClInclude Include="Source\Rendering\Common\Data\MeshModel.h" />
     <ClInclude Include="Source\Rendering\Common\Data\Texture.h" />
     <ClInclude Include="Source\Rendering\Common\Data\VertexData.h" />
+    <ClInclude Include="Source\Rendering\Common\Gizmo\GizmoVertexData.h" />
     <ClInclude Include="Source\Rendering\Common\IRenderProvider.h" />
     <ClInclude Include="Source\Rendering\Common\Light\LightEmitter.h" />
+    <ClInclude Include="Source\Rendering\Common\RenderContext.h" />
     <ClInclude Include="Source\Rendering\Common\Renderer\MeshRenderer.h" />
     <ClInclude Include="Source\Rendering\Common\RenderSystem.h" />
     <ClInclude Include="Source\Rendering\Common\Shaders\Shader.h" />
@@ -219,6 +223,8 @@
     <ClInclude Include="Source\Rendering\OpenGL\Data\OpenGLMeshData.h" />
     <ClInclude Include="Source\Rendering\OpenGL\Data\OpenGLMeshModel.h" />
     <ClInclude Include="Source\Rendering\OpenGL\Data\OpenGLTexture.h" />
+    <ClInclude Include="Source\Rendering\OpenGL\Gizmo\Gizmos.h" />
+    <ClInclude Include="Source\Rendering\OpenGL\Gizmo\OpenGLGizmo.h" />
     <ClInclude Include="Source\Rendering\OpenGL\OpenGLRenderProvider.h" />
     <ClInclude Include="Source\Rendering\OpenGL\Renderer\OpenGLMeshRenderer.h" />
     <ClInclude Include="Source\Singleton.h" />
@@ -246,6 +252,8 @@
   <ItemGroup>
     <None Include="Ressources\Shaders\BasicShader.fs" />
     <None Include="Ressources\Shaders\BasicShader.vs" />
+    <None Include="Ressources\Shaders\GizmoShader.fs" />
+    <None Include="Ressources\Shaders\GizmoShader.vs" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
