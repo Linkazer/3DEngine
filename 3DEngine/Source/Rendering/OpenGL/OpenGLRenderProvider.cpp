@@ -59,6 +59,10 @@ void OpenGLRenderProvider::Render(RenderContext& renderContext)
 	glm::mat4 projectionMatrix = renderContext.viewport.GetCamera().GetProjectionMatrix();
 	testShader->SetMat4("projection", projectionMatrix);
 
+	//Vew Position
+	glm::vec3 viewPosition = renderContext.viewport.GetTransform().GetPosition();
+	testShader->SetVec3("viewPosition", viewPosition);
+
 	// Lights
 	int directionalCount = 0;
 	int pointCount = 0;
@@ -136,8 +140,6 @@ void OpenGLRenderProvider::Render(RenderContext& renderContext)
 			}
 
 			testShader->SetFloat("material.shininess", material.GetShininess());
-
-			testShader->SetVec3("viewPosition", renderContext.viewport.GetTransform().GetPosition());
 
 			glBindVertexArray(meshData.VAO);
 			glDrawElements(GL_TRIANGLES, static_cast<unsigned int>(meshData.indices.size()), GL_UNSIGNED_INT, 0);

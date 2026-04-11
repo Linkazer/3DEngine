@@ -254,6 +254,8 @@
     <None Include="Ressources\Shaders\BasicShader.vs" />
     <None Include="Ressources\Shaders\GizmoShader.fs" />
     <None Include="Ressources\Shaders\GizmoShader.vs" />
+    <None Include="Ressources\Shaders\NoTextureShader.fs" />
+    <None Include="Ressources\Shaders\NoTextureShader.vs" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

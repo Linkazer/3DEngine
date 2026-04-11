@@ -4,6 +4,8 @@
 
 #include <stb_image.h>
 
+const std::string defaultTexturePath = "Ressources/Assets/DefaultTextures/";
+
 MeshModelLoadedData AssimpAssetLoaderProvider::LoadMesh(const std::string path) const
 {
     MeshModelLoadedData loadedModel;
@@ -173,6 +175,23 @@ void AssimpAssetLoaderProvider::ProcessMaterialTextures(MaterialLoadedData& load
             break;
         case aiTextureType_HEIGHT:
             loadedMaterial.normalMapPath = directoryPath + '/' + str.C_Str();
+            break;
+        default:
+            break;
+        }
+    }
+    else //CODE REVIEW : Voir pour faire ça plus proprement
+    {
+        switch (textureType)
+        {
+        case aiTextureType_DIFFUSE:
+            loadedMaterial.albedoTexturePath = defaultTexturePath + "default_white.jpg";
+            break;
+        case aiTextureType_SPECULAR:
+            loadedMaterial.specularMapPath = defaultTexturePath + "default_black.jpg";
+            break;
+        case aiTextureType_HEIGHT:
+            loadedMaterial.normalMapPath = defaultTexturePath + "default_normal.jpg";
             break;
         default:
             break;

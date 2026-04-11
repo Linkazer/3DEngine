@@ -42,6 +42,7 @@ void OpenGLGizmo::DrawGizmos(RenderContext& renderContext)
 		glm::mat4 projectionMatrix = renderContext.viewport.GetCamera().GetProjectionMatrix();
 		gizmosShader.SetMat4("projection", projectionMatrix);
 
+		glLineWidth(3.0f);
 		glDrawArrays(GL_LINES, 0, gizmosContext->lineVertices.size());
 
 		glBindVertexArray(0);

@@ -54,17 +54,17 @@ void SOC_LightEmitter::OnDrawGizmo()
 							glm::vec4(lData.color.r, lData.color.g, lData.color.b, 1.0f),
 							parentObject->GetTransform().GetForwardVector());
 			Gizmos::DrawCone(basePos - (parentObject->GetTransform().GetForwardVector() * 0.125f),
-				0.0f,
-				0.1f,
-				0.25f,
-				glm::vec4(lData.color.r, lData.color.g, lData.color.b, 1.0f),
-				parentObject->GetTransform().GetForwardVector());
+							0.0f,
+							0.1f,
+							0.25f,
+							glm::vec4(lData.color.r, lData.color.g, lData.color.b, 1.0f),
+							parentObject->GetTransform().GetForwardVector());
 			Gizmos::DrawCone(basePos,
-				0.0f,
-				0.1f,
-				0.25f,
-				glm::vec4(lData.color.r, lData.color.g, lData.color.b, 1.0f),
-				parentObject->GetTransform().GetForwardVector());
+							0.0f,
+							0.1f,
+							0.25f,
+							glm::vec4(lData.color.r, lData.color.g, lData.color.b, 1.0f),
+							parentObject->GetTransform().GetForwardVector());
 			break;
 		case LightType::Point:
 

@@ -496,5 +496,11 @@
     <None Include="Ressources\Shaders\GizmoShader.fs">
       <Filter>Fichiers d%27en-tête\Ressources\Shaders</Filter>
     </None>
+    <None Include="Ressources\Shaders\NoTextureShader.fs">
+      <Filter>Fichiers d%27en-tête\Ressources\Shaders</Filter>
+    </None>
+    <None Include="Ressources\Shaders\NoTextureShader.vs">
+      <Filter>Fichiers d%27en-tête\Ressources\Shaders</Filter>
+    </None>
   </ItemGroup>
 </Project>

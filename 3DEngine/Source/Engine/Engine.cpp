@@ -49,16 +49,35 @@ bool Engine::Initialize()
     currentViewport.Initialize(*window);
 
     // --- TESTS
-    //Renderer
-    SceneObject& sceneObjectTest = currentScene.CreateObjectInScene();
-    sceneObjectTest.SetName("Renderer");
+    //Teapot Renderer
+    SceneObject& sceneObjectTeapot = currentScene.CreateObjectInScene();
+    sceneObjectTeapot.SetName("Teapot Renderer");
     
-    auto rnd = renderSystem.CreateRenderer(sceneObjectTest.GetTransform());
-    SOC_Renderer& renderer = sceneObjectTest.AddComponentOfType<SOC_Renderer>(std::move(rnd));
-    //renderer.SetModel("Ressources/Assets/Tower/SkyTower.obj");
-    renderer.SetModel("Ressources/Assets/backpack.obj");
+    auto rnd1 = renderSystem.CreateRenderer(sceneObjectTeapot.GetTransform());
+    SOC_Renderer& TeapotRenderer = sceneObjectTeapot.AddComponentOfType<SOC_Renderer>(std::move(rnd1));
+    TeapotRenderer.SetModel("Ressources/Assets/utah_teapot.obj");
 
-    sceneObjectTest.GetTransform().SetPosition(glm::vec3(0.0f, 0.0f, 0.0f));
+    sceneObjectTeapot.GetTransform().SetPosition(glm::vec3(0.0f, 0.0f, 0.0f));
+
+    //Tower Renderer
+    SceneObject& sceneObjectTower = currentScene.CreateObjectInScene();
+    sceneObjectTower.SetName("Tower Renderer");
+
+    auto rnd2 = renderSystem.CreateRenderer(sceneObjectTower.GetTransform());
+    SOC_Renderer& towerRenderer = sceneObjectTower.AddComponentOfType<SOC_Renderer>(std::move(rnd2));
+    towerRenderer.SetModel("Ressources/Assets/Tower/SkyTower.obj");
+
+    sceneObjectTower.GetTransform().SetPosition(glm::vec3(5.0f, 0.0f, 0.0f));
+
+    //Backpack Renderer
+    SceneObject& sceneObjectBackpack = currentScene.CreateObjectInScene();
+    sceneObjectBackpack.SetName("Backapck Renderer");
+
+    auto rnd3 = renderSystem.CreateRenderer(sceneObjectBackpack.GetTransform());
+    SOC_Renderer& backpackRenderer = sceneObjectBackpack.AddComponentOfType<SOC_Renderer>(std::move(rnd3));
+    backpackRenderer.SetModel("Ressources/Assets/backpack.obj");
+
+    sceneObjectBackpack.GetTransform().SetPosition(glm::vec3(-5.0f, 0.0f, 0.0f));
 
     //Lights
     // Directional
@@ -68,7 +87,7 @@ bool Engine::Initialize()
     SOC_LightEmitter& lightEmitter = sceneObjectLightTest.AddComponentOfType<SOC_LightEmitter>();
     lightEmitter.SetColor(glm::vec3(1.0f, 1.0f, 1.0f));
 
-    sceneObjectLightTest.GetTransform().SetEulerAngles(glm::vec3(-30.0f, -45.0f, 0.0f));
+    sceneObjectLightTest.GetTransform().SetEulerAngles(glm::vec3(30.0f, 135.0f, 0.0f));
     // --- TESTS End
 
     isRunning = true;
